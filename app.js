@@ -1069,6 +1069,45 @@
       ghDesc.textContent =
         "未连接 GitHub 账号。配置个人访问令牌（仅需 Starring 权限）后，在「GitHub 精选」点击星标将自动同步到你的 GitHub Stars。";
     }
+
+    // DeepSeek API Balance & Low-Balance (<= ¥1.00) Alert
+    const api = DATA.apiUsage;
+    const bannerWrap = document.getElementById("lowBalanceBanner");
+    const bannerText = document.getElementById("lowBalanceText");
+    const balNumEl = document.getElementById("apiBalanceNum");
+    const balMetaEl = document.getElementById("apiUsageMeta");
+
+    if (api && typeof api.balance === "number") {
+      const symbol = api.currency === "USD" ? "$" : "¥";
+      const threshold = api.lowBalanceThreshold ?? 1.0;
+      const isLow = api.isLowBalance || api.balance <= threshold || !api.isAvailable;
+
+      if (balNumEl) {
+        balNumEl.textContent = `${symbol}${api.balance.toFixed(2)}`;
+        balNumEl.classList.toggle("low", isLow);
+      }
+      if (balMetaEl) {
+        const tokText = api.lastRunTokens
+          ? `上次更新消耗 ${api.lastRunTokens.toLocaleString()} tokens`
+          : "每日自动更新自动统计";
+        balMetaEl.textContent = isLow
+          ? `⚠️ 余额已低于 ${symbol}${threshold.toFixed(2)}，请及时充值以免影响明日 06:50 自动更新（${tokText}）。`
+          : `${tokText} · 低于 ${symbol}${threshold.toFixed(2)} 时会自动弹窗提醒充值（查于 ${api.checkedAt || DATA.updatedAt}）。`;
+      }
+      if (bannerWrap && bannerText) {
+        bannerWrap.classList.toggle("visible", isLow);
+        if (isLow) {
+          bannerText.textContent = `⚠️ DeepSeek API 余额仅剩 ${symbol}${api.balance.toFixed(2)}（≤ ${symbol}${threshold.toFixed(2)}），请及时充值以免影响明日 06:50 自动更新`;
+        }
+      }
+    } else {
+      if (balNumEl) balNumEl.textContent = "待首次同步";
+      if (balMetaEl) {
+        balMetaEl.textContent =
+          "下次云端 06:50 自动更新后将显示实时 DeepSeek 余额与 Token 用量，余额 ≤ ¥1.00 时顶部自动提醒充值。";
+      }
+      if (bannerWrap) bannerWrap.classList.remove("visible");
+    }
   }
 
   // Modal helpers

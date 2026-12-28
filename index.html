@@ -1338,6 +1338,71 @@ body::before {
   }
 }
 
+/* DeepSeek Low-Balance Alert Banner & API Usage Card */
+.low-balance-banner {
+  display: none;
+  max-width: 1180px;
+  margin: 12px auto 0;
+  padding: 0 24px;
+}
+
+.low-balance-banner.visible {
+  display: block;
+}
+
+.low-balance-inner {
+  background: rgba(255, 59, 48, 0.12);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 59, 48, 0.28);
+  color: #b91c1c;
+  border-radius: var(--radius-md);
+  padding: 11px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.topup-pill-link {
+  background: #d70015;
+  color: #fff;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.api-balance-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.api-balance-num {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.api-balance-num.low {
+  color: var(--accent-red);
+}
+
+@media (max-width: 960px) {
+  .low-balance-banner {
+    padding: 0 14px;
+  }
+}
+
 /* =========================================
    Mobile Native Bottom Glass Tab Bar & PWA Polish
    ========================================= */
@@ -1564,6 +1629,14 @@ a,
     </div>
   </header>
 
+  <!-- DeepSeek Low-Balance Alert Banner (Auto-shown when <= ¥1.00) -->
+  <div class="low-balance-banner" id="lowBalanceBanner">
+    <div class="low-balance-inner">
+      <span id="lowBalanceText">⚠️ DeepSeek API 余额不足 ¥1.00，请及时充值</span>
+      <a class="topup-pill-link" href="https://platform.deepseek.com/top_up" target="_blank" rel="noopener noreferrer">前往充值 ↗</a>
+    </div>
+  </div>
+
   <main class="page-shell">
     <!-- Left Primary Reading Column -->
     <section class="main-feed-col">
@@ -1648,6 +1721,20 @@ a,
         </div>
         <p class="side-meta-note" id="ghSidebarDesc">
           未连接 GitHub 账号。配置个人访问令牌（仅需 Starring 权限）后，在「GitHub 精选」点击星标将自动同步到你的 GitHub Stars。
+        </p>
+      </div>
+      <!-- DeepSeek API Balance & Usage Card -->
+      <div class="side-card">
+        <div class="side-title">
+          <span>DeepSeek API 余额与用量</span>
+          <a class="text-link-btn" href="https://platform.deepseek.com/top_up" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">去充值 ↗</a>
+        </div>
+        <div class="api-balance-row">
+          <span class="api-balance-num" id="apiBalanceNum">--</span>
+          <span class="countdown-label">警戒线 ¥1.00</span>
+        </div>
+        <p class="side-meta-note" id="apiUsageMeta">
+          等待同步 DeepSeek 余额与 Token 消耗...
         </p>
       </div>
     </aside>
@@ -3316,6 +3403,45 @@ window.DIGEST_DATA = {
     } else {
       ghDesc.textContent =
         "未连接 GitHub 账号。配置个人访问令牌（仅需 Starring 权限）后，在「GitHub 精选」点击星标将自动同步到你的 GitHub Stars。";
+    }
+
+    // DeepSeek API Balance & Low-Balance (<= ¥1.00) Alert
+    const api = DATA.apiUsage;
+    const bannerWrap = document.getElementById("lowBalanceBanner");
+    const bannerText = document.getElementById("lowBalanceText");
+    const balNumEl = document.getElementById("apiBalanceNum");
+    const balMetaEl = document.getElementById("apiUsageMeta");
+
+    if (api && typeof api.balance === "number") {
+      const symbol = api.currency === "USD" ? "$" : "¥";
+      const threshold = api.lowBalanceThreshold ?? 1.0;
+      const isLow = api.isLowBalance || api.balance <= threshold || !api.isAvailable;
+
+      if (balNumEl) {
+        balNumEl.textContent = `${symbol}${api.balance.toFixed(2)}`;
+        balNumEl.classList.toggle("low", isLow);
+      }
+      if (balMetaEl) {
+        const tokText = api.lastRunTokens
+          ? `上次更新消耗 ${api.lastRunTokens.toLocaleString()} tokens`
+          : "每日自动更新自动统计";
+        balMetaEl.textContent = isLow
+          ? `⚠️ 余额已低于 ${symbol}${threshold.toFixed(2)}，请及时充值以免影响明日 06:50 自动更新（${tokText}）。`
+          : `${tokText} · 低于 ${symbol}${threshold.toFixed(2)} 时会自动弹窗提醒充值（查于 ${api.checkedAt || DATA.updatedAt}）。`;
+      }
+      if (bannerWrap && bannerText) {
+        bannerWrap.classList.toggle("visible", isLow);
+        if (isLow) {
+          bannerText.textContent = `⚠️ DeepSeek API 余额仅剩 ${symbol}${api.balance.toFixed(2)}（≤ ${symbol}${threshold.toFixed(2)}），请及时充值以免影响明日 06:50 自动更新`;
+        }
+      }
+    } else {
+      if (balNumEl) balNumEl.textContent = "待首次同步";
+      if (balMetaEl) {
+        balMetaEl.textContent =
+          "下次云端 06:50 自动更新后将显示实时 DeepSeek 余额与 Token 用量，余额 ≤ ¥1.00 时顶部自动提醒充值。";
+      }
+      if (bannerWrap) bannerWrap.classList.remove("visible");
     }
   }
 

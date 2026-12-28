@@ -283,7 +283,7 @@ Return ONLY valid JSON matching this exact schema (no markdown fences):
 """
 
 
-def call_llm(prompt: str) -> dict[str, Any]:
+def call_llm(prompt: str) -> tuple[dict[str, Any], dict[str, Any]]:
     api_key = (os.getenv("DEEPSEEK_API_KEY") or os.getenv("LLM_API_KEY") or "").strip()
     if not api_key or api_key.startswith("sk-your"):
         raise RuntimeError(
@@ -308,9 +308,45 @@ def call_llm(prompt: str) -> dict[str, Any]:
         headers={"Authorization": f"Bearer {api_key}"},
         timeout=120,
     )
+    usage = res.get("usage") or {}
     content = res["choices"][0]["message"]["content"].strip()
     content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content, flags=re.S)
-    return json.loads(content)
+    return json.loads(content), usage
+
+
+def fetch_deepseek_balance(now_bjt: datetime, usage: dict[str, Any]) -> dict[str, Any] | None:
+    api_key = (os.getenv("DEEPSEEK_API_KEY") or os.getenv("LLM_API_KEY") or "").strip()
+    base_url = (os.getenv("LLM_BASE_URL") or "https://api.deepseek.com/v1").rstrip("/")
+    if not api_key or "deepseek.com" not in base_url:
+        return None
+    try:
+        raw = http_get(
+            "https://api.deepseek.com/user/balance",
+            headers={"Authorization": f"Bearer {api_key}", "Accept": "application/json"},
+            timeout=15,
+        )
+        data = json.loads(raw.decode("utf-8"))
+        infos = data.get("balance_infos") or []
+        cny_info = next((b for b in infos if b.get("currency") == "CNY"), infos[0] if infos else None)
+        balance_val = float(cny_info.get("total_balance", 0)) if cny_info else 0.0
+        currency = cny_info.get("currency", "CNY") if cny_info else "CNY"
+        threshold = 1.0
+        print(f"[INFO] DeepSeek balance: {currency} {balance_val:.2f}")
+        return {
+            "provider": "DeepSeek",
+            "currency": currency,
+            "balance": round(balance_val, 2),
+            "isAvailable": bool(data.get("is_available", True)),
+            "lowBalanceThreshold": threshold,
+            "isLowBalance": (balance_val <= threshold) or (not bool(data.get("is_available", True))),
+            "lastRunTokens": int(usage.get("total_tokens", 0)),
+            "promptTokens": int(usage.get("prompt_tokens", 0)),
+            "completionTokens": int(usage.get("completion_tokens", 0)),
+            "checkedAt": now_bjt.strftime("%Y-%m-%d %H:%M"),
+        }
+    except Exception as exc:
+        print(f"[WARN] Failed to fetch DeepSeek balance: {exc}")
+        return None
 
 
 def sync_embedded_html(digest: dict[str, Any]) -> None:
@@ -362,7 +398,8 @@ def main() -> None:
 
     print("[2/3] 正在调用 DeepSeek 生成双语摘要、认知拆解与真·六级词汇...")
     prompt = build_prompt(now_bjt, prefs, rss_candidates, gh_candidates)
-    generated = call_llm(prompt)
+    generated, usage = call_llm(prompt)
+    api_usage = fetch_deepseek_balance(now_bjt, usage)
 
     base_meta = json.loads(LATEST_PATH.read_text(encoding="utf-8")) if LATEST_PATH.exists() else {}
     digest = {
@@ -376,6 +413,7 @@ def main() -> None:
             "dislikeReasons",
             ["内容太浅", "非厂区 V2G 场景", "太偏短线新闻", "过于硬核", "与我方向无关"],
         ),
+        "apiUsage": api_usage or base_meta.get("apiUsage"),
         "items": generated["items"],
         "cet6Words": generated["cet6Words"][:12],
     }
