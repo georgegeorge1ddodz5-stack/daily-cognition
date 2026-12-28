@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28 15:33",
+  "updatedAt": "2026-12-28 15:34",
   "date": "2026-12-28",
   "dateLabelEn": "Monday, December 28, 2026",
   "dateLabelZh": "2026年12月28日 · 星期一",
@@ -40,14 +40,14 @@
   "apiUsage": {
     "provider": "DeepSeek",
     "currency": "CNY",
-    "balance": 3.48,
+    "balance": 3.4,
     "isAvailable": true,
     "lowBalanceThreshold": 1.0,
     "isLowBalance": false,
-    "lastRunTokens": 11605,
-    "promptTokens": 8519,
-    "completionTokens": 3086,
-    "checkedAt": "2026-12-28 15:33"
+    "lastRunTokens": 11588,
+    "promptTokens": 8530,
+    "completionTokens": 3058,
+    "checkedAt": "2026-12-28 15:34"
   },
   "items": [
     {
@@ -348,245 +348,240 @@
       "id": "github-1",
       "tab": "github",
       "date": "2026-12-27",
-      "subtopic": "能源/电池/V2G",
+      "subtopic": "金融量化分析",
       "sourceName": "GitHub",
       "sourceTier": "开源社区",
-      "url": "https://github.com/ZhuLinsen/daily_stock_analysis",
-      "titleEn": "LLM-Powered Multi-Market Stock Analysis System with Real-Time News and Automated Notifications",
-      "titleZh": "LLM 驱动的多市场股票智能分析系统：实时新闻与自动推送",
-      "summaryEn": "This open-source system aggregates multi-source market data and real-time news, then uses large language models to generate decision dashboards and automated notifications. It supports cost-free scheduled runs, making it accessible for individual investors and researchers. The project is implemented in Python and has attracted significant community attention.",
-      "summaryZh": "该系统聚合多源行情与实时新闻，利用大语言模型生成决策看板并自动推送通知。支持零成本定时运行，适合个人投资者与研究人员使用。项目以 Python 实现，已获得大量社区关注。",
+      "url": "https://github.com/openbq-org/OpenBB",
+      "titleEn": "OpenBB: An Open Data Platform for Analysts, Quants and AI Agents",
+      "titleZh": "OpenBB：面向分析师、量化从业者与 AI 智能体的开放数据平台",
+      "summaryEn": "OpenBB consolidates multi-source market data, fundamentals and macro indicators into a unified Python interface, eliminating the need to stitch together disparate APIs. It is designed to be extensible, allowing users to plug in custom data providers and build automated research workflows. The platform is widely adopted by analysts and quants seeking a free, open alternative to proprietary terminals.",
+      "summaryZh": "OpenBB 将多源市场数据、基本面与宏观指标整合为统一的 Python 接口，免去拼接不同 API 的麻烦。其设计强调可扩展性，用户可接入自定义数据源并构建自动化研究工作流。该平台被分析师与量化从业者广泛采用，作为专有终端之外的免费开源替代方案。",
       "insights": [
         {
           "label": "核心痛点",
-          "text": "解决个人投资者在多市场数据获取、新闻整合与决策辅助上的碎片化问题，通过 LLM 自动化分析降低信息处理成本。"
+          "text": "解决金融数据来源分散、API 接口不统一的问题，让研究者用一套代码即可获取股票、宏观、加密等多类数据，降低数据工程门槛。"
         },
         {
-          "label": "技术栈与实用",
-          "text": "Python 技术栈，支持多源数据接入与定时任务，可直接部署用于日常盯盘与策略提醒，适合作为量化分析入门工具。"
+          "label": "技术栈与用法",
+          "text": "基于 Python 生态，提供模块化数据适配器与命令行/Notebook 集成，适合快速搭建个人投研看板或自动化数据管道，也可与量化回测框架对接。"
         }
       ],
       "vocab": [
         {
-          "word": "aggregate",
-          "ipa": "/ˈæɡrɪɡeɪt/",
+          "word": "consolidate",
+          "ipa": "/kənˈsɒlɪdeɪt/",
           "pos": "v.",
-          "def": "聚集；合计"
+          "def": "合并；巩固"
         },
         {
-          "word": "dashboard",
-          "ipa": "/ˈdæʃbɔːrd/",
-          "pos": "n.",
-          "def": "仪表盘；控制面板"
-        },
-        {
-          "word": "automated",
-          "ipa": "/ˈɔːtəmeɪtɪd/",
+          "word": "disparate",
+          "ipa": "/ˈdɪspərət/",
           "pos": "adj.",
-          "def": "自动化的"
+          "def": "迥然不同的；不相干的"
+        },
+        {
+          "word": "proprietary",
+          "ipa": "/prəˈpraɪətri/",
+          "pos": "adj.",
+          "def": "专有的；专利的"
         }
       ],
       "tags": [
-        "金融分析",
-        "LLM",
-        "Python",
-        "开源"
+        "金融数据",
+        "量化分析",
+        "Python"
       ]
     },
     {
       "id": "github-2",
       "tab": "github",
-      "date": "2026-12-28",
-      "subtopic": "AI工程与工具",
+      "date": "2026-12-09",
+      "subtopic": "金融量化分析",
       "sourceName": "GitHub",
       "sourceTier": "开源社区",
-      "url": "https://github.com/mattpocock/skills",
-      "titleEn": "Skills for Real Engineers: A Curated Collection of Agentic Development Skills",
-      "titleZh": "面向真实工程师的技能集：智能体开发技能精选",
-      "summaryEn": "This repository provides a collection of practical skills for AI-assisted software development, drawn from the author's .agents directory. It aims to streamline agentic workflows and enhance developer productivity. The project is written in Shell and has gained widespread popularity.",
-      "summaryZh": "该仓库提供了一套用于 AI 辅助软件开发的实用技能集，源自作者的 .agents 目录。旨在简化智能体工作流并提升开发者效率。项目以 Shell 编写，已获得广泛关注。",
+      "url": "https://github.com/microsoft/qlib",
+      "titleEn": "Microsoft Qlib: An AI-Oriented Quant Investment Platform",
+      "titleZh": "微软 Qlib：面向 AI 的量化投资平台",
+      "summaryEn": "Qlib provides a full pipeline for quantitative research, covering data handling, model training, backtesting and portfolio construction. It supports diverse machine learning paradigms including supervised learning, market dynamics modeling and reinforcement learning. The platform aims to automate the R&D process and bridge the gap between AI research and production trading.",
+      "summaryZh": "Qlib 提供完整的量化研究流水线，涵盖数据处理、模型训练、回测与组合构建。它支持监督学习、市场动态建模与强化学习等多种机器学习范式。该平台旨在自动化研发流程，弥合 AI 研究与生产交易之间的差距。",
       "insights": [
         {
           "label": "核心痛点",
-          "text": "解决 AI 编程助手在真实工程场景中技能碎片化、缺乏标准化指导的问题，提供可复用的技能模板。"
+          "text": "解决量化研究中数据预处理、特征工程与回测框架重复造轮子的问题，提供标准化流程，让研究者专注于模型与策略创新。"
         },
         {
-          "label": "技术栈与实用",
-          "text": "基于 Shell 脚本，易于集成到 Cursor、Windsurf 等 AI 编程环境，帮助开发者快速构建智能体工作流。"
+          "label": "技术栈与用法",
+          "text": "基于 Python，集成 PyTorch/TensorFlow 等深度学习框架，支持自定义因子与模型，适合构建从研究到模拟交易的端到端量化系统。"
         }
       ],
       "vocab": [
         {
-          "word": "curated",
-          "ipa": "/ˈkjʊreɪtɪd/",
-          "pos": "adj.",
-          "def": "精选的；策展的"
-        },
-        {
-          "word": "streamline",
-          "ipa": "/ˈstriːmlaɪn/",
-          "pos": "v.",
-          "def": "简化；使效率更高"
-        },
-        {
-          "word": "productivity",
-          "ipa": "/ˌprɒdʌkˈtɪvəti/",
+          "word": "paradigm",
+          "ipa": "/ˈpærədaɪm/",
           "pos": "n.",
-          "def": "生产力；效率"
+          "def": "范式；典范"
+        },
+        {
+          "word": "pipeline",
+          "ipa": "/ˈpaɪplaɪn/",
+          "pos": "n.",
+          "def": "流水线；管道"
+        },
+        {
+          "word": "automate",
+          "ipa": "/ˈɔːtəmeɪt/",
+          "pos": "v.",
+          "def": "使自动化"
         }
       ],
       "tags": [
-        "AI工程",
-        "智能体",
-        "Shell",
-        "开发工具"
+        "量化投资",
+        "机器学习",
+        "回测"
       ]
     },
     {
       "id": "github-3",
       "tab": "github",
-      "date": "2026-12-25",
-      "subtopic": "AI工程与工具",
+      "date": "2026-12-27",
+      "subtopic": "金融交易智能体",
       "sourceName": "GitHub",
       "sourceTier": "开源社区",
-      "url": "https://github.com/obra/superpowers",
-      "titleEn": "Superpowers: An Agentic Skills Framework and Software Development Methodology",
-      "titleZh": "Superpowers：智能体技能框架与软件开发方法论",
-      "summaryEn": "Superpowers offers a structured framework for building agentic applications, combining skills, instincts, and memory. It provides a methodology for research-first development and performance optimization. The project is implemented in Shell and has become highly popular among developers.",
-      "summaryZh": "Superpowers 提供了一套构建智能体应用的结构化框架，融合技能、直觉与记忆。它提供了一种研究优先的开发方法论与性能优化方案。项目以 Shell 实现，在开发者中广受欢迎。",
+      "url": "https://github.com/HKUDS/Vibe-Trading",
+      "titleEn": "Vibe-Trading: Your Personal Trading Agent",
+      "titleZh": "Vibe-Trading：你的个人交易智能体",
+      "summaryEn": "Vibe-Trading is an open-source project that leverages large language models to create a personal trading assistant capable of analyzing market data and generating trading signals. It aims to democratize access to AI-driven trading strategies by providing a customizable agent framework. The project is developed by HKUDS and focuses on practical, user-friendly implementation.",
+      "summaryZh": "Vibe-Trading 是一个利用大语言模型构建个人交易助手的开源项目，能够分析市场数据并生成交易信号。它通过提供可定制的智能体框架，旨在降低 AI 驱动交易策略的使用门槛。该项目由 HKUDS 开发，注重实用性与用户友好性。",
       "insights": [
         {
           "label": "核心痛点",
-          "text": "解决智能体开发中缺乏系统化方法论的问题，通过技能框架和记忆机制提升智能体的可维护性与性能。"
+          "text": "解决个人投资者缺乏自动化交易工具与策略开发能力的问题，通过 LLM 智能体将自然语言指令转化为可执行的交易分析。"
         },
         {
-          "label": "技术栈与实用",
-          "text": "Shell 实现，可与 Claude Code、Codex 等工具集成，适用于需要复杂推理和长期记忆的智能体项目。"
+          "label": "技术栈与用法",
+          "text": "基于 Python 和 LLM 接口，支持接入行情数据与经纪商 API，用户可通过对话式交互定制交易策略，适合实验性量化研究与个人投资辅助。"
         }
       ],
       "vocab": [
         {
-          "word": "methodology",
-          "ipa": "/ˌmeθəˈdɒlədʒi/",
-          "pos": "n.",
-          "def": "方法论；一套方法"
+          "word": "leverage",
+          "ipa": "/ˈliːvərɪdʒ/",
+          "pos": "v.",
+          "def": "利用；杠杆化"
         },
         {
-          "word": "optimization",
-          "ipa": "/ˌɒptɪmaɪˈzeɪʃn/",
-          "pos": "n.",
-          "def": "优化"
+          "word": "democratize",
+          "ipa": "/dɪˈmɒkrətaɪz/",
+          "pos": "v.",
+          "def": "使大众化；使普及"
         },
         {
-          "word": "instinct",
-          "ipa": "/ˈɪnstɪŋkt/",
-          "pos": "n.",
-          "def": "本能；直觉"
+          "word": "customizable",
+          "ipa": "/ˈkʌstəmaɪzəbl/",
+          "pos": "adj.",
+          "def": "可定制的"
         }
       ],
       "tags": [
-        "AI工程",
-        "智能体",
-        "框架",
-        "Shell"
+        "交易智能体",
+        "LLM",
+        "个人投资"
       ]
     },
     {
       "id": "github-4",
       "tab": "github",
-      "date": "2026-12-28",
-      "subtopic": "AI工程与工具",
+      "date": "2026-12-24",
+      "subtopic": "系统监控与可观测性",
       "sourceName": "GitHub",
       "sourceTier": "开源社区",
-      "url": "https://github.com/affaan-m/ECC",
-      "titleEn": "ECC: The Agent Harness Performance Optimization System for AI Coding Assistants",
-      "titleZh": "ECC：面向 AI 编程助手的智能体框架性能优化系统",
-      "summaryEn": "ECC is a performance optimization system for agent harnesses, offering skills, instincts, memory, security, and research-first development. It supports Claude Code, Codex, Opencode, Cursor, and other AI coding environments. The project is written in JavaScript and has rapidly gained traction.",
-      "summaryZh": "ECC 是一个智能体框架性能优化系统，提供技能、直觉、记忆、安全及研究优先开发等能力。支持 Claude Code、Codex、Opencode、Cursor 等 AI 编程环境。项目以 JavaScript 编写，迅速获得关注。",
+      "url": "https://github.com/osquery/osquery",
+      "titleEn": "osquery: SQL-Powered Operating System Instrumentation and Analytics",
+      "titleZh": "osquery：由 SQL 驱动的操作系统监测与分析工具",
+      "summaryEn": "osquery exposes operating system internals as relational tables, allowing administrators to query system state using SQL. It provides real-time monitoring, security auditing and performance analytics across diverse platforms. The tool is widely used for endpoint visibility and incident response in enterprise environments.",
+      "summaryZh": "osquery 将操作系统内部状态暴露为关系表，使管理员能够使用 SQL 查询系统状态。它提供跨平台的实时监控、安全审计与性能分析。该工具在企业环境中广泛用于终端可见性与事件响应。",
       "insights": [
         {
           "label": "核心痛点",
-          "text": "解决 AI 编程助手在复杂任务中性能瓶颈与安全性不足的问题，通过系统化优化提升智能体执行效率。"
+          "text": "解决系统监控数据分散、查询语言不统一的问题，通过 SQL 接口让运维与安全人员快速获取进程、网络、文件等系统状态。"
         },
         {
-          "label": "技术栈与实用",
-          "text": "JavaScript 实现，兼容主流 AI 编程工具，适合需要高性能与安全控制的智能体开发场景。"
+          "label": "技术栈与用法",
+          "text": "基于 C++ 开发，支持 Linux、macOS、Windows，可集成到 SIEM 或监控平台，适合构建轻量级终端检测与响应（EDR）方案。"
         }
       ],
       "vocab": [
         {
-          "word": "harness",
-          "ipa": "/ˈhɑːrnɪs/",
+          "word": "instrumentation",
+          "ipa": "/ˌɪnstrəmenˈteɪʃn/",
           "pos": "n.",
-          "def": "框架； harness"
+          "def": "仪器化；监测"
         },
         {
-          "word": "optimization",
-          "ipa": "/ˌɒptɪmaɪˈzeɪʃn/",
-          "pos": "n.",
-          "def": "优化"
+          "word": "relational",
+          "ipa": "/rɪˈleɪʃənl/",
+          "pos": "adj.",
+          "def": "关系的；相关的"
         },
         {
-          "word": "traction",
-          "ipa": "/ˈtrækʃn/",
+          "word": "visibility",
+          "ipa": "/ˌvɪzəˈbɪləti/",
           "pos": "n.",
-          "def": "关注；吸引力"
+          "def": "可见性；能见度"
         }
       ],
       "tags": [
-        "AI工程",
-        "性能优化",
-        "JavaScript",
-        "智能体"
+        "系统监控",
+        "SQL",
+        "安全审计"
       ]
     },
     {
       "id": "github-5",
       "tab": "github",
-      "date": "2026-12-28",
-      "subtopic": "AI工程与工具",
+      "date": "2026-12-13",
+      "subtopic": "AI 生活操作系统",
       "sourceName": "GitHub",
       "sourceTier": "开源社区",
-      "url": "https://github.com/NousResearch/hermes-agent",
-      "titleEn": "Hermes Agent: An Adaptive AI Agent That Grows with You",
-      "titleZh": "Hermes Agent：与你共同成长的自适应 AI 智能体",
-      "summaryEn": "Hermes Agent is an open-source AI agent designed to adapt and evolve with user needs. It emphasizes continuous learning and personalization. Implemented in Python, the project has quickly gained popularity in the AI community.",
-      "summaryZh": "Hermes Agent 是一个开源 AI 智能体，旨在随用户需求自适应与进化。它强调持续学习与个性化。项目以 Python 实现，在 AI 社区中迅速走红。",
+      "url": "https://github.com/danielmiessler/LifeOS",
+      "titleEn": "LifeOS: The AI-Powered Life Operating System for Personal Growth",
+      "titleZh": "LifeOS：助力个人成长的 AI 生活操作系统",
+      "summaryEn": "LifeOS is an AI-powered framework designed to help users systematically improve their lives through goal tracking, habit formation and personalized insights. It integrates with various AI models to provide actionable recommendations and progress monitoring. The project emphasizes a structured approach to personal development, akin to an operating system for life.",
+      "summaryZh": "LifeOS 是一个 AI 驱动的框架，旨在通过目标追踪、习惯养成与个性化洞察帮助用户系统性地改善生活。它集成多种 AI 模型以提供可操作的建议与进度监控。该项目强调结构化的个人发展方法，类似于生活的操作系统。",
       "insights": [
         {
           "label": "核心痛点",
-          "text": "解决传统 AI 智能体缺乏自适应能力的问题，通过持续学习机制实现个性化服务。"
+          "text": "解决个人目标管理碎片化、缺乏反馈闭环的问题，通过 AI 将日常行为数据转化为可执行的改进建议。"
         },
         {
-          "label": "技术栈与实用",
-          "text": "Python 技术栈，易于扩展和集成，适合构建需要长期记忆和自适应能力的智能体应用。"
+          "label": "技术栈与用法",
+          "text": "基于 TypeScript 开发，可接入 OpenAI 等模型 API，用户可自定义目标与习惯模块，适合作为个人知识管理与自我提升的数字化底座。"
         }
       ],
       "vocab": [
         {
-          "word": "adaptive",
-          "ipa": "/əˈdæptɪv/",
+          "word": "systematically",
+          "ipa": "/ˌsɪstəˈmætɪkli/",
+          "pos": "adv.",
+          "def": "系统地；有条理地"
+        },
+        {
+          "word": "actionable",
+          "ipa": "/ˈækʃənəbl/",
           "pos": "adj.",
-          "def": "自适应的；适应的"
+          "def": "可操作的；可执行的"
         },
         {
-          "word": "evolve",
-          "ipa": "/ɪˈvɒlv/",
-          "pos": "v.",
-          "def": "进化；发展"
-        },
-        {
-          "word": "personalization",
-          "ipa": "/ˌpɜːrsənəlaɪˈzeɪʃn/",
-          "pos": "n.",
-          "def": "个性化"
+          "word": "structured",
+          "ipa": "/ˈstrʌktʃəd/",
+          "pos": "adj.",
+          "def": "结构化的；有组织的"
         }
       ],
       "tags": [
-        "AI工程",
-        "智能体",
-        "Python",
-        "自适应"
+        "个人成长",
+        "AI 助手",
+        "目标管理"
       ]
     }
   ],
