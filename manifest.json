@@ -1,0 +1,25 @@
+{
+  "name": "Daily Cognition · 每日认知与六级精读",
+  "short_name": "DailyCog",
+  "description": "权威一手 V2G、中美金融、AI 与 GitHub 每日认知精读（英文主视觉 + 点词即译）",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5F5F7",
+  "theme_color": "#F5F5F7",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

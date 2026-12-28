@@ -37,6 +37,8 @@
 
   let state = loadState();
   let openDislikePopoverId = null;
+  let mobileMeMode = false;
+  let deferredInstallPrompt = null;
 
   function loadState() {
     try {
@@ -1091,6 +1093,19 @@
     document.getElementById("ghModalBackdrop").classList.remove("open");
   }
 
+  function renderMobileTabBar() {
+    const bar = document.getElementById("mobileTabBar");
+    if (!bar) return;
+    document.body.classList.toggle("mobile-me-mode", mobileMeMode);
+    bar.querySelectorAll(".mobile-tab-item").forEach((btn) => {
+      const target = btn.dataset.mobileTab;
+      const isActive =
+        (target === "me" && mobileMeMode) ||
+        (!mobileMeMode && !state.bookmarkOnly && target === state.activeTab);
+      btn.classList.toggle("active", isActive);
+    });
+  }
+
   function renderAll() {
     renderTabs();
     renderNavStatus();
@@ -1099,10 +1114,63 @@
     renderFeed();
     renderVocabSection();
     renderSidebar();
+    renderMobileTabBar();
   }
 
   // Global event listeners
+  const mobileBar = document.getElementById("mobileTabBar");
+  if (mobileBar) {
+    mobileBar.querySelectorAll(".mobile-tab-item").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.mobileTab;
+        closeWordPopover();
+        if (target === "me") {
+          mobileMeMode = true;
+          renderMobileTabBar();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          mobileMeMode = false;
+          state.bookmarkOnly = false;
+          state.activeTab = target;
+          state.activeSubtopic = "全部";
+          openDislikePopoverId = null;
+          saveState();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+    });
+  }
+
+  // PWA Service Worker & Native Install Prompt
+  if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+
+  const installBtn = document.getElementById("installAppBtn");
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if (installBtn) installBtn.classList.add("visible");
+  });
+
+  if (installBtn) {
+    installBtn.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      if (choice.outcome === "accepted") {
+        showToast("正在安装 Daily Cognition 到桌面...");
+      }
+      deferredInstallPrompt = null;
+      installBtn.classList.remove("visible");
+    });
+  }
+
   document.getElementById("bookmarkFilterBtn").addEventListener("click", () => {
+    mobileMeMode = false;
     state.bookmarkOnly = !state.bookmarkOnly;
     state.activeSubtopic = "全部";
     saveState();

@@ -1324,33 +1324,197 @@ body::before {
   }
 }
 
-/* Responsive */
+/* =========================================
+   Mobile Native Bottom Glass Tab Bar & PWA Polish
+   ========================================= */
+button,
+a,
+.vocab-card,
+.lookup-word {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.install-app-btn {
+  display: none;
+  border: none;
+  background: var(--accent-blue);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 113, 227, 0.28);
+}
+
+.install-app-btn.visible {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mobile-tab-bar {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 150;
+  background: rgba(250, 250, 252, 0.86);
+  backdrop-filter: blur(28px) saturate(200%);
+  -webkit-backdrop-filter: blur(28px) saturate(200%);
+  border-top: 1px solid var(--hairline);
+  padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+}
+
+.mobile-tab-item {
+  border: none;
+  background: transparent;
+  color: var(--text-zh-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 4px 2px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 10.5px;
+  font-weight: 500;
+  transition: color 0.18s ease, transform 0.15s ease;
+}
+
+.mobile-tab-item:active {
+  transform: scale(0.94);
+}
+
+.mobile-tab-item.active {
+  color: var(--accent-blue);
+  font-weight: 700;
+}
+
+.mobile-tab-icon {
+  font-size: 19px;
+  line-height: 1.1;
+}
+
+/* Responsive (Mobile-First Native App Experience) */
 @media (max-width: 960px) {
+  .top-nav-inner {
+    padding: 10px 14px;
+    gap: 10px;
+  }
+  .brand-sub {
+    display: none;
+  }
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    font-size: 12.5px;
+  }
+  .brand-title {
+    font-size: 15px;
+  }
+  .segmented-tabs {
+    display: none;
+  }
+  .icon-pill-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
   .page-shell {
     grid-template-columns: 1fr;
+    padding: 16px 14px calc(92px + env(safe-area-inset-bottom));
+    gap: 16px;
   }
   .sidebar {
     position: static;
+    display: none;
   }
-  .top-nav-inner {
-    flex-wrap: wrap;
+  body.mobile-me-mode .main-feed-col {
+    display: none;
   }
-  .segmented-tabs {
-    order: 3;
-    width: 100%;
-    overflow-x: auto;
-    justify-content: flex-start;
+  body.mobile-me-mode .sidebar {
+    display: flex;
+  }
+  .mobile-tab-bar {
+    display: grid;
   }
 }
 
 @media (max-width: 640px) {
+  .hero-header {
+    margin-bottom: 14px;
+  }
   .hero-title {
-    font-size: 26px;
+    font-size: 24px;
+    line-height: 1.2;
+  }
+  .hero-subtitle {
+    font-size: 13px;
+  }
+  .filter-bar {
+    margin-bottom: 14px;
   }
   .digest-card {
-    padding: 18px;
+    padding: 18px 16px;
+    border-radius: 20px;
+  }
+  .card-title-en {
+    font-size: 19px;
+    line-height: 1.34;
+  }
+  .card-title-zh {
+    font-size: 13px;
+    margin-bottom: 13px;
+  }
+  .card-summary-en {
+    font-size: 15.5px;
+    line-height: 1.66;
+  }
+  .card-summary-zh {
+    font-size: 12.5px;
+    margin-bottom: 14px;
+  }
+  .insight-box {
+    padding: 13px 14px;
+    border-radius: 14px;
+  }
+  .insight-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .action-btn {
+    padding: 8px 12px;
+    font-size: 12.5px;
+  }
+  .gh-star-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 10px 14px;
+  }
+  .vocab-section {
+    padding: 18px 16px;
+    border-radius: 20px;
+    margin-top: 22px;
   }
   .vocab-grid {
     grid-template-columns: 1fr;
+  }
+  /* Docked iOS-style bottom sheet for Word Lookup on phones */
+  .word-popover {
+    left: 12px !important;
+    right: 12px !important;
+    top: auto !important;
+    bottom: calc(74px + env(safe-area-inset-bottom)) !important;
+    width: auto;
+    max-width: none;
+    border-radius: 20px;
+    padding: 16px 18px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
   }
 }
