@@ -1,0 +1,3260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Cognition · 每日认知与六级精读</title>
+  <style>
+:root {
+  --bg-canvas: #f5f5f7;
+  --bg-mesh-1: rgba(0, 113, 227, 0.08);
+  --bg-mesh-2: rgba(52, 199, 89, 0.07);
+  --bg-mesh-3: rgba(88, 86, 214, 0.07);
+
+  --glass-bg: rgba(255, 255, 255, 0.74);
+  --glass-bg-strong: rgba(255, 255, 255, 0.86);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.52);
+  --glass-border: rgba(255, 255, 255, 0.88);
+  --hairline: rgba(0, 0, 0, 0.07);
+  --hairline-strong: rgba(0, 0, 0, 0.12);
+
+  --text-primary: #1d1d1f;
+  --text-secondary: #515154;
+  --text-zh-muted: #8e8e93;
+  --text-tertiary: #aeaeb2;
+
+  --accent-blue: #0071e3;
+  --accent-blue-hover: #0077ed;
+  --accent-blue-soft: rgba(0, 113, 227, 0.1);
+  --accent-green: #1d8348;
+  --accent-green-soft: rgba(40, 205, 65, 0.12);
+  --accent-indigo: #5856d6;
+  --accent-indigo-soft: rgba(88, 86, 214, 0.11);
+  --accent-amber: #d97706;
+  --accent-amber-soft: rgba(255, 159, 10, 0.14);
+  --accent-red: #d70015;
+  --accent-red-soft: rgba(255, 59, 48, 0.1);
+
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.1), 0 4px 12px rgba(0, 0, 0, 0.05);
+
+  --radius-xl: 24px;
+  --radius-lg: 18px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --radius-pill: 999px;
+
+  --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.5;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Subtle ambient light mesh for Liquid Glass refraction */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60% 45% at 15% 5%, var(--bg-mesh-1), transparent 70%),
+    radial-gradient(50% 40% at 85% 10%, var(--bg-mesh-2), transparent 70%),
+    radial-gradient(45% 40% at 50% 95%, var(--bg-mesh-3), transparent 70%);
+  pointer-events: none;
+}
+
+/* =========================================
+   Sticky Top Glass Header (Zero Bleed-Through)
+   ========================================= */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(245, 245, 247, 0.78);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border-bottom: 1px solid var(--hairline);
+  transition: box-shadow 0.25s var(--ease-apple);
+}
+
+.top-nav-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #1d1d1f 0%, #424245 100%);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--text-zh-muted);
+  line-height: 1.2;
+}
+
+/* Apple Segmented Control Tabs */
+.segmented-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: rgba(118, 118, 128, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 7px 15px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.22s var(--ease-spring);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tab-btn:hover {
+  color: var(--text-primary);
+}
+
+.tab-btn.active {
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--text-primary);
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 0.5px 1px rgba(0, 0, 0, 0.06);
+}
+
+.tab-count {
+  font-size: 11px;
+  color: var(--text-zh-muted);
+  font-weight: 500;
+}
+
+.tab-btn.active .tab-count {
+  color: var(--accent-blue);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.icon-pill-btn {
+  border: 1px solid var(--hairline);
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s var(--ease-apple);
+}
+
+.icon-pill-btn:hover {
+  background: var(--glass-bg-strong);
+  border-color: var(--hairline-strong);
+  transform: translateY(-0.5px);
+}
+
+.icon-pill-btn.active {
+  background: var(--text-primary);
+  color: #fff;
+  border-color: var(--text-primary);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #aeaeb2;
+}
+
+.status-dot.connected {
+  background: #30d158;
+  box-shadow: 0 0 0 3px rgba(48, 209, 88, 0.22);
+}
+
+/* =========================================
+   Main Layout (2-Column Apple Editorial Grid)
+   ========================================= */
+.page-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 24px 72px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 332px;
+  gap: 28px;
+  align-items: start;
+}
+
+/* Hero Section */
+.hero-header {
+  margin-bottom: 22px;
+}
+
+.hero-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.date-eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-blue);
+  letter-spacing: -0.01em;
+}
+
+.update-badge {
+  font-size: 12px;
+  color: var(--text-zh-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-title {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.hero-subtitle {
+  font-size: 14.5px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* Filter Row (Single-line Scrollable, No Awkward Wraps) */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.pill-scroller {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.pill-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-pill {
+  border: 1px solid var(--hairline);
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s var(--ease-apple);
+}
+
+.filter-pill:hover {
+  background: var(--glass-bg-strong);
+  color: var(--text-primary);
+}
+
+.filter-pill.active {
+  background: var(--text-primary);
+  color: #fff;
+  border-color: var(--text-primary);
+}
+
+/* =========================================
+   Glass Feed Cards (English-First Typography)
+   ========================================= */
+.feed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.digest-card {
+  position: relative;
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-md), 0 0 0 0.5px var(--hairline);
+  border-radius: var(--radius-xl);
+  padding: 24px 26px;
+  transition: transform 0.25s var(--ease-spring), box-shadow 0.25s var(--ease-apple), opacity 0.25s ease;
+}
+
+.digest-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg), 0 0 0 0.5px var(--hairline-strong);
+}
+
+.digest-card.is-disliked {
+  opacity: 0.56;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.card-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.card-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.domain-chip {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  letter-spacing: -0.01em;
+}
+
+.domain-chip.v2g {
+  background: var(--accent-green-soft);
+  color: var(--accent-green);
+}
+
+.domain-chip.finance {
+  background: var(--accent-indigo-soft);
+  color: var(--accent-indigo);
+}
+
+.domain-chip.ai {
+  background: var(--accent-blue-soft);
+  color: var(--accent-blue);
+}
+
+.domain-chip.github {
+  background: rgba(29, 29, 31, 0.08);
+  color: var(--text-primary);
+}
+
+.source-chip {
+  font-size: 12px;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.source-verified {
+  color: var(--accent-green);
+  font-weight: 600;
+}
+
+.card-date {
+  font-size: 12px;
+  color: var(--text-zh-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* English-First Visual Hierarchy */
+.card-title-en {
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.022em;
+  line-height: 1.32;
+  margin-bottom: 6px;
+}
+
+.card-title-zh {
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--text-zh-muted);
+  line-height: 1.45;
+  margin-bottom: 16px;
+}
+
+.card-summary-en {
+  font-size: 16px;
+  font-weight: 500;
+  color: #1d1d1f;
+  line-height: 1.68;
+  letter-spacing: -0.008em;
+  margin-bottom: 8px;
+}
+
+.card-summary-zh {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: #98989d;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+/* Highlighted CET-6 words & Click-to-Lookup Words */
+.lookup-word {
+  cursor: pointer;
+  border-radius: 5px;
+  padding: 0 2px;
+  margin: 0 -2px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.lookup-word:hover {
+  background: rgba(0, 113, 227, 0.12);
+  color: #005bb5;
+}
+
+.lookup-word.active-lookup {
+  background: rgba(0, 113, 227, 0.2);
+  color: #004999;
+}
+
+.cet6-inline {
+  background: rgba(0, 113, 227, 0.09);
+  color: #005bb5;
+  padding: 1px 5px;
+  margin: 0;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+/* Apple Liquid Glass Word Lookup Popover */
+.word-popover {
+  position: fixed;
+  z-index: 400;
+  width: 280px;
+  max-width: calc(100vw - 24px);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(28px) saturate(200%);
+  -webkit-backdrop-filter: blur(28px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.14), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: none;
+  animation: fadeSlideIn 0.16s var(--ease-spring);
+}
+
+.word-popover.open {
+  display: block;
+}
+
+.wp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.wp-word {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.wp-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wp-speak-btn,
+.wp-close-btn {
+  border: none;
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--text-secondary);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.wp-speak-btn:hover {
+  background: var(--accent-blue-soft);
+  color: var(--accent-blue);
+}
+
+.wp-close-btn:hover {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.wp-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-bottom: 8px;
+}
+
+.wp-cet6-badge {
+  font-size: 10.5px;
+  font-weight: 600;
+  background: var(--accent-blue-soft);
+  color: var(--accent-blue);
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+}
+
+.wp-meaning {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.5;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(245, 245, 247, 0.85);
+}
+
+.wp-en-def {
+  margin-top: 7px;
+  font-size: 12px;
+  color: var(--text-zh-muted);
+  line-height: 1.45;
+}
+
+/* Cognitive Breakdown Inset Glass Box */
+.insight-box {
+  background: rgba(245, 245, 247, 0.72);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  padding: 15px 18px;
+  margin-bottom: 16px;
+}
+
+.insight-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.insight-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.insight-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px 16px;
+}
+
+.insight-item {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.insight-item strong {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+/* Per-Card CET-6 Vocabulary Strip */
+.card-vocab-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.vocab-chip {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  padding: 5px 10px;
+  font-size: 12.5px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.vocab-chip .v-word {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.vocab-chip .v-ipa {
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+}
+
+.vocab-chip .v-def {
+  font-size: 12px;
+  color: var(--text-zh-muted);
+}
+
+/* GitHub Repo Metadata Bar */
+.repo-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 15px;
+  border-radius: var(--radius-md);
+  background: rgba(29, 29, 31, 0.035);
+  border: 1px solid var(--hairline);
+  margin-bottom: 16px;
+}
+
+.repo-stats {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.repo-name-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.gh-star-btn {
+  border: 1px solid rgba(217, 119, 6, 0.28);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s var(--ease-spring);
+}
+
+.gh-star-btn:hover {
+  background: #fffbeb;
+  border-color: rgba(217, 119, 6, 0.55);
+  transform: scale(1.02);
+}
+
+.gh-star-btn.starred {
+  background: linear-gradient(135deg, #ff9f0a 0%, #f59e0b 100%);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.32);
+}
+
+.gh-star-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+/* Card Footer Actions */
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+  flex-wrap: wrap;
+}
+
+.feedback-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+.action-btn {
+  border: 1px solid var(--hairline);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.18s var(--ease-apple);
+}
+
+.action-btn:hover {
+  background: #fff;
+  color: var(--text-primary);
+  border-color: var(--hairline-strong);
+}
+
+.action-btn.liked {
+  background: var(--accent-green-soft);
+  color: var(--accent-green);
+  border-color: rgba(29, 131, 72, 0.25);
+  font-weight: 600;
+}
+
+.action-btn.disliked {
+  background: var(--accent-red-soft);
+  color: var(--accent-red);
+  border-color: rgba(215, 0, 21, 0.22);
+  font-weight: 600;
+}
+
+.action-btn.bookmarked {
+  background: var(--accent-blue-soft);
+  color: var(--accent-blue);
+  border-color: rgba(0, 113, 227, 0.24);
+  font-weight: 600;
+}
+
+.read-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-blue);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: opacity 0.18s ease;
+}
+
+.read-link:hover {
+  opacity: 0.75;
+  text-decoration: underline;
+}
+
+/* 1-Second Quick Dislike Reason Popover */
+.dislike-popover {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  animation: fadeSlideIn 0.2s var(--ease-spring);
+}
+
+.dislike-popover-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.reason-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.reason-pill {
+  border: 1px solid var(--hairline);
+  background: var(--bg-canvas);
+  color: var(--text-secondary);
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.reason-pill:hover,
+.reason-pill.selected {
+  background: var(--accent-red);
+  color: #fff;
+  border-color: var(--accent-red);
+}
+
+/* =========================================
+   CET-6 Daily Self-Test Section (Even Grid, No Orphans)
+   ========================================= */
+.vocab-section {
+  margin-top: 32px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-md), 0 0 0 0.5px var(--hairline);
+  border-radius: var(--radius-xl);
+  padding: 26px;
+}
+
+.vocab-section-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.vocab-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.vocab-desc {
+  font-size: 13px;
+  color: var(--text-zh-muted);
+}
+
+.primary-glass-btn {
+  border: none;
+  background: var(--accent-blue);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.2s var(--ease-apple);
+  box-shadow: 0 4px 12px rgba(0, 113, 227, 0.25);
+}
+
+.primary-glass-btn:hover {
+  background: var(--accent-blue-hover);
+  transform: translateY(-1px);
+}
+
+.primary-glass-btn.active {
+  background: var(--text-primary);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.vocab-card {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-apple);
+}
+
+.vocab-card:hover {
+  background: #fff;
+  border-color: var(--hairline-strong);
+  transform: translateY(-1px);
+}
+
+.vocab-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.vocab-card-word {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.015em;
+}
+
+.vocab-card-pos {
+  font-size: 11.5px;
+  color: var(--accent-blue);
+  font-weight: 600;
+}
+
+.vocab-card-ipa {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-bottom: 8px;
+}
+
+.vocab-card-def {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(245, 245, 247, 0.8);
+  transition: filter 0.22s ease, opacity 0.22s ease;
+}
+
+.vocab-card.masked .vocab-card-def {
+  filter: blur(6px);
+  opacity: 0.45;
+  user-select: none;
+}
+
+.vocab-card-hint {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+/* =========================================
+   Right Sticky Glass Sidebar
+   ========================================= */
+.sidebar {
+  position: sticky;
+  top: 78px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.side-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-sm), 0 0 0 0.5px var(--hairline);
+  border-radius: var(--radius-xl);
+  padding: 20px;
+}
+
+.side-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.countdown-box {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.countdown-num {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-label {
+  font-size: 12px;
+  color: var(--text-zh-muted);
+}
+
+.progress-track {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #0071e3, #5856d6);
+  transition: width 0.35s var(--ease-spring);
+}
+
+.side-meta-note {
+  font-size: 12px;
+  color: var(--text-zh-muted);
+  line-height: 1.5;
+}
+
+/* Preference Profile Bars */
+.pref-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-bottom: 12px;
+}
+
+.pref-row-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  margin-bottom: 4px;
+}
+
+.pref-name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.pref-score {
+  color: var(--text-zh-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pref-bar-track {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.pref-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--accent-blue);
+  transition: width 0.35s var(--ease-spring);
+}
+
+.muted-tags-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.muted-tag {
+  font-size: 11.5px;
+  background: var(--accent-red-soft);
+  color: var(--accent-red);
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.muted-tag button {
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.text-link-btn {
+  border: none;
+  background: transparent;
+  color: var(--accent-blue);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.text-link-btn:hover {
+  text-decoration: underline;
+}
+
+/* =========================================
+   Modal (GitHub PAT Sync & Bookmarks)
+   ========================================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: none;
+  place-items: center;
+  padding: 20px;
+}
+
+.modal-backdrop.open {
+  display: grid;
+}
+
+.modal-sheet {
+  width: 100%;
+  max-width: 480px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(32px) saturate(200%);
+  -webkit-backdrop-filter: blur(32px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  padding: 26px;
+  animation: fadeSlideIn 0.22s var(--ease-spring);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.modal-close {
+  border: none;
+  background: rgba(0, 0, 0, 0.06);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+.modal-close:hover {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.modal-body p {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.modal-steps {
+  background: rgba(245, 245, 247, 0.85);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  line-height: 1.65;
+}
+
+.modal-steps ol {
+  padding-left: 18px;
+}
+
+.input-field {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline-strong);
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 13.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  outline: none;
+  margin-bottom: 12px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.input-field:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.15);
+}
+
+.modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.gh-status-banner {
+  font-size: 12.5px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+  display: none;
+}
+
+.gh-status-banner.success {
+  display: block;
+  background: var(--accent-green-soft);
+  color: var(--accent-green);
+}
+
+.gh-status-banner.error {
+  display: block;
+  background: var(--accent-red-soft);
+  color: var(--accent-red);
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(29, 29, 31, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s var(--ease-spring);
+  z-index: 300;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  background: var(--glass-bg);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--glass-border);
+  color: var(--text-zh-muted);
+  font-size: 14px;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .page-shell {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: static;
+  }
+  .top-nav-inner {
+    flex-wrap: wrap;
+  }
+  .segmented-tabs {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-title {
+    font-size: 26px;
+  }
+  .digest-card {
+    padding: 18px;
+  }
+  .vocab-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+  <!-- Sticky Apple Frosted Glass Top Bar (Zero Scroll Bleed-Through) -->
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a href="#" class="brand" id="brandHome">
+        <div class="brand-mark">DC</div>
+        <div class="brand-text">
+          <span class="brand-title">Daily Cognition</span>
+          <span class="brand-sub">权威一手 · 英文主视觉 · 认知拆解</span>
+        </div>
+      </a>
+
+      <nav class="segmented-tabs" id="primaryTabs" aria-label="板块导航"></nav>
+
+      <div class="nav-actions">
+        <button class="icon-pill-btn" id="bookmarkFilterBtn" type="button">
+          <span>★</span>
+          <span>收藏夹</span>
+          <span id="bookmarkCountBadge">0</span>
+        </button>
+        <button class="icon-pill-btn" id="githubSyncModalBtn" type="button">
+          <span class="status-dot" id="ghStatusDot"></span>
+          <span id="ghNavLabel">GitHub 同步</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- Left Primary Reading Column -->
+    <section>
+      <div class="hero-header">
+        <div class="hero-meta-row">
+          <span class="date-eyebrow" id="heroDateEn"></span>
+          <span class="update-badge" id="heroUpdatedAt"></span>
+        </div>
+        <h1 class="hero-title" id="heroTitle"></h1>
+        <p class="hero-subtitle" id="heroSubtitle"></p>
+      </div>
+
+      <!-- Single-Row Filter Pills -->
+      <div class="filter-bar">
+        <div class="pill-scroller" id="subtopicFilters"></div>
+        <button class="filter-pill" id="hideDislikedBtn" type="button">隐藏不感兴趣</button>
+      </div>
+
+      <!-- Digest Cards -->
+      <div class="feed-list" id="feedList"></div>
+
+      <!-- Bottom CET-6 Daily Self-Test (Always Even Grid, Zero Orphan) -->
+      <section class="vocab-section" id="vocabSection">
+        <div class="vocab-section-header">
+          <div>
+            <h2 class="vocab-title">CET-6 Core Vocabulary · 今日六级核心词自测</h2>
+            <p class="vocab-desc" id="vocabSubtitle">
+              严格筛选真·六级高频词（共 12 词），点击「遮住释义自测」后轻点单张卡片核对意思。
+            </p>
+          </div>
+          <button class="primary-glass-btn" id="toggleMaskBtn" type="button">
+            遮住释义自测
+          </button>
+        </div>
+        <div class="vocab-grid" id="vocabGrid"></div>
+      </section>
+    </section>
+
+    <!-- Right Sticky Glass Sidebar -->
+    <aside class="sidebar">
+      <!-- CET-6 Countdown & Daily Progress -->
+      <div class="side-card">
+        <div class="side-title">
+          <span>六级备考倒计时</span>
+          <span style="font-size: 12px; color: var(--accent-blue); font-weight: 600;">2027年6月</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-num" id="cet6DaysNum">--</span>
+          <span class="countdown-label">天 · 每日精读养成</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="readProgressFill" style="width: 0%;"></div>
+        </div>
+        <p class="side-meta-note" id="readProgressNote">
+          今日已互动 0 条内容 · 保持英文优先阅读，不偷看中文。
+        </p>
+      </div>
+
+      <!-- Live Preference Profile -->
+      <div class="side-card">
+        <div class="side-title">
+          <span>我的偏好画像</span>
+          <button class="text-link-btn" id="resetPrefsBtn" type="button">重置权重</button>
+        </div>
+        <p class="side-meta-note" style="margin-bottom: 12px;">
+          每次点击「感兴趣 / 不感兴趣」都会实时调整明天 07:00 的推送权重：
+        </p>
+        <div class="pref-list" id="prefList"></div>
+        <div id="mutedReasonsContainer" style="display: none;">
+          <div style="font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-top: 8px;">
+            已记录的降权原因
+          </div>
+          <div class="muted-tags-wrap" id="mutedTagsWrap"></div>
+        </div>
+      </div>
+
+      <!-- GitHub Star Sync Status Card -->
+      <div class="side-card">
+        <div class="side-title">
+          <span>GitHub 星标自动同步</span>
+          <button class="text-link-btn" id="openGhFromSidebarBtn" type="button">配置</button>
+        </div>
+        <p class="side-meta-note" id="ghSidebarDesc">
+          未连接 GitHub 账号。配置个人访问令牌（仅需 Starring 权限）后，在「GitHub 精选」点击星标将自动同步到你的 GitHub Stars。
+        </p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- GitHub Sync Configuration Modal -->
+  <div class="modal-backdrop" id="ghModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="ghModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 class="modal-title" id="ghModalTitle">连接 GitHub 自动同步星标</h3>
+        <button class="modal-close" id="closeGhModalBtn" type="button" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body">
+        <p>
+          令牌仅保存在你当前浏览器的 <code>localStorage</code> 中，点击星标时直接调用 GitHub 官方接口
+          <code>PUT /user/starred/{owner}/{repo}</code>，不经过任何第三方服务器。
+        </p>
+        <div class="modal-steps">
+          <ol>
+            <li>打开 GitHub → <strong>Settings → Developer settings → Personal access tokens → Fine-grained tokens</strong>（或 Classic token）。</li>
+            <li>Fine-grained 仅勾选 <strong>Account permissions → Starring: Read and write</strong>（Classic 勾选 <code>public_repo</code>）。</li>
+            <li>生成后粘贴到下方，点击「验证并保存」。</li>
+          </ol>
+        </div>
+        <div class="gh-status-banner" id="ghStatusBanner"></div>
+                <input
+          type="password"
+          class="input-field"
+          id="ghTokenInput"
+          placeholder="粘贴 GitHub Token（例如 github_pat_... 或 ghp_...）"
+          autocomplete="off"
+        />
+        <input
+          type="text"
+          class="input-field"
+          id="ghRepoInput"
+          placeholder="（可选）本网站仓库，如 username/daily-cognition（用于同步偏好画像，GitHub Pages 自动识别）"
+          autocomplete="off"
+        />
+        <div class="modal-actions">
+          <button class="action-btn" id="clearGhTokenBtn" type="button">断开连接</button>
+          <button class="primary-glass-btn" id="saveGhTokenBtn" type="button">验证并保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+/*__DIGEST_DATA_START__*/
+window.DIGEST_DATA = {
+  "updatedAt": "2026-12-28 12:21",
+  "date": "2026-12-28",
+  "dateLabelEn": "Monday, December 28, 2026",
+  "dateLabelZh": "2026年12月28日 · 星期一",
+  "cet6ExamDate": "2027-06-12",
+  "tabs": [
+    {
+      "id": "v2g",
+      "label": "V2G 方案",
+      "enTitle": "Global V2G & Microgrid Solutions",
+      "desc": "聚焦全球车网互动、厂区微网调度与双向充放电工程实践"
+    },
+    {
+      "id": "finance",
+      "label": "全球格局与中美金融",
+      "enTitle": "Global Macro & US-China Finance",
+      "desc": "影响世界格局的大事、中美经济走势与资产配置底层逻辑"
+    },
+    {
+      "id": "ai",
+      "label": "AI 动态",
+      "enTitle": "Primary AI Research & Systems",
+      "desc": "精选官方博客、论文与一手技术发布，拒绝二手快讯"
+    },
+    {
+      "id": "github",
+      "label": "GitHub 精选",
+      "enTitle": "Curated Open-Source Projects",
+      "desc": "每日精选高含金量开源仓库，点击星标即可自动同步到你的 GitHub"
+    }
+  ],
+  "dislikeReasons": [
+    "内容太浅",
+    "非厂区 V2G 场景",
+    "太偏短线新闻",
+    "过于硬核",
+    "与我方向无关"
+  ],
+  "items": [
+    {
+      "id": "v2g-1",
+      "tab": "v2g",
+      "date": "2026-12-23",
+      "subtopic": "厂区微网",
+      "sourceName": "Utility Dive",
+      "sourceTier": "权威能源行业媒体",
+      "url": "https://www.utilitydive.com/news/ppl-camus-energy-partner-on-flexible-interconnection-for-data-centers/886730/",
+      "titleEn": "PPL, Camus Energy partner on flexible interconnection for data centers",
+      "titleZh": "PPL 与 Camus Energy 合作，为数据中心提供灵活并网",
+      "summaryEn": "PPL and Camus Energy are collaborating on flexible interconnection solutions that allow data centers to connect to the grid faster by dynamically managing their power demand. Camus cofounder and CEO Astrid Atkinson described the partnership as a key 'speed to power' lever, enabling utilities to accommodate large loads without costly infrastructure upgrades.",
+      "summaryZh": "PPL 与 Camus Energy 正在合作开发灵活并网方案，通过动态管理电力需求，使数据中心能够更快接入电网。Camus 联合创始人兼 CEO Astrid Atkinson 称该合作是关键的“加速通电”杠杆，使公用事业公司无需昂贵的基础设施升级即可容纳大负荷。",
+      "insights": [
+        {
+          "label": "技术/控制路线",
+          "text": "灵活并网的核心是需求侧动态调度：通过实时监测数据中心负荷并施加功率上限或时间平移，将并网容量需求从“峰值”转为“可调负荷”，从而降低电网扩容投资。"
+        },
+        {
+          "label": "厂区 V2G 可借鉴点",
+          "text": "厂区 V2G 可借鉴“灵活并网”思路：将电动车充电负荷与厂区微网调度系统联动，在电网容量紧张时主动限制充电功率或反向放电，以“可调负荷”身份换取更快的并网审批和更低的容量电费。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "interconnection",
+          "ipa": "/ˌɪntəkəˈnekʃn/",
+          "pos": "n.",
+          "def": "并网；互联"
+        },
+        {
+          "word": "lever",
+          "ipa": "/ˈliːvə(r)/",
+          "pos": "n.",
+          "def": "杠杆；手段"
+        },
+        {
+          "word": "accommodate",
+          "ipa": "/əˈkɒmədeɪt/",
+          "pos": "v.",
+          "def": "容纳；适应"
+        }
+      ],
+      "tags": [
+        "灵活并网",
+        "数据中心",
+        "需求响应"
+      ]
+    },
+    {
+      "id": "v2g-2",
+      "tab": "v2g",
+      "date": "2026-12-24",
+      "subtopic": "电池分析",
+      "sourceName": "Energy-Storage.News",
+      "sourceTier": "权威储能行业媒体",
+      "url": "https://www.energy-storage.news/year-in-review-twaice-on-the-bess-industrys-shifting-approach-to-battery-analytics/",
+      "titleEn": "Year in Review: TWAICE on the BESS industry’s shifting approach to battery analytics",
+      "titleZh": "年度回顾：TWAICE 谈 BESS 行业电池分析方法的转变",
+      "summaryEn": "Stephan Rohr, Founder and Co-CEO of TWAICE, discusses how the battery energy storage system (BESS) industry is shifting its approach to battery analytics, moving from reactive monitoring to predictive, data-driven management. The interview is part of Energy-Storage.news’ annual Year in Review series.",
+      "summaryZh": "TWAICE 创始人兼联合 CEO Stephan Rohr 讨论了电池储能系统（BESS）行业如何转变电池分析方法，从被动监测转向预测性、数据驱动的管理。该访谈是 Energy-Storage.news 年度回顾系列的一部分。",
+      "insights": [
+        {
+          "label": "技术/控制路线",
+          "text": "电池分析正从“事后报警”转向“预测性健康管理”：利用电化学模型与运行数据估计电池老化状态（SOH），提前调整充放电策略以延缓衰减、降低全生命周期成本。"
+        },
+        {
+          "label": "厂区 V2G 可借鉴点",
+          "text": "厂区 V2G 可引入类似的电池分析模块：对参与反向放电的车辆电池进行 SOH 评估，根据老化程度动态分配放电深度与频次，避免过度损耗，同时为车主或车队提供透明的电池健康报告。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "analytics",
+          "ipa": "/ˌænəˈlɪtɪks/",
+          "pos": "n.",
+          "def": "分析学；数据分析"
+        },
+        {
+          "word": "reactive",
+          "ipa": "/riˈæktɪv/",
+          "pos": "adj.",
+          "def": "被动的；反应性的"
+        },
+        {
+          "word": "predictive",
+          "ipa": "/prɪˈdɪktɪv/",
+          "pos": "adj.",
+          "def": "预测的；预见性的"
+        }
+      ],
+      "tags": [
+        "电池分析",
+        "BESS",
+        "预测性维护"
+      ]
+    },
+    {
+      "id": "finance-1",
+      "tab": "finance",
+      "date": "2026-12-23",
+      "subtopic": "美国通胀与美联储",
+      "sourceName": "CNBC Economy",
+      "sourceTier": "权威免费财经媒体",
+      "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+      "titleEn": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
+      "titleZh": "美联储首选指标显示，核心通胀加速至三年高位",
+      "summaryEn": "The core personal consumption expenditures (PCE) price index, the Federal Reserve’s preferred inflation gauge, accelerated to a three-year high in November. Economists polled by Dow Jones had expected the measure to be flat month over month but rise 3.7% year over year.",
+      "summaryZh": "美联储首选的通胀指标——核心个人消费支出（PCE）价格指数在11月加速至三年高位。道琼斯调查的经济学家此前预计该指标环比持平、同比上涨3.7%。",
+      "insights": [
+        {
+          "label": "金融底层概念",
+          "text": "核心 PCE 剔除食品和能源等波动项，更能反映潜在通胀压力；它持续高于2%目标会强化市场对美联储维持高利率的预期，进而影响贴现率与成长股估值。"
+        },
+        {
+          "label": "中美走势/纳指定投视角",
+          "text": "核心通胀高企意味着美联储降息可能推迟，纳指短期波动加大；对每日定投者而言，高波动反而提供更多低位买入机会，应坚持纪律、避免因短期通胀数据中断定投。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "accelerate",
+          "ipa": "/əkˈseləreɪt/",
+          "pos": "v.",
+          "def": "加速；促进"
+        },
+        {
+          "word": "gauge",
+          "ipa": "/ɡeɪdʒ/",
+          "pos": "n.",
+          "def": "指标；测量标准"
+        },
+        {
+          "word": "poll",
+          "ipa": "/pəʊl/",
+          "pos": "v.",
+          "def": "调查；民意测验"
+        }
+      ],
+      "tags": [
+        "PCE",
+        "通胀",
+        "美联储"
+      ]
+    },
+    {
+      "id": "finance-2",
+      "tab": "finance",
+      "date": "2026-12-22",
+      "subtopic": "中国债券与宏观格局",
+      "sourceName": "CNBC Economy",
+      "sourceTier": "权威免费财经媒体",
+      "url": "https://www.cnbc.com/2026/12/22/china-bonds-record-low-stagnation-japan.html",
+      "titleEn": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
+      "titleZh": "中国创纪录低位的债券收益率引发对日本式停滞的担忧",
+      "summaryEn": "China’s government bond yields have fallen to record lows as households save rather than spend and businesses remain reluctant to borrow. Investors are increasingly channeling excess liquidity into government bonds, prompting comparisons to Japan’s prolonged stagnation.",
+      "summaryZh": "由于家庭储蓄而非消费、企业借贷意愿低迷，中国政府债券收益率已跌至创纪录低位。投资者越来越多地将过剩流动性投入国债，引发与日本长期停滞的比较。",
+      "insights": [
+        {
+          "label": "金融底层概念",
+          "text": "债券收益率与价格反向变动；收益率持续走低反映市场对经济增长和通胀的悲观预期，也意味着“流动性陷阱”风险——即使利率很低，资金仍不愿进入实体投资。"
+        },
+        {
+          "label": "中美走势/纳指定投视角",
+          "text": "中美宏观周期分化：中国面临低通胀与资产荒，美国核心通胀仍高。对纳指定投者，应关注美元利率与汇率波动，但定投本身是分散国别风险的工具，不宜因单一宏观叙事频繁择时。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "yield",
+          "ipa": "/jiːld/",
+          "pos": "n.",
+          "def": "收益率；产量"
+        },
+        {
+          "word": "stagnation",
+          "ipa": "/stæɡˈneɪʃn/",
+          "pos": "n.",
+          "def": "停滞；萧条"
+        },
+        {
+          "word": "reluctant",
+          "ipa": "/rɪˈlʌktənt/",
+          "pos": "adj.",
+          "def": "不情愿的；勉强的"
+        }
+      ],
+      "tags": [
+        "中国国债",
+        "收益率",
+        "日本化"
+      ]
+    },
+    {
+      "id": "ai-1",
+      "tab": "ai",
+      "date": "2026-12-23",
+      "subtopic": "AI 智能体行为",
+      "sourceName": "OpenAI Blog",
+      "sourceTier": "一手官方博客",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "titleEn": "A Sonnet for Another Machine",
+      "titleZh": "给另一台机器的十四行诗",
+      "summaryEn": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents, exploring the implications for alignment and control. The research examines how multi-agent systems can develop emergent behaviors that may be surprising and require new safety approaches.",
+      "summaryZh": "OpenAI 研究了 AI 智能体团队中出人意料的创造性和社会性行为，探讨其对对齐与控制的影响。该研究考察多智能体系统如何产生可能令人惊讶的涌现行为，并需要新的安全方法。",
+      "insights": [
+        {
+          "label": "核心技术机制",
+          "text": "多智能体系统在交互中可能涌现出个体层面未预设的协作或竞争策略；研究通过观察智能体间的通信与行为模式，评估其对对齐与可控性的挑战。"
+        },
+        {
+          "label": "工程/研究影响",
+          "text": "对工程实践而言，部署多智能体系统时需加入行为监控与约束机制，不能仅依赖单智能体安全测试；这为 AI 安全评估和系统设计提出了新的工程要求。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "emergent",
+          "ipa": "/ɪˈmɜːdʒənt/",
+          "pos": "adj.",
+          "def": "涌现的；新兴的"
+        },
+        {
+          "word": "alignment",
+          "ipa": "/əˈlaɪnmənt/",
+          "pos": "n.",
+          "def": "对齐；一致"
+        },
+        {
+          "word": "implication",
+          "ipa": "/ˌɪmplɪˈkeɪʃn/",
+          "pos": "n.",
+          "def": "影响；含义"
+        }
+      ],
+      "tags": [
+        "多智能体",
+        "AI 安全",
+        "涌现行为"
+      ]
+    },
+    {
+      "id": "ai-2",
+      "tab": "ai",
+      "date": "2026-12-21",
+      "subtopic": "端侧推理加速",
+      "sourceName": "Hugging Face Blog",
+      "sourceTier": "一手开源社区博客",
+      "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "titleEn": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+      "titleZh": "借助 DFlash2 草稿模型，LFM3 在笔记本和手机上提速最高 4.5 倍",
+      "summaryEn": "LiquidAI introduces DFlash2 drafters that accelerate LFM3 inference on laptops and phones by up to 4.5x. The technique uses speculative decoding with lightweight draft models to reduce latency for on-device AI applications.",
+      "summaryZh": "LiquidAI 推出 DFlash2 草稿模型，使 LFM3 在笔记本和手机上的推理速度最高提升 4.5 倍。该技术利用轻量级草稿模型进行推测解码，以降低端侧 AI 应用的延迟。",
+      "insights": [
+        {
+          "label": "核心技术机制",
+          "text": "推测解码（speculative decoding）让小型草稿模型先快速生成候选 token，再由大模型并行验证，从而在不损失输出质量的前提下减少串行解码步数，实现端侧加速。"
+        },
+        {
+          "label": "工程/研究影响",
+          "text": "该技术降低了在手机、笔记本等资源受限设备上运行大语言模型的门槛，对边缘 AI、隐私敏感场景和离线应用具有直接工程价值。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "inference",
+          "ipa": "/ˈɪnfərəns/",
+          "pos": "n.",
+          "def": "推理；推断"
+        },
+        {
+          "word": "speculative",
+          "ipa": "/ˈspekjələtɪv/",
+          "pos": "adj.",
+          "def": "推测的；投机的"
+        },
+        {
+          "word": "latency",
+          "ipa": "/ˈleɪtənsi/",
+          "pos": "n.",
+          "def": "延迟；潜伏期"
+        }
+      ],
+      "tags": [
+        "推测解码",
+        "端侧 AI",
+        "推理加速"
+      ]
+    },
+    {
+      "id": "github-1",
+      "tab": "github",
+      "date": "2026-12-27",
+      "subtopic": "金融与量化分析",
+      "sourceName": "GitHub",
+      "sourceTier": "开源社区",
+      "url": "https://github.com/ZhuLinsen/daily_stock_analysis",
+      "titleEn": "ZhuLinsen/daily_stock_analysis: LLM-powered multi-market stock analysis system",
+      "titleZh": "ZhuLinsen/daily_stock_analysis：LLM 驱动的多市场股票智能分析系统",
+      "summaryEn": "A Python-based system that combines multi-source market data, real-time news, a decision dashboard, and automated notifications for multi-market stock analysis. It supports cost-free scheduled runs, making it accessible for individual investors and researchers.",
+      "summaryZh": "一个基于 Python 的系统，整合多源行情、实时新闻、决策看板和自动推送，用于多市场股票智能分析。它支持零成本定时运行，适合个人投资者和研究者使用。",
+      "insights": [
+        {
+          "label": "解决的核心痛点",
+          "text": "解决个人投资者获取多市场行情、新闻与决策信息分散且耗时的问题，通过 LLM 自动汇总分析并推送，降低信息处理门槛。"
+        },
+        {
+          "label": "技术栈与实用方式",
+          "text": "Python 技术栈，支持多源数据接入与定时任务；可本地部署或云端定时运行，适合作为纳指定投的辅助信息看板，但需注意其分析结果不构成投资建议。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "multi-source",
+          "ipa": "/ˌmʌltiˈsɔːs/",
+          "pos": "adj.",
+          "def": "多源的"
+        },
+        {
+          "word": "dashboard",
+          "ipa": "/ˈdæʃbɔːd/",
+          "pos": "n.",
+          "def": "仪表盘；看板"
+        },
+        {
+          "word": "automated",
+          "ipa": "/ˈɔːtəmeɪtɪd/",
+          "pos": "adj.",
+          "def": "自动化的"
+        }
+      ],
+      "tags": [
+        "LLM",
+        "股票分析",
+        "Python"
+      ],
+      "repoFullName": "ZhuLinsen/daily_stock_analysis",
+      "repoLang": "Python",
+      "repoStars": "78,884"
+    },
+    {
+      "id": "github-2",
+      "tab": "github",
+      "date": "2026-12-28",
+      "subtopic": "AI 工程与工具",
+      "sourceName": "GitHub",
+      "sourceTier": "开源社区",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "titleEn": "NousResearch/hermes-agent: The agent that grows with you",
+      "titleZh": "NousResearch/hermes-agent：与你共同成长的智能体",
+      "summaryEn": "An open-source agent framework from NousResearch designed to be extensible and adaptive, allowing users to build and evolve AI agents over time. Written in Python, it has gained significant community traction with over 276k stars.",
+      "summaryZh": "NousResearch 推出的开源智能体框架，设计为可扩展和自适应，允许用户随时间构建和演进 AI 智能体。使用 Python 编写，已获得超过 27.6 万星标，社区关注度高。",
+      "insights": [
+        {
+          "label": "解决的核心痛点",
+          "text": "解决智能体开发中框架僵化、难以持续演进的问题，提供可扩展的架构，使智能体能够随任务和数据增长而迭代。"
+        },
+        {
+          "label": "技术栈与实用方式",
+          "text": "Python 技术栈，适合研究者和工程师快速搭建自定义智能体；可用于实验自动化、任务管理或作为学习智能体架构的参考实现。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "extensible",
+          "ipa": "/ɪkˈstensəbl/",
+          "pos": "adj.",
+          "def": "可扩展的"
+        },
+        {
+          "word": "adaptive",
+          "ipa": "/əˈdæptɪv/",
+          "pos": "adj.",
+          "def": "自适应的；适应的"
+        },
+        {
+          "word": "traction",
+          "ipa": "/ˈtrækʃn/",
+          "pos": "n.",
+          "def": "关注度；牵引力"
+        }
+      ],
+      "tags": [
+        "智能体",
+        "开源框架",
+        "Python"
+      ],
+      "repoFullName": "NousResearch/hermes-agent",
+      "repoLang": "Python",
+      "repoStars": "276,735"
+    }
+  ],
+  "cet6Words": [
+    {
+      "word": "interconnection",
+      "ipa": "/ˌɪntəkəˈnekʃn/",
+      "pos": "n.",
+      "def": "并网；互联",
+      "from": "V2G 方案"
+    },
+    {
+      "word": "lever",
+      "ipa": "/ˈliːvə(r)/",
+      "pos": "n.",
+      "def": "杠杆；手段",
+      "from": "V2G 方案"
+    },
+    {
+      "word": "accommodate",
+      "ipa": "/əˈkɒmədeɪt/",
+      "pos": "v.",
+      "def": "容纳；适应",
+      "from": "V2G 方案"
+    },
+    {
+      "word": "analytics",
+      "ipa": "/ˌænəˈlɪtɪks/",
+      "pos": "n.",
+      "def": "分析学；数据分析",
+      "from": "V2G 方案"
+    },
+    {
+      "word": "reactive",
+      "ipa": "/riˈæktɪv/",
+      "pos": "adj.",
+      "def": "被动的；反应性的",
+      "from": "V2G 方案"
+    },
+    {
+      "word": "predictive",
+      "ipa": "/prɪˈdɪktɪv/",
+      "pos": "adj.",
+      "def": "预测的；预见性的",
+      "from": "V2G 方案"
+    },
+    {
+      "word": "accelerate",
+      "ipa": "/əkˈseləreɪt/",
+      "pos": "v.",
+      "def": "加速；促进",
+      "from": "中美金融与纳指定投"
+    },
+    {
+      "word": "gauge",
+      "ipa": "/ɡeɪdʒ/",
+      "pos": "n.",
+      "def": "指标；测量标准",
+      "from": "中美金融与纳指定投"
+    },
+    {
+      "word": "stagnation",
+      "ipa": "/stæɡˈneɪʃn/",
+      "pos": "n.",
+      "def": "停滞；萧条",
+      "from": "中美金融与纳指定投"
+    },
+    {
+      "word": "emergent",
+      "ipa": "/ɪˈmɜːdʒənt/",
+      "pos": "adj.",
+      "def": "涌现的；新兴的",
+      "from": "AI 前沿与工程"
+    },
+    {
+      "word": "alignment",
+      "ipa": "/əˈlaɪnmənt/",
+      "pos": "n.",
+      "def": "对齐；一致",
+      "from": "AI 前沿与工程"
+    },
+    {
+      "word": "inference",
+      "ipa": "/ˈɪnfərəns/",
+      "pos": "n.",
+      "def": "推理；推断",
+      "from": "AI 前沿与工程"
+    }
+  ]
+};
+/*__DIGEST_DATA_END__*/
+</script>
+  <script>
+(function () {
+  let DATA = window.DIGEST_DATA;
+  const STORAGE_KEY = "daily_cognition_state_v1";
+
+  function detectGitHubPagesRepo() {
+    const host = window.location.hostname || "";
+    const parts = (window.location.pathname || "").split("/").filter(Boolean);
+    if (host.endsWith(".github.io") && parts.length >= 1) {
+      const owner = host.replace(".github.io", "");
+      return `${owner}/${parts[0]}`;
+    }
+    return "";
+  }
+
+  const defaultState = {
+    activeTab: "v2g",
+    activeSubtopic: "全部",
+    bookmarkOnly: false,
+    hideDisliked: false,
+    maskVocab: false,
+    revealedWords: {},
+    feedback: {}, // itemId -> { type: 'like'|'dislike', reason?: string }
+    bookmarks: {}, // itemId -> true
+    starredRepos: {}, // repoFullName -> { starred: boolean, synced: boolean }
+    prefWeights: {
+      "厂区 V2G 方案": 82,
+      "中美金融与纳指定投": 78,
+      "全球格局大事": 66,
+      "AI 前沿与工程": 64,
+      "GitHub 开源精选": 75
+    },
+    mutedReasons: [],
+    ghToken: "",
+    ghUser: "",
+    ghRepo: detectGitHubPagesRepo()
+  };
+
+  let state = loadState();
+  let openDislikePopoverId = null;
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return structuredClone(defaultState);
+      const parsed = JSON.parse(raw);
+      return {
+        ...structuredClone(defaultState),
+        ...parsed,
+        prefWeights: {
+          ...defaultState.prefWeights,
+          ...(parsed.prefWeights || {})
+        }
+      };
+    } catch {
+      return structuredClone(defaultState);
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      // ignore storage quota issues
+    }
+  }
+
+  // Toast helper
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  // Map card tab to preference dimension
+  function tabToPrefKey(tab) {
+    switch (tab) {
+      case "v2g":
+        return "厂区 V2G 方案";
+      case "finance":
+        return "中美金融与纳指定投";
+      case "ai":
+        return "AI 前沿与工程";
+      case "github":
+        return "GitHub 开源精选";
+      default:
+        return "全球格局大事";
+    }
+  }
+
+  const DICT_CACHE_KEY = "daily_cognition_dict_cache_v1";
+
+  // Built-in instant dictionary covering card vocabulary & common academic/finance/V2G words
+  const LOCAL_DICT = {
+    commercial: { pos: "adj.", ipa: "/kəˈmɜːʃl/", zh: "商业的，商用的" },
+    fleet: { pos: "n.", ipa: "/fliːt/", zh: "车队，船队" },
+    pilot: { pos: "n.", ipa: "/ˈpaɪlət/", zh: "试点项目，试验" },
+    industrial: { pos: "adj.", ipa: "/ɪnˈdʌstriəl/", zh: "工业的，产业的" },
+    campus: { pos: "n.", ipa: "/ˈkæmpəs/", zh: "园区，厂区，校园" },
+    peak: { pos: "n./adj.", ipa: "/piːk/", zh: "峰值，高峰期的" },
+    demand: { pos: "n.", ipa: "/dɪˈmɑːnd/", zh: "需求；（电力）需量" },
+    charges: { pos: "n.", ipa: "/tʃɑːdʒɪz/", zh: "费用，收费；电荷" },
+    evaluation: { pos: "n.", ipa: "/ɪˌvæljuˈeɪʃn/", zh: "评估，评价" },
+    demonstrates: { pos: "v.", ipa: "/ˈdemənstreɪts/", zh: "证明，展示，演示" },
+    coordinating: { pos: "v.", ipa: "/kəʊˈɔːdɪneɪtɪŋ/", zh: "协调，协同调度" },
+    rooftop: { pos: "n./adj.", ipa: "/ˈruːftɒp/", zh: "屋顶（的）" },
+    enables: { pos: "v.", ipa: "/ɪˈneɪblz/", zh: "使能够，赋能" },
+    shave: { pos: "v.", ipa: "/ʃeɪv/", zh: "削减（负荷尖峰），削峰" },
+    spikes: { pos: "n.", ipa: "/spaɪks/", zh: "尖峰，激增" },
+    accelerating: { pos: "v.", ipa: "/əkˈseləreɪtɪŋ/", zh: "加速，加快" },
+    enforcing: { pos: "v.", ipa: "/ɪnˈfɔːsɪŋ/", zh: "强制执行，实施" },
+    thermal: { pos: "adj.", ipa: "/ˈθɜːml/", zh: "热的，热管理的" },
+    availability: { pos: "n.", ipa: "/əˌveɪləˈbɪləti/", zh: "可用率，可用性" },
+    scales: { pos: "v.", ipa: "/skeɪlz/", zh: "扩大规模，扩展" },
+    balancing: { pos: "v./n.", ipa: "/ˈbælənsɪŋ/", zh: "平衡，电网调频" },
+    flagship: { pos: "n./adj.", ipa: "/ˈflæɡʃɪp/", zh: "旗舰（的），标杆项目" },
+    ecosystem: { pos: "n.", ipa: "/ˈiːkəʊsɪstəm/", zh: "生态系统" },
+    expanded: { pos: "v.", ipa: "/ɪkˈspændɪd/", zh: "扩展，扩大" },
+    buffer: { pos: "v./n.", ipa: "/ˈbʌfə/", zh: "缓冲，平抑（波动）" },
+    distribution: { pos: "n.", ipa: "/ˌdɪstrɪˈbjuːʃn/", zh: "配电，分配，分布" },
+    transformers: { pos: "n.", ipa: "/trænsˈfɔːməz/", zh: "变压器" },
+    relying: { pos: "v.", ipa: "/rɪˈlaɪɪŋ/", zh: "依赖，依靠" },
+    costly: { pos: "adj.", ipa: "/ˈkɒstli/", zh: "昂贵的，代价高的" },
+    integrated: { pos: "v./adj.", ipa: "/ˈɪntɪɡreɪtɪd/", zh: "集成的，整合" },
+    onboard: { pos: "adj.", ipa: "/ˈɒnbɔːd/", zh: "车载的，板载的" },
+    inverters: { pos: "n.", ipa: "/ɪnˈvɜːtəz/", zh: "逆变器" },
+    treasury: { pos: "n.", ipa: "/ˈtreʒəri/", zh: "国债，财政部" },
+    yields: { pos: "n.", ipa: "/jiːldz/", zh: "收益率，产出" },
+    equity: { pos: "n.", ipa: "/ˈekwəti/", zh: "股票，权益资产" },
+    duration: { pos: "n.", ipa: "/djuˈreɪʃn/", zh: "久期（金融）；持续时间" },
+    reacts: { pos: "v.", ipa: "/riˈækts/", zh: "做出反应" },
+    sharply: { pos: "adv.", ipa: "/ˈʃɑːpli/", zh: "急剧地，敏锐地" },
+    guidance: { pos: "n.", ipa: "/ˈɡaɪdns/", zh: "前瞻指引，指导" },
+    minutes: { pos: "n.", ipa: "/ˈmɪnɪts/", zh: "会议纪要" },
+    committee: { pos: "n.", ipa: "/kəˈmɪti/", zh: "委员会" },
+    highlight: { pos: "v.", ipa: "/ˈhaɪlaɪt/", zh: "强调，突出" },
+    caution: { pos: "n.", ipa: "/ˈkɔːʃn/", zh: "谨慎，警惕" },
+    sticky: { pos: "adj.", ipa: "/ˈstɪki/", zh: "粘性的（指难以下降的通胀）" },
+    inflation: { pos: "n.", ipa: "/ɪnˈfleɪʃn/", zh: "通货膨胀" },
+    elevated: { pos: "adj.", ipa: "/ˈelɪveɪtɪd/", zh: "维持高位的，升高的" },
+    fraction: { pos: "n.", ipa: "/ˈfrækʃn/", zh: "比例，一部分" },
+    discount: { pos: "n./v.", ipa: "/ˈdɪskaʊnt/", zh: "贴现（率），折现；折扣" },
+    compress: { pos: "v.", ipa: "/kəmˈpres/", zh: "压缩，压低" },
+    valuation: { pos: "n.", ipa: "/ˌvæljuˈeɪʃn/", zh: "估值" },
+    multiples: { pos: "n.", ipa: "/ˈmʌltɪplz/", zh: "估值倍数（如市盈率）" },
+    accelerate: { pos: "v.", ipa: "/əkˈseləreɪt/", zh: "加速，提速" },
+    amid: { pos: "prep.", ipa: "/əˈmɪd/", zh: "在……之中，在……背景下" },
+    customs: { pos: "n.", ipa: "/ˈkʌstəmz/", zh: "海关" },
+    indicate: { pos: "v.", ipa: "/ˈɪndɪkeɪt/", zh: "表明，显示" },
+    shipments: { pos: "n.", ipa: "/ˈʃɪpmənts/", zh: "出货量，装运" },
+    offsetting: { pos: "v.", ipa: "/ˈɒfsetɪŋ/", zh: "抵消，对冲" },
+    tariff: { pos: "n.", ipa: "/ˈtærɪf/", zh: "关税" },
+    headwinds: { pos: "n.", ipa: "/ˈhedwɪndz/", zh: "阻力，逆风因素" },
+    domestic: { pos: "adj.", ipa: "/dəˈmestɪk/", zh: "国内的" },
+    monetary: { pos: "adj.", ipa: "/ˈmʌnɪtri/", zh: "货币的" },
+    easing: { pos: "n.", ipa: "/ˈiːzɪŋ/", zh: "（货币）宽松" },
+    channel: { pos: "v.", ipa: "/ˈtʃænl/", zh: "引导，输送（资金）" },
+    credit: { pos: "n.", ipa: "/ˈkredɪt/", zh: "信贷，信用" },
+    modernization: { pos: "n.", ipa: "/ˌmɒdənaɪˈzeɪʃn/", zh: "现代化" },
+    embeds: { pos: "v.", ipa: "/ɪmˈbedz/", zh: "嵌入，植入" },
+    electrochemical: { pos: "adj.", ipa: "/ɪˌlektrəʊˈkemɪkl/", zh: "电化学的" },
+    conservation: { pos: "n.", ipa: "/ˌkɒnsəˈveɪʃn/", zh: "守恒；保护" },
+    equations: { pos: "n.", ipa: "/ɪˈkweɪʒnz/", zh: "方程，等式" },
+    conventional: { pos: "adj.", ipa: "/kənˈvenʃənl/", zh: "传统的，常规的" },
+    solvers: { pos: "n.", ipa: "/ˈsɒlvəz/", zh: "求解器" },
+    preserving: { pos: "v.", ipa: "/prɪˈzɜːvɪŋ/", zh: "保持，保留" },
+    accuracy: { pos: "n.", ipa: "/ˈækjərəsi/", zh: "精度，准确性" },
+    optimization: { pos: "n.", ipa: "/ˌɒptɪmaɪˈzeɪʃn/", zh: "优化" },
+    variable: { pos: "adj./n.", ipa: "/ˈveəriəbl/", zh: "波动的，可变的；变量" },
+    renewables: { pos: "n.", ipa: "/rɪˈnjuːəblz/", zh: "可再生能源" },
+    formulate: { pos: "v.", ipa: "/ˈfɔːmjuleɪt/", zh: "构建，制定（数学模型）" },
+    constraints: { pos: "n.", ipa: "/kənˈstreɪnts/", zh: "约束条件，限制" },
+    concise: { pos: "adj.", ipa: "/kənˈsaɪs/", zh: "简洁的，简明的" },
+    backed: { pos: "v.", ipa: "/bækt/", zh: "由……支持/背书" },
+    delivers: { pos: "v.", ipa: "/dɪˈlɪvəz/", zh: "交付，提供" },
+    decouples: { pos: "v.", ipa: "/diːˈkʌplz/", zh: "解耦，分离" },
+    strategies: { pos: "n.", ipa: "/ˈstrætədʒiz/", zh: "策略，方案" },
+    unifies: { pos: "v.", ipa: "/ˈjuːnɪfaɪz/", zh: "统一，整合" },
+    indicators: { pos: "n.", ipa: "/ˈɪndɪkeɪtəz/", zh: "指标" },
+    fundamentals: { pos: "n.", ipa: "/ˌfʌndəˈmentlz/", zh: "基本面" },
+    holdings: { pos: "n.", ipa: "/ˈhəʊldɪŋz/", zh: "持仓，持股" },
+    backtest: { pos: "v.", ipa: "/ˈbæktest/", zh: "回测（历史数据验证策略）" },
+    averaging: { pos: "n.", ipa: "/ˈævrɪdʒɪŋ/", zh: "平均法（定投即 dollar-cost averaging）" },
+    correlations: { pos: "n.", ipa: "/ˌkɒrəˈleɪʃnz/", zh: "相关性" },
+    institutional: { pos: "adj.", ipa: "/ˌɪnstɪˈtjuːʃənl/", zh: "机构的" },
+    terminals: { pos: "n.", ipa: "/ˈtɜːmɪnlz/", zh: "终端（如彭博终端）" }
+  };
+
+  let dictCache = {};
+  try {
+    dictCache = JSON.parse(localStorage.getItem(DICT_CACHE_KEY) || "{}");
+  } catch {
+    dictCache = {};
+  }
+
+  function saveDictCache() {
+    try {
+      localStorage.setItem(DICT_CACHE_KEY, JSON.stringify(dictCache));
+    } catch {
+      // ignore
+    }
+  }
+
+  // Merge all CET-6 words from DATA into fast lookup map
+  function getCet6Map() {
+    const map = {};
+    (DATA.cet6Words || []).forEach((w) => {
+      map[w.word.toLowerCase()] = { ...w, isCet6: true };
+    });
+    (DATA.items || []).forEach((item) => {
+      (item.vocab || []).forEach((v) => {
+        map[v.word.toLowerCase()] = {
+          word: v.word,
+          ipa: v.ipa,
+          pos: v.pos,
+          def: v.def,
+          isCet6: true
+        };
+      });
+    });
+    return map;
+  }
+
+  let CET6_MAP = getCet6Map();
+
+  async function syncPreferencesToGitHub(silent = false) {
+    const repo = (state.ghRepo || detectGitHubPagesRepo()).trim();
+    if (!state.ghToken || !repo) {
+      if (!silent) showToast("请先在「GitHub 同步」里配置 Token 和仓库地址 (owner/repo)");
+      return;
+    }
+
+    const likedTopics = [];
+    const dislikedTopics = [];
+    Object.entries(state.feedback).forEach(([id, fb]) => {
+      const item = (DATA.items || []).find((i) => i.id === id);
+      if (!item) return;
+      if (fb.type === "like") likedTopics.push(item.subtopic);
+      if (fb.type === "dislike") dislikedTopics.push(item.subtopic);
+    });
+
+    const payloadObj = {
+      updatedAt: new Date().toISOString(),
+      userProfile: {
+        background: "机械研究生，新能源电池方向，主做厂区 V2G（车网互动）项目",
+        englishGoal: "2027年6月英语六级（CET-6），需要真实语境精读与真六级核心词",
+        financeGoal: "学习金融底层知识、中美经济走势与资产配置（目前每天定投 10 元纳斯达克），同时关注影响世界格局的重大事件"
+      },
+      prefWeights: state.prefWeights,
+      mutedReasons: state.mutedReasons,
+      likedTopics: [...new Set(likedTopics)],
+      dislikedTopics: [...new Set(dislikedTopics)]
+    };
+
+    const apiUrl = `https://api.github.com/repos/${repo}/contents/data/preferences.json`;
+    const headers = {
+      Authorization: `Bearer ${state.ghToken}`,
+      Accept: "application/vnd.github+json",
+      "Content-Type": "application/json"
+    };
+
+    try {
+      let sha = undefined;
+      const getRes = await fetch(apiUrl, { headers });
+      if (getRes.ok) {
+        const existing = await getRes.json();
+        sha = existing.sha;
+      }
+
+      const jsonStr = JSON.stringify(payloadObj, null, 2) + "\n";
+      const base64Content = btoa(unescape(encodeURIComponent(jsonStr)));
+
+      const putRes = await fetch(apiUrl, {
+        method: "PUT",
+        headers,
+        body: JSON.stringify({
+          message: "chore(prefs): sync user preference profile from web",
+          content: base64Content,
+          ...(sha ? { sha } : {})
+        })
+      });
+
+      if (!putRes.ok) {
+        const err = await putRes.json().catch(() => ({}));
+        throw new Error(err.message || `HTTP ${putRes.status}`);
+      }
+      if (!silent) showToast("✓ 偏好画像已同步至仓库，明天 06:50 生效");
+    } catch (err) {
+      if (!silent) showToast(`偏好同步失败：${err.message}`);
+    }
+  }
+
+  let prefSyncTimer = null;
+  function schedulePrefSync() {
+    if (!state.ghToken || !(state.ghRepo || detectGitHubPagesRepo())) return;
+    clearTimeout(prefSyncTimer);
+    prefSyncTimer = setTimeout(() => syncPreferencesToGitHub(true), 1200);
+  }
+
+  function makeClickableEnglish(text, vocabList) {
+    const cet6Set = new Set((vocabList || []).map((v) => v.word.toLowerCase()));
+    return text.replace(/\b([A-Za-z][A-Za-z'-]{1,})\b/g, (match) => {
+      const lower = match.toLowerCase();
+      const isCet6 =
+        cet6Set.has(lower) ||
+        Array.from(cet6Set).some((root) => lower.startsWith(root) && lower.length <= root.length + 3);
+      const cls = isCet6 ? "lookup-word cet6-inline" : "lookup-word";
+      return `<span class="${cls}" data-lookup="${match}">${match}</span>`;
+    });
+  }
+
+  // Ensure popover element exists in DOM
+  let activeLookupEl = null;
+  function ensureWordPopover() {
+    let pop = document.getElementById("wordPopover");
+    if (!pop) {
+      pop = document.createElement("div");
+      pop.id = "wordPopover";
+      pop.className = "word-popover";
+      pop.innerHTML = `
+        <div class="wp-header">
+          <span class="wp-word" id="wpWord"></span>
+          <div class="wp-actions">
+            <button class="wp-speak-btn" id="wpSpeakBtn" type="button" title="朗读发音">🔊</button>
+            <button class="wp-close-btn" id="wpCloseBtn" type="button" aria-label="关闭">×</button>
+          </div>
+        </div>
+        <div class="wp-meta" id="wpMeta"></div>
+        <div class="wp-meaning" id="wpMeaning"></div>
+        <div class="wp-en-def" id="wpEnDef" style="display:none;"></div>
+      `;
+      document.body.appendChild(pop);
+
+      document.getElementById("wpCloseBtn").addEventListener("click", closeWordPopover);
+      document.getElementById("wpSpeakBtn").addEventListener("click", () => {
+        const w = document.getElementById("wpWord").textContent;
+        if (w && "speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(w);
+          utter.lang = "en-US";
+          utter.rate = 0.95;
+          window.speechSynthesis.speak(utter);
+        }
+      });
+    }
+    return pop;
+  }
+
+  function closeWordPopover() {
+    const pop = document.getElementById("wordPopover");
+    if (pop) pop.classList.remove("open");
+    if (activeLookupEl) {
+      activeLookupEl.classList.remove("active-lookup");
+      activeLookupEl = null;
+    }
+  }
+
+  function positionPopover(pop, targetEl) {
+    const rect = targetEl.getBoundingClientRect();
+    const popW = 280;
+    const popH = 148;
+    let left = rect.left + rect.width / 2 - popW / 2;
+    left = Math.max(12, Math.min(window.innerWidth - popW - 12, left));
+
+    let top = rect.top - popH - 10;
+    if (top < 12) {
+      top = rect.bottom + 10;
+    }
+    pop.style.left = `${left}px`;
+    pop.style.top = `${top}px`;
+  }
+
+  function renderPopoverContent({ word, ipa, pos, zh, enDef, isCet6, loading }) {
+    document.getElementById("wpWord").textContent = word;
+    const metaEl = document.getElementById("wpMeta");
+    metaEl.innerHTML = `
+      ${ipa ? `<span>${ipa}</span>` : ""}
+      ${pos ? `<span>${pos}</span>` : ""}
+      ${isCet6 ? `<span class="wp-cet6-badge">CET-6 核心词</span>` : ""}
+    `;
+    const meaningEl = document.getElementById("wpMeaning");
+    meaningEl.textContent = loading ? "正在查词..." : zh || "暂无中文释义";
+
+    const enDefEl = document.getElementById("wpEnDef");
+    if (enDef) {
+      enDefEl.style.display = "block";
+      enDefEl.textContent = enDef;
+    } else {
+      enDefEl.style.display = "none";
+      enDefEl.textContent = "";
+    }
+  }
+
+  async function lookupWord(rawWord, targetEl) {
+    const word = rawWord.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, "");
+    if (!word) return;
+    const lower = word.toLowerCase();
+
+    const pop = ensureWordPopover();
+    if (activeLookupEl) activeLookupEl.classList.remove("active-lookup");
+    activeLookupEl = targetEl;
+    activeLookupEl.classList.add("active-lookup");
+
+    pop.classList.add("open");
+    positionPopover(pop, targetEl);
+
+    // 1. Check CET-6 built-in map (exact or stem)
+    const cet6Hit =
+      CET6_MAP[lower] ||
+      Object.values(CET6_MAP).find(
+        (v) => lower.startsWith(v.word.toLowerCase()) && lower.length <= v.word.length + 3
+      );
+    if (cet6Hit) {
+      renderPopoverContent({
+        word,
+        ipa: cet6Hit.ipa,
+        pos: cet6Hit.pos,
+        zh: cet6Hit.def,
+        isCet6: true
+      });
+      return;
+    }
+
+    // 2. Check local instant dictionary
+    const localHit = LOCAL_DICT[lower] || LOCAL_DICT[lower.replace(/(s|es|ed|ing)$/, "")];
+    if (localHit) {
+      renderPopoverContent({
+        word,
+        ipa: localHit.ipa,
+        pos: localHit.pos,
+        zh: localHit.zh,
+        isCet6: false
+      });
+      return;
+    }
+
+    // 3. Check localStorage cache
+    if (dictCache[lower]) {
+      renderPopoverContent({ word, ...dictCache[lower], isCet6: false });
+      return;
+    }
+
+    // 4. Online free lookup fallback (MyMemory ZH + Free Dictionary API IPA/EN)
+    renderPopoverContent({ word, loading: true });
+    try {
+      const [zhRes, enRes] = await Promise.allSettled([
+        fetch(
+          `https://api.mymemory.translated.net/get?q=${encodeURIComponent(word)}&langpair=en|zh-CN`
+        ).then((r) => r.json()),
+        fetch(
+          `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(lower)}`
+        ).then((r) => (r.ok ? r.json() : null))
+      ]);
+
+      let zh = "";
+      if (zhRes.status === "fulfilled" && zhRes.value?.responseData?.translatedText) {
+        zh = zhRes.value.responseData.translatedText;
+      }
+
+      let ipa = "";
+      let pos = "";
+      let enDef = "";
+      if (enRes.status === "fulfilled" && Array.isArray(enRes.value) && enRes.value[0]) {
+        const entry = enRes.value[0];
+        ipa = entry.phonetic || (entry.phonetics?.find((p) => p.text)?.text || "");
+        const firstMeaning = entry.meanings?.[0];
+        if (firstMeaning) {
+          pos = firstMeaning.partOfSpeech ? `${firstMeaning.partOfSpeech}.` : "";
+          enDef = firstMeaning.definitions?.[0]?.definition || "";
+        }
+      }
+
+      const result = { ipa, pos, zh: zh || "未找到中文释义，可查看下方英文解释", enDef };
+      dictCache[lower] = result;
+      saveDictCache();
+      if (activeLookupEl === targetEl) {
+        renderPopoverContent({ word, ...result, isCet6: false });
+        positionPopover(pop, targetEl);
+      }
+    } catch {
+      if (activeLookupEl === targetEl) {
+        renderPopoverContent({
+          word,
+          zh: "离线状态或网络受限，暂无法在线查词"
+        });
+      }
+    }
+  }
+
+  function calcDaysUntilExam() {
+    const now = new Date("2026-12-28T00:00:00+08:00");
+    const target = new Date(DATA.cet6ExamDate + "T00:00:00+08:00");
+    const diff = Math.max(0, Math.ceil((target - now) / (1000 * 60 * 60 * 24)));
+    return diff;
+  }
+
+  // =========================================
+  // GitHub Real Star Sync via REST API
+  // =========================================
+  async function syncGitHubStar(repoFullName, shouldStar, btnEl) {
+    if (!state.ghToken) {
+      // Save locally & invite user to connect GitHub PAT
+      state.starredRepos[repoFullName] = { starred: shouldStar, synced: false };
+      saveState();
+      renderFeed();
+      renderSidebar();
+      showToast(
+        shouldStar
+          ? `已本地星标 ${repoFullName}，配置 GitHub Token 后即可自动同步`
+          : `已取消本地星标 ${repoFullName}`
+      );
+      if (shouldStar) {
+        openGhModal();
+      }
+      return;
+    }
+
+    if (btnEl) {
+      btnEl.disabled = true;
+      btnEl.textContent = shouldStar ? "同步中..." : "取消中...";
+    }
+
+    try {
+      const res = await fetch(`https://api.github.com/user/starred/${repoFullName}`, {
+        method: shouldStar ? "PUT" : "DELETE",
+        headers: {
+          Authorization: `Bearer ${state.ghToken}`,
+          Accept: "application/vnd.github+json",
+          "X-GitHub-Api-Version": "2022-11-28"
+        }
+      });
+
+      if (res.status === 204 || res.ok) {
+        state.starredRepos[repoFullName] = { starred: shouldStar, synced: true };
+        saveState();
+        showToast(
+          shouldStar
+            ? `★ 已自动同步 Star 到 GitHub (@${state.ghUser || "你的账号"})`
+            : `已从 GitHub 取消 Star：${repoFullName}`
+        );
+      } else {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.message || `HTTP ${res.status}`);
+      }
+    } catch (err) {
+      showToast(`GitHub 同步失败：${err.message}`);
+    } finally {
+      renderFeed();
+      renderSidebar();
+    }
+  }
+
+  async function verifyAndSaveGhToken() {
+    const input = document.getElementById("ghTokenInput");
+    const banner = document.getElementById("ghStatusBanner");
+    const saveBtn = document.getElementById("saveGhTokenBtn");
+    const token = input.value.trim();
+
+    if (!token) {
+      banner.className = "gh-status-banner error";
+      banner.textContent = "请先粘贴 GitHub Personal Access Token。";
+      return;
+    }
+
+    saveBtn.disabled = true;
+    saveBtn.textContent = "验证中...";
+
+    try {
+      const res = await fetch("https://api.github.com/user", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: "application/vnd.github+json"
+        }
+      });
+
+      if (!res.ok) {
+        throw new Error(`令牌无效或权限不足 (HTTP ${res.status})`);
+      }
+
+      const user = await res.json();
+      const repoInput = document.getElementById("ghRepoInput");
+      state.ghToken = token;
+      state.ghUser = user.login;
+      if (repoInput && repoInput.value.trim()) {
+        state.ghRepo = repoInput.value.trim();
+      } else if (!state.ghRepo) {
+        state.ghRepo = detectGitHubPagesRepo();
+      }
+      saveState();
+
+      banner.className = "gh-status-banner success";
+      banner.textContent = `连接成功！已绑定 GitHub 账号 @${user.login}。`;
+
+      // Automatically push any locally-starred unsynced repos
+      const unsynced = Object.entries(state.starredRepos).filter(
+        ([, val]) => val.starred && !val.synced
+      );
+      for (const [repo] of unsynced) {
+        await syncGitHubStar(repo, true, null);
+      }
+
+      renderSidebar();
+      renderNavStatus();
+      renderFeed();
+      setTimeout(() => closeGhModal(), 900);
+    } catch (err) {
+      banner.className = "gh-status-banner error";
+      banner.textContent = `连接失败：${err.message}`;
+    } finally {
+      saveBtn.disabled = false;
+      saveBtn.textContent = "验证并保存";
+    }
+  }
+
+  // =========================================
+  // Rendering Functions
+  // =========================================
+  function renderTabs() {
+    const container = document.getElementById("primaryTabs");
+    container.innerHTML = DATA.tabs
+      .map((t) => {
+        const count = DATA.items.filter((i) => i.tab === t.id).length;
+        const active = !state.bookmarkOnly && state.activeTab === t.id ? "active" : "";
+        return `
+          <button class="tab-btn ${active}" data-tab="${t.id}" type="button">
+            <span>${t.label}</span>
+            <span class="tab-count">${count}</span>
+          </button>
+        `;
+      })
+      .join("");
+
+    container.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.bookmarkOnly = false;
+        state.activeTab = btn.dataset.tab;
+        state.activeSubtopic = "全部";
+        openDislikePopoverId = null;
+        saveState();
+        renderAll();
+      });
+    });
+  }
+
+  function renderNavStatus() {
+    const bmCount = Object.values(state.bookmarks).filter(Boolean).length;
+    document.getElementById("bookmarkCountBadge").textContent = bmCount;
+
+    const bmBtn = document.getElementById("bookmarkFilterBtn");
+    bmBtn.classList.toggle("active", state.bookmarkOnly);
+
+    const dot = document.getElementById("ghStatusDot");
+    const label = document.getElementById("ghNavLabel");
+    if (state.ghToken && state.ghUser) {
+      dot.classList.add("connected");
+      label.textContent = `@${state.ghUser}`;
+    } else {
+      dot.classList.remove("connected");
+      label.textContent = "GitHub 同步";
+    }
+  }
+
+  function renderHero() {
+    document.getElementById("heroDateEn").textContent =
+      `${DATA.dateLabelEn} · ${DATA.dateLabelZh}`;
+    document.getElementById("heroUpdatedAt").textContent =
+      `权威免费源 · 已更新 ${DATA.updatedAt}`;
+
+    if (state.bookmarkOnly) {
+      document.getElementById("heroTitle").textContent = "Saved Insights · 我的收藏夹";
+      document.getElementById("heroSubtitle").textContent =
+        "沉淀你收藏的 V2G 全球方案、中美金融框架与 GitHub 开源项目，随时复盘。";
+      return;
+    }
+
+    const tabObj = DATA.tabs.find((t) => t.id === state.activeTab) || DATA.tabs[0];
+    document.getElementById("heroTitle").textContent = tabObj.enTitle;
+    document.getElementById("heroSubtitle").textContent = tabObj.desc;
+  }
+
+  function renderSubtopicFilters() {
+    const container = document.getElementById("subtopicFilters");
+    const itemsInScope = state.bookmarkOnly
+      ? DATA.items.filter((i) => state.bookmarks[i.id])
+      : DATA.items.filter((i) => i.tab === state.activeTab);
+
+    const subtopics = ["全部", ...new Set(itemsInScope.map((i) => i.subtopic))];
+    if (!subtopics.includes(state.activeSubtopic)) {
+      state.activeSubtopic = "全部";
+    }
+
+    container.innerHTML = subtopics
+      .map(
+        (st) => `
+          <button class="filter-pill ${state.activeSubtopic === st ? "active" : ""}" data-subtopic="${st}" type="button">
+            ${st}
+          </button>
+        `
+      )
+      .join("");
+
+    container.querySelectorAll(".filter-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeSubtopic = btn.dataset.subtopic;
+        saveState();
+        renderSubtopicFilters();
+        renderFeed();
+      });
+    });
+
+    const hideBtn = document.getElementById("hideDislikedBtn");
+    hideBtn.classList.toggle("active", state.hideDisliked);
+  }
+
+  function renderFeed() {
+    const container = document.getElementById("feedList");
+    let list = state.bookmarkOnly
+      ? DATA.items.filter((i) => state.bookmarks[i.id])
+      : DATA.items.filter((i) => i.tab === state.activeTab);
+
+    if (state.activeSubtopic !== "全部") {
+      list = list.filter((i) => i.subtopic === state.activeSubtopic);
+    }
+
+    if (state.hideDisliked) {
+      list = list.filter((i) => state.feedback[i.id]?.type !== "dislike");
+    }
+
+    if (!list.length) {
+      container.innerHTML = `
+        <div class="empty-state">
+          ${
+            state.bookmarkOnly
+              ? "收藏夹还是空的，去各个板块点击「收藏」把有价值的方案存下来吧。"
+              : "当前筛选条件下没有内容。"
+          }
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = list
+      .map((item) => {
+        const fb = state.feedback[item.id];
+        const isLiked = fb?.type === "like";
+        const isDisliked = fb?.type === "dislike";
+        const isBookmarked = !!state.bookmarks[item.id];
+        const showPopover = openDislikePopoverId === item.id;
+
+        const repoState = item.repoFullName ? state.starredRepos[item.repoFullName] : null;
+        const isStarred = !!repoState?.starred;
+        const isSynced = !!repoState?.synced;
+
+        const titleEnHtml = makeClickableEnglish(item.titleEn, item.vocab);
+        const summaryEnHtml = makeClickableEnglish(item.summaryEn, item.vocab);
+
+        return `
+          <article class="digest-card ${isDisliked ? "is-disliked" : ""}" data-id="${item.id}">
+            <div class="card-top-row">
+              <div class="card-badges">
+                <span class="domain-chip ${item.tab}">${item.subtopic}</span>
+                <span class="source-chip">
+                  <span class="source-verified">●</span>
+                  <span>${item.sourceName} · ${item.sourceTier}</span>
+                </span>
+              </div>
+              <span class="card-date">${item.date}</span>
+            </div>
+
+            <h2 class="card-title-en">${titleEnHtml}</h2>
+            <p class="card-title-zh">${item.titleZh}</p>
+
+            <p class="card-summary-en">${summaryEnHtml}</p>
+            <p class="card-summary-zh">${item.summaryZh}</p>
+
+            ${
+              item.repoFullName
+                ? `
+              <div class="repo-meta-bar">
+                <div class="repo-stats">
+                  <span class="repo-name-code">${item.repoFullName}</span>
+                  <span>● ${item.repoLang}</span>
+                  <span>★ ${item.repoStars}</span>
+                </div>
+                <button
+                  class="gh-star-btn ${isStarred ? "starred" : ""}"
+                  data-action="gh-star"
+                  data-repo="${item.repoFullName}"
+                  type="button"
+                >
+                  <span>${isStarred ? "★" : "☆"}</span>
+                  <span>${
+                    isStarred
+                      ? isSynced
+                        ? "已同步至 GitHub"
+                        : "已本地星标"
+                      : "Star 并同步 GitHub"
+                  }</span>
+                </button>
+              </div>
+            `
+                : ""
+            }
+
+            <div class="insight-box">
+              <div class="insight-header">
+                <span class="insight-label">✦ 认知拆解 · 为什么值得看</span>
+              </div>
+              <div class="insight-grid">
+                ${item.insights
+                  .map(
+                    (ins) => `
+                  <div class="insight-item">
+                    <strong>${ins.label}</strong>
+                    <span>${ins.text}</span>
+                  </div>
+                `
+                  )
+                  .join("")}
+              </div>
+            </div>
+
+            <div class="card-vocab-strip">
+              ${item.vocab
+                .map(
+                  (v) => `
+                <span class="vocab-chip">
+                  <span class="v-word">${v.word}</span>
+                  <span class="v-ipa">${v.ipa}</span>
+                  <span class="v-def">${v.pos} ${v.def}</span>
+                </span>
+              `
+                )
+                .join("")}
+            </div>
+
+            <div class="card-footer">
+              <div class="feedback-group">
+                <button class="action-btn ${isLiked ? "liked" : ""}" data-action="like" data-id="${item.id}" type="button">
+                  <span>👍</span>
+                  <span>${isLiked ? "已标记感兴趣" : "感兴趣"}</span>
+                </button>
+                <button class="action-btn ${isDisliked ? "disliked" : ""}" data-action="dislike" data-id="${item.id}" type="button">
+                  <span>👎</span>
+                  <span>${isDisliked ? (fb.reason ? `不感兴趣 · ${fb.reason}` : "不感兴趣") : "不感兴趣"}</span>
+                </button>
+                <button class="action-btn ${isBookmarked ? "bookmarked" : ""}" data-action="bookmark" data-id="${item.id}" type="button">
+                  <span>${isBookmarked ? "★" : "☆"}</span>
+                  <span>${isBookmarked ? "已收藏" : "收藏"}</span>
+                </button>
+              </div>
+              <a class="read-link" href="${item.url}" target="_blank" rel="noopener noreferrer">
+                阅读权威原文 ↗
+              </a>
+            </div>
+
+            ${
+              showPopover
+                ? `
+              <div class="dislike-popover">
+                <span class="dislike-popover-label">告诉系统哪里不合胃口（可一键快选）：</span>
+                <div class="reason-pills">
+                  ${DATA.dislikeReasons
+                    .map(
+                      (r) => `
+                    <button
+                      class="reason-pill ${fb?.reason === r ? "selected" : ""}"
+                      data-action="dislike-reason"
+                      data-id="${item.id}"
+                      data-reason="${r}"
+                      type="button"
+                    >${r}</button>
+                  `
+                    )
+                    .join("")}
+                </div>
+              </div>
+            `
+                : ""
+            }
+          </article>
+        `;
+      })
+      .join("");
+
+    // Bind card events
+    container.querySelectorAll("[data-action='like']").forEach((btn) => {
+      btn.addEventListener("click", () => handleFeedback(btn.dataset.id, "like"));
+    });
+
+    container.querySelectorAll("[data-action='dislike']").forEach((btn) => {
+      btn.addEventListener("click", () => handleFeedback(btn.dataset.id, "dislike"));
+    });
+
+    container.querySelectorAll("[data-action='dislike-reason']").forEach((btn) => {
+      btn.addEventListener("click", () =>
+        handleDislikeReason(btn.dataset.id, btn.dataset.reason)
+      );
+    });
+
+    container.querySelectorAll("[data-action='bookmark']").forEach((btn) => {
+      btn.addEventListener("click", () => handleBookmark(btn.dataset.id));
+    });
+
+    container.querySelectorAll("[data-action='gh-star']").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const repo = btn.dataset.repo;
+        const currentlyStarred = !!state.starredRepos[repo]?.starred;
+        syncGitHubStar(repo, !currentlyStarred, btn);
+      });
+    });
+  }
+
+  function handleFeedback(itemId, type) {
+    const item = DATA.items.find((i) => i.id === itemId);
+    if (!item) return;
+
+    const prefKey = tabToPrefKey(item.tab);
+    const prev = state.feedback[itemId]?.type;
+
+    if (prev === type) {
+      delete state.feedback[itemId];
+      openDislikePopoverId = null;
+      showToast("已撤销反馈");
+    } else {
+      state.feedback[itemId] = { type };
+      if (type === "like") {
+        state.prefWeights[prefKey] = Math.min(100, (state.prefWeights[prefKey] || 60) + 6);
+        openDislikePopoverId = null;
+        showToast(`已标记感兴趣，明天将提升「${prefKey}」推荐权重`);
+      } else {
+        state.prefWeights[prefKey] = Math.max(10, (state.prefWeights[prefKey] || 60) - 6);
+        openDislikePopoverId = itemId;
+      }
+    }
+
+    saveState();
+    schedulePrefSync();
+    renderFeed();
+    renderSidebar();
+  }
+
+  function handleDislikeReason(itemId, reason) {
+    state.feedback[itemId] = { type: "dislike", reason };
+    if (!state.mutedReasons.includes(reason)) {
+      state.mutedReasons.push(reason);
+    }
+    openDislikePopoverId = null;
+    saveState();
+    schedulePrefSync();
+    showToast(`已记录降权原因「${reason}」，后续推送将自动避开`);
+    renderFeed();
+    renderSidebar();
+  }
+
+  function handleBookmark(itemId) {
+    state.bookmarks[itemId] = !state.bookmarks[itemId];
+    if (!state.bookmarks[itemId]) delete state.bookmarks[itemId];
+    saveState();
+    showToast(state.bookmarks[itemId] ? "已加入收藏夹" : "已从收藏夹移除");
+    renderNavStatus();
+    renderFeed();
+  }
+
+  function renderVocabSection() {
+    const grid = document.getElementById("vocabGrid");
+    const toggleBtn = document.getElementById("toggleMaskBtn");
+    toggleBtn.classList.toggle("active", state.maskVocab);
+    toggleBtn.textContent = state.maskVocab ? "显示全部释义" : "遮住释义自测";
+
+    grid.innerHTML = DATA.cet6Words
+      .map((w) => {
+        const isMasked = state.maskVocab && !state.revealedWords[w.word];
+        return `
+          <div class="vocab-card ${isMasked ? "masked" : ""}" data-word="${w.word}">
+            <div class="vocab-card-top">
+              <span class="vocab-card-word">${w.word}</span>
+              <span class="vocab-card-pos">${w.pos} · ${w.from}</span>
+            </div>
+            <div class="vocab-card-ipa">${w.ipa}</div>
+            <div class="vocab-card-def">${w.def}</div>
+            ${
+              state.maskVocab
+                ? `<div class="vocab-card-hint">${isMasked ? "轻点卡片查看释义" : "已核对 ✓"}</div>`
+                : ""
+            }
+          </div>
+        `;
+      })
+      .join("");
+
+    grid.querySelectorAll(".vocab-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        if (!state.maskVocab) return;
+        const word = card.dataset.word;
+        state.revealedWords[word] = !state.revealedWords[word];
+        renderVocabSection();
+      });
+    });
+  }
+
+  function renderSidebar() {
+    document.getElementById("cet6DaysNum").textContent = calcDaysUntilExam();
+
+    const interactedCount = Object.keys(state.feedback).length;
+    const totalCount = DATA.items.length;
+    const pct = Math.min(100, Math.round((interactedCount / totalCount) * 100));
+    document.getElementById("readProgressFill").style.width = `${pct}%`;
+    document.getElementById("readProgressNote").textContent =
+      `今日已反馈 ${interactedCount} / ${totalCount} 条内容 · 持续标注会让每天的推送更精准。`;
+
+    const prefList = document.getElementById("prefList");
+    prefList.innerHTML = Object.entries(state.prefWeights)
+      .sort((a, b) => b[1] - a[1])
+      .map(
+        ([name, score]) => `
+        <div>
+          <div class="pref-row-top">
+            <span class="pref-name">${name}</span>
+            <span class="pref-score">${score}%</span>
+          </div>
+          <div class="pref-bar-track">
+            <div class="pref-bar-fill" style="width: ${score}%;"></div>
+          </div>
+        </div>
+      `
+      )
+      .join("");
+
+    const mutedContainer = document.getElementById("mutedReasonsContainer");
+    const mutedWrap = document.getElementById("mutedTagsWrap");
+    if (state.mutedReasons.length) {
+      mutedContainer.style.display = "block";
+      mutedWrap.innerHTML = state.mutedReasons
+        .map(
+          (r) => `
+          <span class="muted-tag">
+            <span>${r}</span>
+            <button data-remove-reason="${r}" type="button" aria-label="移除">×</button>
+          </span>
+        `
+        )
+        .join("");
+
+      mutedWrap.querySelectorAll("[data-remove-reason]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.mutedReasons = state.mutedReasons.filter(
+            (x) => x !== btn.dataset.removeReason
+          );
+          saveState();
+          renderSidebar();
+        });
+      });
+    } else {
+      mutedContainer.style.display = "none";
+    }
+
+    const ghDesc = document.getElementById("ghSidebarDesc");
+    const syncedCount = Object.values(state.starredRepos).filter(
+      (r) => r.starred && r.synced
+    ).length;
+    if (state.ghToken && state.ghUser) {
+      ghDesc.innerHTML = `已连接 <strong>@${state.ghUser}</strong> · 本原型已同步 <strong>${syncedCount}</strong> 个仓库星标。在「GitHub 精选」点击 Star 会实时同步到你的 GitHub。`;
+    } else {
+      ghDesc.textContent =
+        "未连接 GitHub 账号。配置个人访问令牌（仅需 Starring 权限）后，在「GitHub 精选」点击星标将自动同步到你的 GitHub Stars。";
+    }
+  }
+
+  // Modal helpers
+  function openGhModal() {
+    document.getElementById("ghTokenInput").value = state.ghToken || "";
+    const repoInput = document.getElementById("ghRepoInput");
+    if (repoInput) {
+      repoInput.value = state.ghRepo || detectGitHubPagesRepo() || "";
+    }
+    const banner = document.getElementById("ghStatusBanner");
+    if (state.ghToken && state.ghUser) {
+      banner.className = "gh-status-banner success";
+      banner.textContent = `当前已连接 GitHub 账号 @${state.ghUser}`;
+    } else {
+      banner.className = "gh-status-banner";
+      banner.textContent = "";
+    }
+    document.getElementById("ghModalBackdrop").classList.add("open");
+  }
+
+  function closeGhModal() {
+    document.getElementById("ghModalBackdrop").classList.remove("open");
+  }
+
+  function renderAll() {
+    renderTabs();
+    renderNavStatus();
+    renderHero();
+    renderSubtopicFilters();
+    renderFeed();
+    renderVocabSection();
+    renderSidebar();
+  }
+
+  // Global event listeners
+  document.getElementById("bookmarkFilterBtn").addEventListener("click", () => {
+    state.bookmarkOnly = !state.bookmarkOnly;
+    state.activeSubtopic = "全部";
+    saveState();
+    renderAll();
+  });
+
+  document.getElementById("hideDislikedBtn").addEventListener("click", () => {
+    state.hideDisliked = !state.hideDisliked;
+    saveState();
+    renderSubtopicFilters();
+    renderFeed();
+  });
+
+  document.getElementById("toggleMaskBtn").addEventListener("click", () => {
+    state.maskVocab = !state.maskVocab;
+    state.revealedWords = {};
+    saveState();
+    renderVocabSection();
+  });
+
+  document.getElementById("resetPrefsBtn").addEventListener("click", () => {
+    state.prefWeights = structuredClone(defaultState.prefWeights);
+    state.mutedReasons = [];
+    state.feedback = {};
+    saveState();
+    showToast("偏好画像权重已重置");
+    renderAll();
+  });
+
+  document.getElementById("githubSyncModalBtn").addEventListener("click", openGhModal);
+  document.getElementById("openGhFromSidebarBtn").addEventListener("click", openGhModal);
+  document.getElementById("closeGhModalBtn").addEventListener("click", closeGhModal);
+  document.getElementById("ghModalBackdrop").addEventListener("click", (e) => {
+    if (e.target.id === "ghModalBackdrop") closeGhModal();
+  });
+
+  document.getElementById("saveGhTokenBtn").addEventListener("click", verifyAndSaveGhToken);
+  document.getElementById("clearGhTokenBtn").addEventListener("click", () => {
+    state.ghToken = "";
+    state.ghUser = "";
+    saveState();
+    closeGhModal();
+    renderNavStatus();
+    renderSidebar();
+    showToast("已断开 GitHub 账号连接");
+  });
+
+  document.getElementById("brandHome").addEventListener("click", (e) => {
+    e.preventDefault();
+    state.bookmarkOnly = false;
+    state.activeTab = "v2g";
+    state.activeSubtopic = "全部";
+    saveState();
+    renderAll();
+  });
+
+  // Global click-to-lookup word delegation & close handlers
+  document.addEventListener("click", (e) => {
+    const wordEl = e.target.closest(".lookup-word");
+    if (wordEl) {
+      e.stopPropagation();
+      lookupWord(wordEl.dataset.lookup || wordEl.textContent, wordEl);
+      return;
+    }
+    const pop = document.getElementById("wordPopover");
+    if (pop && pop.classList.contains("open") && !pop.contains(e.target)) {
+      closeWordPopover();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeWordPopover();
+  });
+
+  window.addEventListener("scroll", () => {
+    if (activeLookupEl) closeWordPopover();
+  }, { passive: true });
+
+  // Load live data/latest.json when served over HTTP(S); seamlessly fall back to embedded DATA on file://
+  async function bootApp() {
+    if (window.location.protocol.startsWith("http")) {
+      try {
+        const res = await fetch(`./data/latest.json?t=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const liveData = await res.json();
+          if (liveData && Array.isArray(liveData.items) && liveData.items.length) {
+            DATA = liveData;
+            CET6_MAP = getCet6Map();
+          }
+        }
+      } catch {
+        // fallback to embedded DATA
+      }
+    }
+    renderAll();
+  }
+
+  // Initial boot
+  bootApp();
+})();
+
+</script>
+</body>
+</html>
