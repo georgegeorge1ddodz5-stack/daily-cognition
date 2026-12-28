@@ -207,36 +207,54 @@ def build_prompt(
     prefs: dict[str, Any],
     rss_candidates: dict[str, list[dict[str, Any]]],
     gh_candidates: list[dict[str, Any]],
+    target_tab: str = "all",
+    exclude_urls: list[str] | None = None,
 ) -> str:
     today_iso = now_bjt.strftime("%Y-%m-%d")
+    exclude_note = ""
+    if exclude_urls:
+        exclude_note = f"\n## Previously Shown URLs to AVOID repeating if possible:\n{json.dumps(exclude_urls[:24], ensure_ascii=False)}\n"
+
+    if target_tab == "all":
+        selection_rule = """1. Select 16–20 high-signal items total (4–6 distinct items PER tab so the reader can tap "换一批" inside each tab without affecting other tabs):
+   - `v2g`: 4–6 items (prioritize V2G, bidirectional charging, battery degradation, industrial/campus microgrids, peak shaving, energy storage analytics)
+   - `finance`: 4–6 items (mix of US-China economy / Fed / Nasdaq DCA / financial concepts AND major global geopolitical/economic shifts)
+   - `ai`: 4–6 items (primary research, engineering efficiency, open-source models, AI for science/battery/systems)
+   - `github`: 4–6 items (high-value open-source repos; MUST include `repoFullName`, `repoLang`, `repoStars`)"""
+    else:
+        tab_hints = {
+            "v2g": "4–6 items for tab `v2g` (V2G, bidirectional charging, battery degradation, industrial/campus microgrids, energy storage)",
+            "finance": "4–6 items for tab `finance` (US-China economy, Fed, Nasdaq DCA, financial concepts, major global shifts)",
+            "ai": "4–6 items for tab `ai` (primary AI research, engineering efficiency, open-source models, AI for science)",
+            "github": "4–6 items for tab `github` (high-value open-source repos; MUST include `repoFullName`, `repoLang`, `repoStars`)",
+        }
+        selection_rule = f"1. ONLY generate items for tab `{target_tab}`: select {tab_hints.get(target_tab, '4–6 items')}."
+
     return f"""You are the Chief Editor of "Daily Cognition", a personal bilingual learning & cognition digest for a Chinese graduate student.
 
 Today (Beijing Time): {today_iso}
 
 ## Reader Profile & Live Preferences
 {json.dumps(prefs, ensure_ascii=False, indent=2)}
-
+{exclude_note}
 ## Authoritative Free Candidate Sources (STRICTLY pick ONLY from these candidates; NEVER invent URLs or facts!)
 ### V2G & Energy Candidates
-{json.dumps(rss_candidates["v2g"][:14], ensure_ascii=False)}
+{json.dumps(rss_candidates["v2g"][:20], ensure_ascii=False)}
 
 ### Global Macro & US-China Finance Candidates
-{json.dumps(rss_candidates["finance"][:14], ensure_ascii=False)}
+{json.dumps(rss_candidates["finance"][:20], ensure_ascii=False)}
 
 ### AI Research Candidates
-{json.dumps(rss_candidates["ai"][:12], ensure_ascii=False)}
+{json.dumps(rss_candidates["ai"][:16], ensure_ascii=False)}
 
 ### GitHub Candidates
-{json.dumps(gh_candidates[:10], ensure_ascii=False)}
+{json.dumps(gh_candidates[:15], ensure_ascii=False)}
 
 ## Editorial Requirements
-1. Select 8 high-signal items total (or fewer if a category has limited candidates):
-   - `v2g`: 2 items (prioritize V2G, bidirectional charging, battery degradation, industrial/campus microgrids, peak shaving)
-   - `finance`: 2 items (1 focusing on US-China economy / Fed / Nasdaq DCA / financial concepts, 1 on major global geopolitical/economic shifts)
-   - `ai`: 2 items (primary research, engineering efficiency, AI for science/battery/systems)
-   - `github`: 2 items (high-value open-source repos; MUST include `repoFullName`, `repoLang`, `repoStars`)
-2. Respect `prefWeights` and avoid anything matching `mutedReasons` or `dislikedTopics`.
+{selection_rule}
+2. Respect `prefWeights` and avoid anything matching `mutedReasons` or `dislikedTopics`. Make each item distinct—no duplicate stories.
 3. For EVERY item:
+   - `id`: unique id like `{target_tab if target_tab != 'all' else 'v2g'}-1`, `{target_tab if target_tab != 'all' else 'v2g'}-2`, etc.
    - `titleEn`: crisp, authoritative English headline (CET-6+ reading level)
    - `titleZh`: accurate, concise Chinese headline
    - `summaryEn`: 2–3 dense, well-crafted English sentences summarizing key facts/mechanisms
@@ -249,7 +267,7 @@ Today (Beijing Time): {today_iso}
    - `vocab`: 2–3 TRUE CET-6 level words that actually appear in `titleEn` or `summaryEn` (NO elementary words like "intelligence", "humanity", "system", "model").
    - `date`: real publication date in `YYYY-MM-DD` (fallback to `{today_iso}` if missing).
    - `url`: MUST be copied verbatim from the candidate list above.
-4. `cet6Words`: consolidate EXACTLY 12 unique TRUE CET-6 words across today's items (even number for 2-column layout), each with `word`, `ipa`, `pos`, `def`, `from`.
+4. `cet6Words`: consolidate EXACTLY 12 unique TRUE CET-6 words across the generated items (even number for 2-column layout), each with `word`, `ipa`, `pos`, `def`, `from`.
 
 Return ONLY valid JSON matching this exact schema (no markdown fences):
 {{
@@ -385,9 +403,17 @@ def main() -> None:
     today_iso = now_bjt.strftime("%Y-%m-%d")
     weekdays_zh = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"]
 
-    print(f"=== Daily Cognition 本地自动更新 ({today_iso} BJT) ===")
+    target_tab = (os.getenv("TARGET_TAB") or "all").strip().lower()
+    if target_tab not in ("all", "v2g", "finance", "ai", "github"):
+        target_tab = "all"
+
+    print(f"=== Daily Cognition 自动更新 ({today_iso} BJT | target={target_tab}) ===")
     print("[1/3] 正在从权威免费一手源抓取最新资讯...")
     prefs = load_preferences()
+    base_meta = json.loads(LATEST_PATH.read_text(encoding="utf-8")) if LATEST_PATH.exists() else {}
+    existing_items = base_meta.get("items") or []
+    exclude_urls = [i.get("url") for i in existing_items if i.get("tab") == target_tab and i.get("url")] if target_tab != "all" else []
+
     rss_candidates = fetch_rss_candidates()
     gh_candidates = fetch_github_candidates()
 
@@ -397,11 +423,19 @@ def main() -> None:
         raise RuntimeError("未能从任何权威信源拉取到内容，请检查当前网络连接或代理设置。")
 
     print("[2/3] 正在调用 DeepSeek 生成双语摘要、认知拆解与真·六级词汇...")
-    prompt = build_prompt(now_bjt, prefs, rss_candidates, gh_candidates)
+    prompt = build_prompt(now_bjt, prefs, rss_candidates, gh_candidates, target_tab=target_tab, exclude_urls=exclude_urls)
     generated, usage = call_llm(prompt)
     api_usage = fetch_deepseek_balance(now_bjt, usage)
 
-    base_meta = json.loads(LATEST_PATH.read_text(encoding="utf-8")) if LATEST_PATH.exists() else {}
+    if target_tab == "all":
+        final_items = generated["items"]
+        final_words = generated["cet6Words"][:12]
+    else:
+        kept_other_tabs = [i for i in existing_items if i.get("tab") != target_tab]
+        new_tab_items = [i for i in generated["items"] if i.get("tab") == target_tab] or generated["items"]
+        final_items = kept_other_tabs + new_tab_items
+        final_words = base_meta.get("cet6Words") or generated["cet6Words"][:12]
+
     digest = {
         "updatedAt": now_bjt.strftime("%Y-%m-%d %H:%M"),
         "date": today_iso,
@@ -414,8 +448,8 @@ def main() -> None:
             ["内容太浅", "非厂区 V2G 场景", "太偏短线新闻", "过于硬核", "与我方向无关"],
         ),
         "apiUsage": api_usage or base_meta.get("apiUsage"),
-        "items": generated["items"],
-        "cet6Words": generated["cet6Words"][:12],
+        "items": final_items,
+        "cet6Words": final_words[:12],
     }
 
     if len(digest["cet6Words"]) % 2 == 1:

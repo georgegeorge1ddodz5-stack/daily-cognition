@@ -32,8 +32,16 @@
     mutedReasons: [],
     ghToken: "",
     ghUser: "",
-    ghRepo: detectGitHubPagesRepo()
+    ghRepo: detectGitHubPagesRepo(),
+    tabBatchIndex: {
+      v2g: 0,
+      finance: 0,
+      ai: 0,
+      github: 0
+    }
   };
+
+  const BATCH_SIZE = 2;
 
   let state = loadState();
   let openDislikePopoverId = null;
@@ -787,10 +795,24 @@
           }
         </div>
       `;
+      updateTabRefreshControls(0, 0, 1);
       return;
     }
 
-    container.innerHTML = list
+    // Per-tab independent batching (2 items per batch) when not in bookmark view
+    let displayList = list;
+    let totalBatches = 1;
+    let currentBatch = 0;
+    if (!state.bookmarkOnly && state.activeSubtopic === "全部" && list.length > BATCH_SIZE) {
+      totalBatches = Math.ceil(list.length / BATCH_SIZE);
+      if (!state.tabBatchIndex) state.tabBatchIndex = { v2g: 0, finance: 0, ai: 0, github: 0 };
+      currentBatch = (state.tabBatchIndex[state.activeTab] || 0) % totalBatches;
+      const start = currentBatch * BATCH_SIZE;
+      displayList = list.slice(start, start + BATCH_SIZE);
+    }
+    updateTabRefreshControls(list.length, currentBatch, totalBatches);
+
+    container.innerHTML = displayList
       .map((item) => {
         const fb = state.feedback[item.id];
         const isLiked = fb?.type === "like";
@@ -960,6 +982,111 @@
         syncGitHubStar(repo, !currentlyStarred, btn);
       });
     });
+  }
+
+  function updateTabRefreshControls(totalItems, currentBatch, totalBatches) {
+    const topBtn = document.getElementById("refreshTabBtn");
+    const footerWrap = document.getElementById("tabRefreshFooter");
+    if (state.bookmarkOnly) {
+      if (topBtn) topBtn.style.display = "none";
+      if (footerWrap) footerWrap.style.display = "none";
+      return;
+    }
+    if (topBtn) {
+      topBtn.style.display = "inline-flex";
+      topBtn.textContent =
+        totalBatches > 1
+          ? `↻ 换一批 (${currentBatch + 1}/${totalBatches})`
+          : "↻ 刷新本板块";
+    }
+    if (footerWrap) {
+      footerWrap.style.display = "flex";
+      const tabLabel = (DATA.tabs.find((t) => t.id === state.activeTab) || {}).label || "当前板块";
+      footerWrap.innerHTML = `
+        ${
+          totalBatches > 1
+            ? `<button class="refresh-tab-btn" id="footerNextBatchBtn" type="button">↻ 不满意？换下一批「${tabLabel}」(${currentBatch + 1}/${totalBatches})</button>`
+            : ""
+        }
+        <button class="action-btn" id="cloudRefreshTabBtn" type="button">☁ 云端重抓「${tabLabel}」新内容</button>
+      `;
+      const nextBtn = document.getElementById("footerNextBatchBtn");
+      if (nextBtn) nextBtn.addEventListener("click", handleRefreshCurrentTab);
+      const cloudBtn = document.getElementById("cloudRefreshTabBtn");
+      if (cloudBtn) cloudBtn.addEventListener("click", () => triggerCloudTabRefresh(cloudBtn));
+    }
+  }
+
+  function handleRefreshCurrentTab() {
+    if (state.bookmarkOnly) return;
+    const tabId = state.activeTab;
+    const tabItems = DATA.items.filter((i) => i.tab === tabId);
+    const totalBatches = Math.max(1, Math.ceil(tabItems.length / BATCH_SIZE));
+
+    if (totalBatches <= 1) {
+      const cloudBtn = document.getElementById("cloudRefreshTabBtn");
+      triggerCloudTabRefresh(cloudBtn);
+      return;
+    }
+
+    if (!state.tabBatchIndex) state.tabBatchIndex = { v2g: 0, finance: 0, ai: 0, github: 0 };
+    state.activeSubtopic = "全部";
+    state.tabBatchIndex[tabId] = ((state.tabBatchIndex[tabId] || 0) + 1) % totalBatches;
+    saveState();
+    renderSubtopicFilters();
+    renderFeed();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    const tabLabel = (DATA.tabs.find((t) => t.id === tabId) || {}).label || "本板块";
+    showToast(`已为「${tabLabel}」换一批新内容 (${state.tabBatchIndex[tabId] + 1}/${totalBatches})`);
+  }
+
+  async function triggerCloudTabRefresh(btnEl) {
+    const repo = (state.ghRepo || detectGitHubPagesRepo()).trim();
+    const tabId = state.activeTab;
+    const tabLabel = (DATA.tabs.find((t) => t.id === tabId) || {}).label || tabId;
+
+    if (!state.ghToken || !repo) {
+      showToast("请先在右上角「GitHub 同步」填入 Token，即可云端重抓单板块");
+      openGhModal();
+      return;
+    }
+
+    if (btnEl) {
+      btnEl.disabled = true;
+      btnEl.textContent = `☁ 正在触发云端抓取「${tabLabel}」...`;
+    }
+
+    try {
+      const res = await fetch(
+        `https://api.github.com/repos/${repo}/actions/workflows/daily-digest.yml/dispatches`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${state.ghToken}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            ref: "main",
+            inputs: { target_tab: tabId }
+          })
+        }
+      );
+
+      if (res.status === 204 || res.ok) {
+        showToast(`已触发云端只重抓「${tabLabel}」，约 40 秒后刷新即可看到全新内容！`);
+      } else {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.message || `HTTP ${res.status}（需 Token 含 workflow 权限）`);
+      }
+    } catch (err) {
+      showToast(`云端重抓失败：${err.message}`);
+    } finally {
+      if (btnEl) {
+        btnEl.disabled = false;
+        btnEl.textContent = `☁ 云端重抓「${tabLabel}」新内容`;
+      }
+    }
   }
 
   function handleFeedback(itemId, type) {
@@ -1269,6 +1396,11 @@
     renderSubtopicFilters();
     renderFeed();
   });
+
+  const refreshTabTopBtn = document.getElementById("refreshTabBtn");
+  if (refreshTabTopBtn) {
+    refreshTabTopBtn.addEventListener("click", handleRefreshCurrentTab);
+  }
 
   document.getElementById("toggleMaskBtn").addEventListener("click", () => {
     state.maskVocab = !state.maskVocab;

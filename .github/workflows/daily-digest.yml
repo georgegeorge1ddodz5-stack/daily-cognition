@@ -5,6 +5,11 @@ on:
     # 22:50 UTC = 06:50 Beijing Time (UTC+8) every morning
     - cron: "50 22 * * *"
   workflow_dispatch:
+    inputs:
+      target_tab:
+        description: "Only refresh one tab (all, v2g, finance, ai, github)"
+        required: false
+        default: "all"
 
 permissions:
   contents: write
@@ -30,6 +35,7 @@ jobs:
           LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://api.deepseek.com/v1' }}
           LLM_MODEL: ${{ vars.LLM_MODEL || 'deepseek-chat' }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TARGET_TAB: ${{ github.event.inputs.target_tab || 'all' }}
         run: python scripts/daily_update.py
 
       - name: Commit and push updated digest
