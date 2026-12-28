@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28 14:54",
+  "updatedAt": "2026-12-28 15:32",
   "date": "2026-12-28",
   "dateLabelEn": "Monday, December 28, 2026",
   "dateLabelZh": "2026年12月28日 · 星期一",
@@ -40,14 +40,14 @@
   "apiUsage": {
     "provider": "DeepSeek",
     "currency": "CNY",
-    "balance": 3.53,
+    "balance": 3.48,
     "isAvailable": true,
     "lowBalanceThreshold": 1.0,
     "isLowBalance": false,
-    "lastRunTokens": 12367,
-    "promptTokens": 7094,
-    "completionTokens": 5273,
-    "checkedAt": "2026-12-28 14:54"
+    "lastRunTokens": 11191,
+    "promptTokens": 8493,
+    "completionTokens": 2698,
+    "checkedAt": "2026-12-28 15:32"
   },
   "items": [
     {
@@ -348,22 +348,71 @@
       "id": "github-1",
       "tab": "github",
       "date": "2026-12-27",
-      "subtopic": "金融分析工具",
+      "subtopic": "金融与量化分析",
       "sourceName": "GitHub",
       "sourceTier": "开源社区",
       "url": "https://github.com/ZhuLinsen/daily_stock_analysis",
-      "titleEn": "daily_stock_analysis: LLM-powered multi-market stock analysis system",
-      "titleZh": "daily_stock_analysis：LLM驱动的多市场股票智能分析系统",
-      "summaryEn": "A Python-based system that aggregates multi-source market data and real-time news, uses LLMs for analysis, and provides a decision dashboard with automated notifications. It supports cost-free scheduled runs, making it suitable for individual investors tracking multiple markets.",
-      "summaryZh": "一个基于Python的系统，聚合多源行情和实时新闻，利用LLM进行分析，并提供决策看板和自动推送。它支持零成本定时运行，适合跟踪多个市场的个人投资者。",
+      "titleEn": "LLM-Powered Multi-Market Stock Analysis System with Real-Time News and Automated Notifications",
+      "titleZh": "LLM 驱动的多市场股票智能分析系统：实时新闻与自动推送",
+      "summaryEn": "This open-source project integrates multi-source market data, real-time news feeds, and an LLM-driven decision dashboard to deliver automated stock analysis. It supports cost-free scheduled runs, making it accessible for individual investors seeking systematic market insights. The system is designed for multi-market coverage, enabling users to track equities across different exchanges.",
+      "summaryZh": "该开源项目整合多源行情数据、实时新闻流和 LLM 驱动的决策看板，提供自动化股票分析。它支持零成本定时运行，适合个人投资者获取系统性市场洞察。系统设计覆盖多市场，便于用户追踪不同交易所的股票。",
       "insights": [
         {
-          "label": "解决的核心痛点",
-          "text": "个人投资者面临信息过载和手动分析效率低的问题。该项目将行情、新闻、LLM分析整合为自动化流水线，降低信息收集成本，并提供可视化看板辅助决策。"
+          "label": "核心痛点",
+          "text": "解决个人投资者缺乏自动化、低成本的多市场股票分析工具的问题，将行情、新闻与 LLM 决策整合到一个看板中。"
         },
         {
-          "label": "技术栈与实用方式",
-          "text": "技术栈以Python为主，集成LLM接口和多源数据API，支持定时任务。可部署在本地或云服务器，通过配置文件定制关注市场，适合作为纳指定投的辅助分析工具，但需注意LLM输出仅供参考。"
+          "label": "技术栈与实用",
+          "text": "基于 Python 构建，支持定时任务和自动推送，适合作为纳指定投的辅助监控工具，可扩展自定义策略。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "integrate",
+          "ipa": "/ˈɪntɪɡreɪt/",
+          "pos": "v.",
+          "def": "整合，使一体化"
+        },
+        {
+          "word": "automated",
+          "ipa": "/ˈɔːtəmeɪtɪd/",
+          "pos": "adj.",
+          "def": "自动化的"
+        },
+        {
+          "word": "accessible",
+          "ipa": "/əkˈsesəbl/",
+          "pos": "adj.",
+          "def": "可访问的，易获得的"
+        }
+      ],
+      "tags": [
+        "金融分析",
+        "LLM",
+        "自动化",
+        "多市场"
+      ]
+    },
+    {
+      "id": "github-2",
+      "tab": "github",
+      "date": "2026-11-29",
+      "subtopic": "金融与量化分析",
+      "sourceName": "GitHub",
+      "sourceTier": "开源社区",
+      "url": "https://github.com/openbq-org/OpenBB",
+      "titleEn": "OpenBB: Open Data Platform for Analysts, Quants, and AI Agents",
+      "titleZh": "OpenBB：面向分析师、量化从业者与 AI 智能体的开放数据平台",
+      "summaryEn": "OpenBB provides an open-source data platform that aggregates financial data for analysts, quantitative researchers, and AI agents. It offers a unified interface to access diverse market data, enabling streamlined research and model development. The platform is designed to be extensible, supporting custom data sources and integration with AI workflows.",
+      "summaryZh": "OpenBB 提供开源数据平台，为分析师、量化研究者和 AI 智能体聚合金融数据。它提供统一接口访问多样化市场数据，简化研究与模型开发。平台设计可扩展，支持自定义数据源并与 AI 工作流集成。",
+      "insights": [
+        {
+          "label": "核心痛点",
+          "text": "解决金融数据分散、获取成本高的问题，提供统一的开源数据接口，降低量化研究和 AI 应用的门槛。"
+        },
+        {
+          "label": "技术栈与实用",
+          "text": "基于 Python，支持多种数据源和 AI 智能体集成，适合构建自定义的资产配置分析工具，辅助纳指定投决策。"
         }
       ],
       "vocab": [
@@ -371,82 +420,125 @@
           "word": "aggregate",
           "ipa": "/ˈæɡrɪɡeɪt/",
           "pos": "v.",
-          "def": "聚合；汇集"
+          "def": "聚合，汇集"
         },
         {
-          "word": "dashboard",
-          "ipa": "/ˈdæʃbɔːd/",
-          "pos": "n.",
-          "def": "仪表盘；看板"
-        },
-        {
-          "word": "automated",
-          "ipa": "/ˈɔːtəmeɪtɪd/",
+          "word": "unified",
+          "ipa": "/ˈjuːnɪfaɪd/",
           "pos": "adj.",
-          "def": "自动化的"
+          "def": "统一的，一体化的"
+        },
+        {
+          "word": "extensible",
+          "ipa": "/ɪkˈstensəbl/",
+          "pos": "adj.",
+          "def": "可扩展的"
         }
       ],
       "tags": [
-        "金融分析",
-        "LLM",
+        "金融数据",
         "开源",
-        "Python"
-      ],
-      "repoFullName": "ZhuLinsen/daily_stock_analysis",
-      "repoLang": "Python",
-      "repoStars": "78,891"
+        "量化",
+        "AI"
+      ]
     },
     {
-      "id": "github-2",
+      "id": "github-3",
       "tab": "github",
-      "date": "2026-12-28",
-      "subtopic": "AI工程工具",
+      "date": "2026-12-09",
+      "subtopic": "金融与量化分析",
       "sourceName": "GitHub",
       "sourceTier": "开源社区",
-      "url": "https://github.com/affaan-m/ECC",
-      "titleEn": "ECC: The agent harness performance optimization system",
-      "titleZh": "ECC：智能体框架性能优化系统",
-      "summaryEn": "ECC is an agent harness performance optimization system that provides skills, instincts, memory, security, and research-first development for AI coding agents like Claude Code, Codex, and Cursor. It aims to enhance the efficiency and reliability of agent-based software development workflows.",
-      "summaryZh": "ECC是一个智能体框架性能优化系统，为Claude Code、Codex、Cursor等AI编码智能体提供技能、本能、记忆、安全和研究优先的开发支持。它旨在提升基于智能体的软件开发工作流的效率和可靠性。",
+      "url": "https://github.com/microsoft/qlib",
+      "titleEn": "Microsoft Qlib: AI-Oriented Quant Investment Platform for Research and Production",
+      "titleZh": "微软 Qlib：面向 AI 的量化投资平台，支持研究与生产",
+      "summaryEn": "Qlib is an AI-oriented quantitative investment platform that empowers quant research with machine learning, supporting supervised learning, market dynamics modeling, and reinforcement learning. It integrates RD-Agent to automate the R&D process, bridging idea exploration and production deployment. The platform is designed for diverse ML paradigms, enabling researchers to implement and test investment strategies efficiently.",
+      "summaryZh": "Qlib 是面向 AI 的量化投资平台，利用机器学习赋能量化研究，支持监督学习、市场动态建模和强化学习。它集成 RD-Agent 自动化研发流程，连接想法探索与生产部署。平台面向多样化 ML 范式，使研究者能高效实现和测试投资策略。",
       "insights": [
         {
-          "label": "解决的核心痛点",
-          "text": "AI编码智能体在复杂任务中常缺乏持久记忆和系统化技能，导致重复劳动和上下文丢失。ECC通过提供可复用的技能库、记忆机制和安全约束，提升智能体在长期项目中的一致性和效率。"
+          "label": "核心痛点",
+          "text": "解决量化研究中从想法到生产部署的鸿沟，提供端到端的 AI 量化研究框架，降低策略开发与回测的复杂度。"
         },
         {
-          "label": "技术栈与实用方式",
-          "text": "项目以JavaScript为主，提供可插拔的模块，可集成到主流AI编码工具中。开发者可通过配置文件启用所需技能和记忆功能，适合需要长期维护的工程项目，如V2G调度算法的迭代开发。"
+          "label": "技术栈与实用",
+          "text": "基于 Python，支持多种机器学习范式，适合进阶学习量化投资和资产配置，可结合纳指定投数据进行策略回测。"
         }
       ],
       "vocab": [
         {
-          "word": "harness",
-          "ipa": "/ˈhɑːnɪs/",
+          "word": "paradigm",
+          "ipa": "/ˈpærədaɪm/",
           "pos": "n.",
-          "def": "框架； harness"
+          "def": "范式，模式"
         },
         {
-          "word": "optimization",
-          "ipa": "/ˌɒptɪmaɪˈzeɪʃn/",
+          "word": "deployment",
+          "ipa": "/dɪˈplɔɪmənt/",
           "pos": "n.",
-          "def": "优化"
+          "def": "部署，调度"
         },
         {
-          "word": "instinct",
-          "ipa": "/ˈɪnstɪŋkt/",
-          "pos": "n.",
-          "def": "本能；直觉"
+          "word": "empower",
+          "ipa": "/ɪmˈpaʊə(r)/",
+          "pos": "v.",
+          "def": "赋能，授权"
         }
       ],
       "tags": [
-        "AI工程",
-        "智能体",
-        "开发工具",
+        "量化投资",
+        "机器学习",
+        "AI",
         "开源"
+      ]
+    },
+    {
+      "id": "github-4",
+      "tab": "github",
+      "date": "2026-12-27",
+      "subtopic": "金融与量化分析",
+      "sourceName": "GitHub",
+      "sourceTier": "开源社区",
+      "url": "https://github.com/HKUDS/Vibe-Trading",
+      "titleEn": "Vibe-Trading: Your Personal Trading Agent",
+      "titleZh": "Vibe-Trading：你的个人交易智能体",
+      "summaryEn": "Vibe-Trading is a personal trading agent that leverages AI to assist with trading decisions and strategy execution. It aims to provide an accessible interface for individuals to automate and monitor their trading activities. The project is open-source and designed for customization, allowing users to adapt it to their own investment workflows.",
+      "summaryZh": "Vibe-Trading 是一款个人交易智能体，利用 AI 辅助交易决策和策略执行。它旨在为个人提供易用的界面，自动化和监控交易活动。该项目开源且支持定制，允许用户根据自身投资流程进行调整。",
+      "insights": [
+        {
+          "label": "核心痛点",
+          "text": "解决个人交易者缺乏自动化交易助手的问题，提供 AI 驱动的交易决策支持，降低手动操作的负担。"
+        },
+        {
+          "label": "技术栈与实用",
+          "text": "基于 Python，适合作为纳指定投的辅助工具，可自定义策略和监控，但需注意风险控制。"
+        }
       ],
-      "repoFullName": "affaan-m/ECC",
-      "repoLang": "JavaScript",
-      "repoStars": "330,582"
+      "vocab": [
+        {
+          "word": "leverage",
+          "ipa": "/ˈliːvərɪdʒ/",
+          "pos": "v.",
+          "def": "利用，杠杆化"
+        },
+        {
+          "word": "customization",
+          "ipa": "/ˌkʌstəmaɪˈzeɪʃn/",
+          "pos": "n.",
+          "def": "定制，个性化"
+        },
+        {
+          "word": "monitor",
+          "ipa": "/ˈmɒnɪtə(r)/",
+          "pos": "v.",
+          "def": "监控，监测"
+        }
+      ],
+      "tags": [
+        "交易智能体",
+        "AI",
+        "个人投资",
+        "开源"
+      ]
     }
   ],
   "cet6Words": [
