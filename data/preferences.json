@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T07:26:42.413Z",
+  "updatedAt": "2026-12-28T07:26:48.721Z",
   "userProfile": {
     "background": "机械研究生，新能源电池方向，主做厂区 V2G（车网互动）项目",
     "englishGoal": "2027年6月英语六级（CET-6），需要真实语境精读与真六级核心词",
@@ -12,7 +12,9 @@
     "AI 前沿与工程": 58,
     "GitHub 开源精选": 75
   },
-  "mutedReasons": [],
+  "mutedReasons": [
+    "过于硬核"
+  ],
   "likedTopics": [],
   "dislikedTopics": [
     "边缘AI推理加速"
