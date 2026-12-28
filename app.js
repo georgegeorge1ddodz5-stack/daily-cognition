@@ -337,17 +337,64 @@
 
       document.getElementById("wpCloseBtn").addEventListener("click", closeWordPopover);
       document.getElementById("wpSpeakBtn").addEventListener("click", () => {
-        const w = document.getElementById("wpWord").textContent;
-        if (w && "speechSynthesis" in window) {
-          window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(w);
-          utter.lang = "en-US";
-          utter.rate = 0.95;
-          window.speechSynthesis.speak(utter);
-        }
+        const w = (document.getElementById("wpWord").textContent || "").trim();
+        if (!w) return;
+        speakWord(w);
       });
     }
     return pop;
+  }
+
+  let currentAudio = null;
+  function speakWord(word) {
+    const speakBtn = document.getElementById("wpSpeakBtn");
+    if (currentAudio) {
+      try {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+      } catch {}
+    }
+
+    const fallbackSpeak = () => {
+      if (window.AndroidTTS && typeof window.AndroidTTS.speak === "function") {
+        window.AndroidTTS.speak(word);
+        return;
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(word);
+        utter.lang = "en-US";
+        utter.rate = 0.95;
+        window.speechSynthesis.speak(utter);
+      } else {
+        showToast("当前设备暂不支持语音播放");
+      }
+    };
+
+    // Play real US English MP3 audio (works reliably inside Android WebView & all mobile browsers)
+    try {
+      const audioUrl = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(word)}&type=2`;
+      const audio = new Audio(audioUrl);
+      currentAudio = audio;
+      if (speakBtn) speakBtn.textContent = "🔈";
+      audio.onended = () => {
+        if (speakBtn) speakBtn.textContent = "🔊";
+      };
+      audio.onerror = () => {
+        if (speakBtn) speakBtn.textContent = "🔊";
+        fallbackSpeak();
+      };
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+          if (speakBtn) speakBtn.textContent = "🔊";
+          fallbackSpeak();
+        });
+      }
+    } catch {
+      if (speakBtn) speakBtn.textContent = "🔊";
+      fallbackSpeak();
+    }
   }
 
   function closeWordPopover() {
