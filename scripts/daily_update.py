@@ -216,11 +216,11 @@ def build_prompt(
         exclude_note = f"\n## Previously Shown URLs to AVOID repeating if possible:\n{json.dumps(exclude_urls[:24], ensure_ascii=False)}\n"
 
     if target_tab == "all":
-        selection_rule = """1. Select 16–20 high-signal items total (4–6 distinct items PER tab so the reader can tap "换一批" inside each tab without affecting other tabs):
-   - `v2g`: 4–6 items (prioritize V2G, bidirectional charging, battery degradation, industrial/campus microgrids, peak shaving, energy storage analytics)
-   - `finance`: 4–6 items (mix of US-China economy / Fed / Nasdaq DCA / financial concepts AND major global geopolitical/economic shifts)
-   - `ai`: 4–6 items (primary research, engineering efficiency, open-source models, AI for science/battery/systems)
-   - `github`: 4–6 items (high-value open-source repos; MUST include `repoFullName`, `repoLang`, `repoStars`)"""
+        selection_rule = """1. Select EXACTLY 16 high-signal items total (4 distinct items PER tab so the reader can tap "换一批" inside each tab without affecting other tabs):
+   - `v2g`: 4 items (prioritize V2G, bidirectional charging, battery degradation, industrial/campus microgrids, peak shaving, energy storage analytics)
+   - `finance`: 4 items (mix of US-China economy / Fed / Nasdaq DCA / financial concepts AND major global geopolitical/economic shifts)
+   - `ai`: 4 items (primary research, engineering efficiency, open-source models, AI for science/battery/systems)
+   - `github`: 4 items (high-value open-source repos; MUST include `repoFullName`, `repoLang`, `repoStars`)"""
     else:
         tab_hints = {
             "v2g": "4–6 items for tab `v2g` (V2G, bidirectional charging, battery degradation, industrial/campus microgrids, energy storage)",
@@ -312,24 +312,32 @@ def call_llm(prompt: str) -> tuple[dict[str, Any], dict[str, Any]]:
     model = os.getenv("LLM_MODEL") or "deepseek-chat"
 
     print(f"[INFO] Calling LLM ({model} @ {base_url}) ...")
-    res = http_post_json(
-        f"{base_url}/chat/completions",
-        payload={
-            "model": model,
-            "messages": [
-                {"role": "system", "content": "You output strictly valid JSON without markdown fences."},
-                {"role": "user", "content": prompt},
-            ],
-            "response_format": {"type": "json_object"},
-            "temperature": 0.3,
-        },
-        headers={"Authorization": f"Bearer {api_key}"},
-        timeout=120,
-    )
-    usage = res.get("usage") or {}
-    content = res["choices"][0]["message"]["content"].strip()
-    content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content, flags=re.S)
-    return json.loads(content), usage
+    last_err: Exception | None = None
+    for attempt in range(1, 3):
+        try:
+            res = http_post_json(
+                f"{base_url}/chat/completions",
+                payload={
+                    "model": model,
+                    "messages": [
+                        {"role": "system", "content": "You output strictly valid, compact JSON without markdown fences."},
+                        {"role": "user", "content": prompt},
+                    ],
+                    "response_format": {"type": "json_object"},
+                    "max_tokens": 8192,
+                    "temperature": 0.3,
+                },
+                headers={"Authorization": f"Bearer {api_key}"},
+                timeout=150,
+            )
+            usage = res.get("usage") or {}
+            content = res["choices"][0]["message"]["content"].strip()
+            content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content, flags=re.S)
+            return json.loads(content), usage
+        except Exception as exc:
+            last_err = exc
+            print(f"[WARN] LLM attempt {attempt} failed: {exc}")
+    raise RuntimeError(f"LLM failed after retries: {last_err}")
 
 
 def fetch_deepseek_balance(now_bjt: datetime, usage: dict[str, Any]) -> dict[str, Any] | None:
@@ -406,11 +414,18 @@ def main() -> None:
     target_tab = (os.getenv("TARGET_TAB") or "all").strip().lower()
     if target_tab not in ("all", "v2g", "finance", "ai", "github"):
         target_tab = "all"
+    event_name = (os.getenv("EVENT_NAME") or "manual").strip().lower()
 
-    print(f"=== Daily Cognition 自动更新 ({today_iso} BJT | target={target_tab}) ===")
-    print("[1/3] 正在从权威免费一手源抓取最新资讯...")
+    print(f"=== Daily Cognition 自动更新 ({today_iso} BJT | target={target_tab} | event={event_name}) ===")
     prefs = load_preferences()
     base_meta = json.loads(LATEST_PATH.read_text(encoding="utf-8")) if LATEST_PATH.exists() else {}
+
+    # Idempotency guard for staggered backup cron: never charge DeepSeek twice on the same morning
+    if event_name == "schedule" and target_tab == "all" and base_meta.get("date") == today_iso:
+        print(f"[INFO] 今日 ({today_iso}) 内容已更新完毕，备份定时任务自动跳过，不重复消耗 API。")
+        return
+
+    print("[1/3] 正在从权威免费一手源抓取最新资讯...")
     existing_items = base_meta.get("items") or []
     exclude_urls = [i.get("url") for i in existing_items if i.get("tab") == target_tab and i.get("url")] if target_tab != "all" else []
 

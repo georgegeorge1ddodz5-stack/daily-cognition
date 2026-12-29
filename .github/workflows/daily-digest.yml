@@ -2,8 +2,10 @@ name: Daily Cognition Update
 
 on:
   schedule:
-    # 22:50 UTC = 06:50 Beijing Time (UTC+8) every morning
-    - cron: "50 22 * * *"
+    # Two staggered off-peak UTC times (06:23 BJT & 07:17 BJT) to avoid GitHub cron drops
+    # daily_update.py skips the 2nd run automatically if today is already updated
+    - cron: "23 22 * * *"
+    - cron: "17 23 * * *"
   workflow_dispatch:
     inputs:
       target_tab:
@@ -36,6 +38,7 @@ jobs:
           LLM_MODEL: ${{ vars.LLM_MODEL || 'deepseek-chat' }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TARGET_TAB: ${{ github.event.inputs.target_tab || 'all' }}
+          EVENT_NAME: ${{ github.event_name }}
         run: python scripts/daily_update.py
 
       - name: Commit and push updated digest
