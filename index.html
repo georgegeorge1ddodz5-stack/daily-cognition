@@ -1434,6 +1434,40 @@ body::before {
   white-space: nowrap;
 }
 
+.stale-update-banner {
+  display: none;
+  max-width: 1180px;
+  margin: 12px auto 0;
+  padding: 0 24px;
+}
+
+.stale-update-banner.visible {
+  display: block;
+}
+
+.stale-update-inner {
+  background: rgba(0, 113, 227, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 113, 227, 0.24);
+  color: #005bb5;
+  border-radius: var(--radius-md);
+  padding: 11px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 960px) {
+  .stale-update-banner {
+    padding: 0 14px;
+  }
+}
+
 .api-balance-row {
   display: flex;
   align-items: baseline;
@@ -1685,6 +1719,13 @@ a,
     </div>
   </header>
 
+  <!-- Stale Daily Digest Auto-Catch-Up Banner -->
+  <div class="stale-update-banner" id="staleUpdateBanner">
+    <div class="stale-update-inner">
+      <span id="staleUpdateText">✨ 正在检查今日最新内容...</span>
+      <button class="refresh-tab-btn" id="staleUpdateBtn" type="button">立即更新今日</button>
+    </div>
+  </div>
   <!-- DeepSeek Low-Balance Alert Banner (Auto-shown when <= ¥1.00) -->
   <div class="low-balance-banner" id="lowBalanceBanner">
     <div class="low-balance-inner">
@@ -1812,7 +1853,7 @@ a,
         <div class="modal-steps">
           <ol>
             <li>打开 GitHub → <strong>Settings → Developer settings → Personal access tokens → Fine-grained tokens</strong>（或 Classic token）。</li>
-            <li>Fine-grained 仅勾选 <strong>Account permissions → Starring: Read and write</strong>（Classic 勾选 <code>public_repo</code>）。</li>
+            <li>Fine-grained 仅勾选 <strong>Account permissions → Starring: Read and write</strong>（Classic 勾选 <code>public_repo</code> + <code>workflow</code>（支持手机一键自动更新））。</li>
             <li>生成后粘贴到下方，点击「验证并保存」。</li>
           </ol>
         </div>
@@ -3859,6 +3900,138 @@ window.DIGEST_DATA = {
     if (activeLookupEl) closeWordPopover();
   }, { passive: true });
 
+  function getTodayBjtIso() {
+    const now = new Date();
+    const bjtMs = now.getTime() + (now.getTimezoneOffset() + 480) * 60000;
+    const d = new Date(bjtMs);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  let autoUpdatePolling = false;
+
+  async function triggerFullTodayUpdate(isAuto = false) {
+    const repo = (state.ghRepo || detectGitHubPagesRepo()).trim();
+    const banner = document.getElementById("staleUpdateBanner");
+    const textEl = document.getElementById("staleUpdateText");
+    const btnEl = document.getElementById("staleUpdateBtn");
+    const todayIso = getTodayBjtIso();
+
+    if (!state.ghToken || !repo) {
+      if (banner && textEl && btnEl) {
+        banner.classList.add("visible");
+        textEl.textContent = `📅 当前显示 ${DATA.date || "往期"} 内容，绑定含 workflow 权限的 GitHub Token 后打开 App 即可自动更新今日内容`;
+        btnEl.textContent = "去绑定";
+        btnEl.onclick = () => openGhModal();
+      }
+      return;
+    }
+
+    if (autoUpdatePolling) return;
+    autoUpdatePolling = true;
+    if (banner) banner.classList.add("visible");
+    if (textEl) textEl.textContent = `✨ 检测到今日（${todayIso}）尚未更新，正在云端自动抓取生成（约 45 秒）...`;
+    if (btnEl) {
+      btnEl.disabled = true;
+      btnEl.textContent = "更新中...";
+    }
+
+    try {
+      const res = await fetch(
+        `https://api.github.com/repos/${repo}/actions/workflows/daily-digest.yml/dispatches`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${state.ghToken}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            ref: "main",
+            inputs: { target_tab: "all" }
+          })
+        }
+      );
+
+      if (res.status !== 204 && !res.ok) {
+        autoUpdatePolling = false;
+        if (textEl) {
+          textEl.textContent = `📅 今日（${todayIso}）尚未更新：请重新生成勾选 public_repo + workflow 权限的 Token 即可在手机一键自动更新`;
+        }
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.textContent = "更新 Token";
+          btnEl.onclick = () => openGhModal();
+        }
+        return;
+      }
+
+      // Poll live data/latest.json every 8 seconds (up to 15 tries = 2 min)
+      let tries = 0;
+      const poll = setInterval(async () => {
+        tries += 1;
+        try {
+          const checkRes = await fetch(`./data/latest.json?t=${Date.now()}`, { cache: "no-store" });
+          if (checkRes.ok) {
+            const fresh = await checkRes.json();
+            if (fresh && fresh.date === todayIso && Array.isArray(fresh.items) && fresh.items.length) {
+              clearInterval(poll);
+              autoUpdatePolling = false;
+              DATA = fresh;
+              CET6_MAP = getCet6Map();
+              if (banner) banner.classList.remove("visible");
+              renderAll();
+              showToast(`✓ 今日（${todayIso}）最新内容已自动更新完成！`);
+              return;
+            }
+          }
+        } catch {}
+        if (tries >= 15) {
+          clearInterval(poll);
+          autoUpdatePolling = false;
+          if (textEl) textEl.textContent = "云端已生成完毕，点击右侧按钮刷新页面即可查看今日内容";
+          if (btnEl) {
+            btnEl.disabled = false;
+            btnEl.textContent = "立即刷新";
+            btnEl.onclick = () => window.location.reload();
+          }
+        }
+      }, 8000);
+    } catch (err) {
+      autoUpdatePolling = false;
+      if (textEl) textEl.textContent = `自动更新触发失败：${err.message}`;
+      if (btnEl) {
+        btnEl.disabled = false;
+        btnEl.textContent = "重试更新";
+        btnEl.onclick = () => triggerFullTodayUpdate(false);
+      }
+    }
+  }
+
+  function checkDailyStaleAndAutoCatchUp() {
+    if (!window.location.protocol.startsWith("http")) return;
+    const todayIso = getTodayBjtIso();
+    if (!DATA || !DATA.date || DATA.date >= todayIso) return;
+
+    const autoKey = `daily_cognition_auto_triggered_${todayIso}`;
+    const alreadyTried = sessionStorage.getItem(autoKey);
+    const banner = document.getElementById("staleUpdateBanner");
+    const textEl = document.getElementById("staleUpdateText");
+    const btnEl = document.getElementById("staleUpdateBtn");
+
+    if (state.ghToken && !alreadyTried) {
+      sessionStorage.setItem(autoKey, "1");
+      triggerFullTodayUpdate(true);
+    } else if (banner && textEl && btnEl) {
+      banner.classList.add("visible");
+      textEl.textContent = `📅 当前仍为 ${DATA.date} 内容，点击立即在云端拉取今日（${todayIso}）更新`;
+      btnEl.textContent = "立即更新今日";
+      btnEl.onclick = () => triggerFullTodayUpdate(false);
+    }
+  }
+
   // Load live data/latest.json when served over HTTP(S); seamlessly fall back to embedded DATA on file://
   async function bootApp() {
     if (window.location.protocol.startsWith("http")) {
@@ -3876,6 +4049,7 @@ window.DIGEST_DATA = {
       }
     }
     renderAll();
+    checkDailyStaleAndAutoCatchUp();
   }
 
   // Initial boot
