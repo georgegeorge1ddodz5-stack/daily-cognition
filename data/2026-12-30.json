@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30 10:23",
+  "updatedAt": "2026-12-30 11:30",
   "date": "2026-12-30",
   "dateLabelEn": "Wednesday, December 30, 2026",
   "dateLabelZh": "2026年12月30日 · 星期三",
@@ -40,14 +40,14 @@
   "apiUsage": {
     "provider": "DeepSeek",
     "currency": "CNY",
-    "balance": 3.01,
+    "balance": 2.94,
     "isAvailable": true,
     "lowBalanceThreshold": 1.0,
     "isLowBalance": false,
-    "lastRunTokens": 15681,
-    "promptTokens": 8614,
-    "completionTokens": 7067,
-    "checkedAt": "2026-12-30 10:23"
+    "lastRunTokens": 11733,
+    "promptTokens": 8528,
+    "completionTokens": 3205,
+    "checkedAt": "2026-12-30 11:30"
   },
   "items": [
     {
@@ -629,205 +629,289 @@
     {
       "id": "github-1",
       "tab": "github",
-      "date": "2026-12-28",
-      "subtopic": "金融与量化分析",
+      "date": "2026-12-30",
+      "subtopic": "AI 工程与工具",
       "sourceName": "GitHub",
-      "sourceTier": "开源社区",
-      "url": "https://github.com/ZhuLinsen/daily_stock_analysis",
-      "titleEn": "daily_stock_analysis: LLM-Powered Multi-Market Stock Analysis with Automated Notifications",
-      "titleZh": "daily_stock_analysis：LLM 驱动的多市场股票分析与自动推送系统",
-      "summaryEn": "An LLM-powered multi-market stock analysis system that combines multi-source market data, real-time news, a decision dashboard and automated notifications, with cost-free scheduled runs. It targets users who want a repeatable daily research workflow without paid infrastructure.",
-      "summaryZh": "一个 LLM 驱动的多市场股票智能分析系统，整合多源行情、实时新闻、决策看板与自动推送，并支持零成本定时运行。它面向希望以可重复的每日研究流程、且不依赖付费基础设施的用户。",
+      "sourceTier": "开源社区精选",
+      "url": "https://github.com/mattpocock/skills",
+      "titleEn": "Skills for Real Engineers: A Curated .agents Directory",
+      "titleZh": "面向真实工程师的 Skills：来自 .agents 目录的精选技能集",
+      "summaryEn": "This repository distills a practitioner's .agents directory into a reusable set of skills for real engineering workflows. It emphasizes concrete, battle-tested instructions rather than abstract prompt collections, so the skills can be dropped directly into agentic coding environments. With over 361k stars, it has become a de facto reference for how engineers structure agent instructions.",
+      "summaryZh": "该仓库把作者日常使用的 .agents 目录提炼为一套可复用的工程技能集。它强调具体、经过实战检验的指令，而非抽象的提示词合集，因此可直接嵌入各类智能体编码环境。凭借超过 36 万星标，它已成为工程师组织智能体指令的事实参考。",
       "insights": [
         {
           "label": "解决的核心痛点",
-          "text": "把行情、新闻与 LLM 分析串成自动化日报，减少手工搜集与重复整理，适合定投者做每日跟踪与复盘。"
+          "text": "多数人写 Agent 指令时缺乏结构，提示词散乱、难以复用。该仓库把“技能”拆成可组合、可版本管理的单元，解决指令复用与团队协作的一致性问题。"
         },
         {
           "label": "技术栈与实用方式",
-          "text": "Python 技术栈，支持定时任务与消息推送；可先用免费数据源跑通流程，再按需替换数据接口与推送渠道。"
+          "text": "以 Shell 脚本与 Markdown 指令为主，零依赖。可直接把目录复制到自己的 .agents 或 Cursor/Claude Code 配置中，按项目裁剪技能，适合作为个人工程规范模板。"
         }
       ],
       "vocab": [
         {
-          "word": "automated",
-          "ipa": "/ˈɔːtəmeɪtɪd/",
+          "word": "curated",
+          "ipa": "/ˈkjʊəreɪtɪd/",
           "pos": "adj.",
-          "def": "自动化的"
+          "def": "精选的；经筛选整理的"
         },
         {
-          "word": "notification",
-          "ipa": "/ˌnəʊtɪfɪˈkeɪʃn/",
+          "word": "practitioner",
+          "ipa": "/prækˈtɪʃənə(r)/",
           "pos": "n.",
-          "def": "通知"
+          "def": "从业者；实践者"
         },
         {
-          "word": "dashboard",
-          "ipa": "/ˈdæʃbɔːd/",
-          "pos": "n.",
-          "def": "仪表盘；看板"
+          "word": "de facto",
+          "ipa": "/deɪ ˈfæktəʊ/",
+          "pos": "adj.",
+          "def": "事实上的；实际上的"
         }
       ],
-      "repoFullName": "ZhuLinsen/daily_stock_analysis",
-      "repoLang": "Python",
-      "repoStars": "78,954",
       "tags": [
-        "量化",
-        "LLM",
-        "自动化"
+        "AI 工程",
+        "Agent",
+        "开发规范"
       ]
     },
     {
       "id": "github-2",
       "tab": "github",
-      "date": "2026-12-09",
-      "subtopic": "金融与量化分析",
+      "date": "2026-12-30",
+      "subtopic": "AI 工程与工具",
       "sourceName": "GitHub",
-      "sourceTier": "开源社区",
-      "url": "https://github.com/microsoft/qlib",
-      "titleEn": "microsoft/qlib: An AI-Oriented Quant Investment Platform",
-      "titleZh": "microsoft/qlib：面向 AI 的量化投资平台",
-      "summaryEn": "Qlib is an AI-oriented quant investment platform that supports diverse ML modeling paradigms, including supervised learning, market dynamics modeling and reinforcement learning. It is equipped with RD-Agent to automate parts of the research and development process.",
-      "summaryZh": "Qlib 是一个面向 AI 的量化投资平台，支持监督学习、市场动态建模与强化学习等多种机器学习范式，并配备 RD-Agent 以自动化部分研发流程。",
+      "sourceTier": "开源社区精选",
+      "url": "https://github.com/obra/superpowers",
+      "titleEn": "Superpowers: An Agentic Skills Framework and Development Methodology",
+      "titleZh": "Superpowers：智能体技能框架与软件开发方法论",
+      "summaryEn": "Superpowers packages an agentic skills framework together with a software development methodology that has been shown to work in practice. Rather than a single prompt library, it defines how skills are discovered, invoked and composed across coding agents. Its 345k-star traction reflects growing demand for repeatable agent workflows instead of ad hoc prompting.",
+      "summaryZh": "Superpowers 将智能体技能框架与一套经实践验证的软件开发方法论打包在一起。它不是单一提示词库，而是定义了技能在各类编码智能体中的发现、调用与组合方式。其 34.5 万星标的热度，反映出业界对可复现智能体工作流而非临时提示的旺盛需求。",
       "insights": [
         {
           "label": "解决的核心痛点",
-          "text": "把数据、特征、模型与回测统一到一套框架，降低量化研究从想法到实验的工程摩擦，避免重复造轮子。"
+          "text": "智能体能力碎片化、每次对话都要重新交代上下文。该框架把技能标准化为可发现、可组合的模块，让同一套方法论在不同 Agent 上稳定复现。"
         },
         {
           "label": "技术栈与实用方式",
-          "text": "Python 生态，适合做因子研究与策略回测；建议先用小规模数据验证流程，再逐步扩展模型与算力。"
+          "text": "以 Shell 与 Markdown 为核心，轻量、易审计。适合把团队已有的开发流程（评审、测试、提交规范）写成技能，接入 Claude Code、Codex 等工具，降低重复沟通成本。"
         }
       ],
       "vocab": [
         {
-          "word": "paradigm",
-          "ipa": "/ˈpærədaɪm/",
+          "word": "methodology",
+          "ipa": "/ˌmeθəˈdɒlədʒi/",
           "pos": "n.",
-          "def": "范式"
+          "def": "方法论；一套方法体系"
         },
         {
-          "word": "reinforcement",
-          "ipa": "/ˌriːɪnˈfɔːsmənt/",
-          "pos": "n.",
-          "def": "强化"
+          "word": "invoke",
+          "ipa": "/ɪnˈvəʊk/",
+          "pos": "v.",
+          "def": "调用；援引"
         },
         {
-          "word": "quantitative",
-          "ipa": "/ˈkwɒntɪtətɪv/",
-          "pos": "adj.",
-          "def": "定量的"
+          "word": "traction",
+          "ipa": "/ˈtrækʃn/",
+          "pos": "n.",
+          "def": "（产品、理念的）受欢迎程度；牵引力"
         }
       ],
-      "repoFullName": "microsoft/qlib",
-      "repoLang": "Python",
-      "repoStars": "51,701",
       "tags": [
-        "量化",
-        "机器学习",
-        "回测"
+        "AI 工程",
+        "Agent",
+        "方法论"
       ]
     },
     {
       "id": "github-3",
       "tab": "github",
-      "date": "2026-12-29",
-      "subtopic": "金融与量化分析",
+      "date": "2026-12-30",
+      "subtopic": "AI 工程与工具",
       "sourceName": "GitHub",
-      "sourceTier": "开源社区",
-      "url": "https://github.com/HKUDS/Vibe-Trading",
-      "titleEn": "HKUDS/Vibe-Trading: Your Personal Trading Agent",
-      "titleZh": "HKUDS/Vibe-Trading：你的个人交易智能体",
-      "summaryEn": "Vibe-Trading is a personal trading agent project from HKUDS, aimed at turning trading ideas into an agent-driven workflow. It is a Python repository with a large star count and recent updates.",
-      "summaryZh": "Vibe-Trading 是 HKUDS 的个人交易智能体项目，旨在把交易想法转化为由智能体驱动的工作流。它是一个 Python 仓库，星标数较高且近期有更新。",
+      "sourceTier": "开源社区精选",
+      "url": "https://github.com/affaan-m/ECC",
+      "titleEn": "ECC: A Performance Optimization Harness for Coding Agents",
+      "titleZh": "ECC：面向编码智能体的性能优化框架",
+      "summaryEn": "ECC is an agent harness performance optimization system covering skills, instincts, memory, security and research-first development. It targets Claude Code, Codex, Opencode and Cursor, aiming to make long-running agent sessions more reliable and efficient. The project has attracted roughly 331k stars, signaling strong interest in harness-level rather than model-level gains.",
+      "summaryZh": "ECC 是一套智能体框架性能优化系统，覆盖技能、直觉、记忆、安全与“研究优先”的开发范式。它面向 Claude Code、Codex、Opencode 与 Cursor，目标是让长时运行的智能体会话更可靠、更高效。项目已获得约 33.1 万星标，说明业界对“框架层”而非“模型层”的收益兴趣浓厚。",
       "insights": [
         {
           "label": "解决的核心痛点",
-          "text": "把交易研究与执行辅助封装为智能体流程，减少在多个工具间切换的成本，适合探索“自然语言到策略”的原型。"
+          "text": "长会话中智能体容易遗忘上下文、重复犯错、缺乏安全边界。ECC 通过记忆与安全模块把这些问题收敛到框架层统一处理，而非依赖模型自身。"
         },
         {
           "label": "技术栈与实用方式",
-          "text": "Python 技术栈；建议先在模拟盘或历史数据上验证，再考虑接入真实账户，并严格控制权限与风控。"
+          "text": "以 JavaScript 为主，围绕多款主流编码智能体做适配。工程上可把它当作“配置层”接入现有仓库，先启用记忆与安全模块，再逐步叠加技能与直觉规则。"
         }
       ],
       "vocab": [
         {
-          "word": "agent",
-          "ipa": "/ˈeɪdʒənt/",
+          "word": "harness",
+          "ipa": "/ˈhɑːnɪs/",
           "pos": "n.",
-          "def": "智能体；代理"
+          "def": "（智能体的）运行框架；挽具"
         },
         {
-          "word": "workflow",
-          "ipa": "/ˈwɜːkfləʊ/",
+          "word": "instinct",
+          "ipa": "/ˈɪnstɪŋkt/",
           "pos": "n.",
-          "def": "工作流"
+          "def": "本能；直觉"
         },
         {
-          "word": "prototype",
-          "ipa": "/ˈprəʊtətaɪp/",
-          "pos": "n.",
-          "def": "原型"
+          "word": "reliable",
+          "ipa": "/rɪˈlaɪəbl/",
+          "pos": "adj.",
+          "def": "可靠的；可信赖的"
         }
       ],
-      "repoFullName": "HKUDS/Vibe-Trading",
-      "repoLang": "Python",
-      "repoStars": "44,872",
       "tags": [
-        "交易智能体",
-        "Python",
-        "原型"
+        "AI 工程",
+        "Agent",
+        "性能优化"
       ]
     },
     {
       "id": "github-4",
       "tab": "github",
-      "date": "2026-12-29",
-      "subtopic": "金融与量化分析",
+      "date": "2026-12-30",
+      "subtopic": "AI 工程与工具",
       "sourceName": "GitHub",
-      "sourceTier": "开源社区",
-      "url": "https://github.com/Fincept-Corporation/FinceptTerminal",
-      "titleEn": "FinceptTerminal: A Modern Finance Application for Market Analytics and Investment Research",
-      "titleZh": "FinceptTerminal：面向市场分析与投资研究的现代金融应用",
-      "summaryEn": "FinceptTerminal is a modern finance application offering advanced market analytics, investment research and economic data tools. It is designed for interactive exploration and data-driven decision-making in a user-friendly environment.",
-      "summaryZh": "FinceptTerminal 是一款现代金融应用，提供高级市场分析、投资研究与经济数据工具，面向交互式探索与数据驱动决策，并强调易用性。",
+      "sourceTier": "开源社区精选",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "titleEn": "Hermes Agent: An Agent That Grows With You",
+      "titleZh": "Hermes Agent：与你共同成长的智能体",
+      "summaryEn": "Hermes Agent is an open-source agent from NousResearch designed to accumulate capability over time rather than reset each session. The project frames the agent as a long-lived collaborator, emphasizing persistent context and incremental skill growth. It has drawn about 277k stars and is updated actively as of late December 2026.",
+      "summaryZh": "Hermes Agent 是 NousResearch 推出的开源智能体，设计目标是随时间累积能力，而非每次会话重置。项目把智能体定位为长期协作者，强调持久上下文与技能的渐进增长。它已获得约 27.7 万星标，并在 2026 年 12 月下旬保持活跃更新。",
       "insights": [
         {
           "label": "解决的核心痛点",
-          "text": "把行情分析、研究数据与终端式交互整合到一个应用，减少在网页与表格间来回切换，适合个人做宏观与资产跟踪。"
+          "text": "传统智能体“一次性”使用，历史经验无法沉淀。Hermes 通过持久化上下文与技能增长机制，让智能体在多次任务后变得更贴合用户习惯。"
         },
         {
           "label": "技术栈与实用方式",
-          "text": "C++ 技术栈，偏桌面终端体验；可作为本地研究终端使用，重点关注数据源接入与导出能力。"
+          "text": "以 Python 为主，便于接入自有工具链与本地模型。适合作为个人长期助理的底座，先接入固定任务（如文献整理、代码巡检），再逐步扩展技能。"
         }
       ],
       "vocab": [
         {
-          "word": "analytics",
-          "ipa": "/ˌænəˈlɪtɪks/",
-          "pos": "n.",
-          "def": "分析学；数据分析"
+          "word": "accumulate",
+          "ipa": "/əˈkjuːmjəleɪt/",
+          "pos": "v.",
+          "def": "积累；积聚"
         },
         {
-          "word": "interactive",
-          "ipa": "/ˌɪntərˈæktɪv/",
+          "word": "persistent",
+          "ipa": "/pəˈsɪstənt/",
           "pos": "adj.",
-          "def": "交互式的"
+          "def": "持久的；持续存在的"
         },
         {
-          "word": "terminal",
-          "ipa": "/ˈtɜːmɪnl/",
-          "pos": "n.",
-          "def": "终端"
+          "word": "incremental",
+          "ipa": "/ˌɪŋkrəˈmentl/",
+          "pos": "adj.",
+          "def": "渐进的；增量的"
         }
       ],
-      "repoFullName": "Fincept-Corporation/FinceptTerminal",
-      "repoLang": "C++",
-      "repoStars": "35,218",
       "tags": [
-        "金融终端",
-        "市场分析",
-        "C++"
+        "AI 工程",
+        "Agent",
+        "开源"
+      ]
+    },
+    {
+      "id": "github-5",
+      "tab": "github",
+      "date": "2026-12-30",
+      "subtopic": "AI 工程与工具",
+      "sourceName": "GitHub",
+      "sourceTier": "开源社区精选",
+      "url": "https://github.com/eyaltoledano/claude-task-master",
+      "titleEn": "Claude Task Master: AI-Powered Task Management for Coding Agents",
+      "titleZh": "Claude Task Master：面向编码智能体的 AI 任务管理系统",
+      "summaryEn": "Claude Task Master is an AI-powered task-management system that can be dropped into Cursor, Lovable, Windsurf, Roo and similar environments. It structures work into tasks that agents can pick up, track and complete, reducing manual context handoff. With about 28.7k stars, it is a practical bridge between project planning and agent execution.",
+      "summaryZh": "Claude Task Master 是一套 AI 驱动的任务管理系统，可直接嵌入 Cursor、Lovable、Windsurf、Roo 等环境。它把工作拆成智能体可领取、跟踪与完成的任务，减少人工上下文交接。凭借约 2.87 万星标，它是项目规划与智能体执行之间的实用桥梁。",
+      "insights": [
+        {
+          "label": "解决的核心痛点",
+          "text": "多步骤开发任务在智能体之间传递时容易丢失上下文与优先级。该系统用结构化任务清单承接规划，让智能体按任务粒度推进并留下可追溯记录。"
+        },
+        {
+          "label": "技术栈与实用方式",
+          "text": "以 JavaScript 为主，通过配置接入主流 IDE 与智能体工具。适合在中小型项目中先建立任务清单，再让智能体逐条执行，便于人工复核与回滚。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "handoff",
+          "ipa": "/ˈhændɒf/",
+          "pos": "n.",
+          "def": "交接；移交"
+        },
+        {
+          "word": "traceable",
+          "ipa": "/ˈtreɪsəbl/",
+          "pos": "adj.",
+          "def": "可追溯的"
+        },
+        {
+          "word": "granularity",
+          "ipa": "/ˌɡrænjuˈlærəti/",
+          "pos": "n.",
+          "def": "粒度；细化程度"
+        }
+      ],
+      "tags": [
+        "AI 工程",
+        "任务管理",
+        "开发工具"
+      ]
+    },
+    {
+      "id": "github-6",
+      "tab": "github",
+      "date": "2026-12-30",
+      "subtopic": "AI 工程与工具",
+      "sourceName": "GitHub",
+      "sourceTier": "开源社区精选",
+      "url": "https://github.com/osquery/osquery",
+      "titleEn": "osquery: SQL-Powered Operating System Instrumentation and Analytics",
+      "titleZh": "osquery：以 SQL 驱动的操作系统可观测性与分析",
+      "summaryEn": "osquery exposes operating-system state as relational tables so engineers can query processes, sockets and configuration with SQL. It is widely used for fleet-wide monitoring, security auditing and compliance checks across heterogeneous machines. The project, written in C++, has roughly 23.9k stars and remains actively maintained.",
+      "summaryZh": "osquery 把操作系统状态暴露为关系表，使工程师可以用 SQL 查询进程、套接字与配置。它被广泛用于跨异构机群的监控、安全审计与合规检查。该项目以 C++ 编写，拥有约 2.39 万星标，并保持活跃维护。",
+      "insights": [
+        {
+          "label": "解决的核心痛点",
+          "text": "传统运维脚本分散、难以统一审计。osquery 用统一 SQL 接口把系统状态变成可查询数据，解决跨机器、跨平台的监控与合规一致性问题。"
+        },
+        {
+          "label": "技术栈与实用方式",
+          "text": "核心为 C++，提供轻量守护进程与查询客户端。工程上可先在一台设备上验证查询语句，再通过调度器批量下发到机群，适合做安全基线与异常排查。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "instrumentation",
+          "ipa": "/ˌɪnstrəmenˈteɪʃn/",
+          "pos": "n.",
+          "def": "仪表化；可观测性埋点"
+        },
+        {
+          "word": "heterogeneous",
+          "ipa": "/ˌhetərəˈdʒiːniəs/",
+          "pos": "adj.",
+          "def": "异构的；由不同成分组成的"
+        },
+        {
+          "word": "compliance",
+          "ipa": "/kəmˈplaɪəns/",
+          "pos": "n.",
+          "def": "合规；遵从"
+        }
+      ],
+      "tags": [
+        "系统工程",
+        "可观测性",
+        "安全审计"
       ]
     }
   ],
