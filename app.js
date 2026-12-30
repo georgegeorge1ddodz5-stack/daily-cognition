@@ -701,6 +701,10 @@
     });
   }
 
+  function getFeedbackKey(itemId) {
+    return `${DATA.date || "static"}::${itemId}`;
+  }
+
   function renderNavStatus() {
     const bmCount = Object.values(state.bookmarks).filter(Boolean).length;
     document.getElementById("bookmarkCountBadge").textContent = bmCount;
@@ -712,7 +716,7 @@
     const label = document.getElementById("ghNavLabel");
     if (state.ghToken && state.ghUser) {
       dot.classList.add("connected");
-      label.textContent = `@${state.ghUser}`;
+      label.textContent = window.innerWidth <= 520 ? "已同步" : `@${state.ghUser}`;
     } else {
       dot.classList.remove("connected");
       label.textContent = "GitHub 同步";
@@ -782,7 +786,7 @@
     }
 
     if (state.hideDisliked) {
-      list = list.filter((i) => state.feedback[i.id]?.type !== "dislike");
+      list = list.filter((i) => state.feedback[getFeedbackKey(i.id)]?.type !== "dislike");
     }
 
     if (!list.length) {
@@ -814,7 +818,7 @@
 
     container.innerHTML = displayList
       .map((item) => {
-        const fb = state.feedback[item.id];
+        const fb = state.feedback[getFeedbackKey(item.id)];
         const isLiked = fb?.type === "like";
         const isDisliked = fb?.type === "dislike";
         const isBookmarked = !!state.bookmarks[item.id];
@@ -1094,14 +1098,15 @@
     if (!item) return;
 
     const prefKey = tabToPrefKey(item.tab);
-    const prev = state.feedback[itemId]?.type;
+    const fbKey = getFeedbackKey(itemId);
+    const prev = state.feedback[fbKey]?.type;
 
     if (prev === type) {
-      delete state.feedback[itemId];
+      delete state.feedback[fbKey];
       openDislikePopoverId = null;
       showToast("已撤销反馈");
     } else {
-      state.feedback[itemId] = { type };
+      state.feedback[fbKey] = { type };
       if (type === "like") {
         state.prefWeights[prefKey] = Math.min(100, (state.prefWeights[prefKey] || 60) + 6);
         openDislikePopoverId = null;
@@ -1119,7 +1124,7 @@
   }
 
   function handleDislikeReason(itemId, reason) {
-    state.feedback[itemId] = { type: "dislike", reason };
+    state.feedback[getFeedbackKey(itemId)] = { type: "dislike", reason };
     if (!state.mutedReasons.includes(reason)) {
       state.mutedReasons.push(reason);
     }
@@ -1180,7 +1185,10 @@
   function renderSidebar() {
     document.getElementById("cet6DaysNum").textContent = calcDaysUntilExam();
 
-    const interactedCount = Object.keys(state.feedback).length;
+    const todayPrefix = `${DATA.date || "static"}::`;
+    const interactedCount = Object.keys(state.feedback).filter((k) =>
+      k.startsWith(todayPrefix)
+    ).length;
     const totalCount = DATA.items.length;
     const pct = Math.min(100, Math.round((interactedCount / totalCount) * 100));
     document.getElementById("readProgressFill").style.width = `${pct}%`;

@@ -1,4 +1,4 @@
-const CACHE_NAME = "daily-cognition-pwa-v6";
+const CACHE_NAME = "daily-cognition-pwa-v7";
 const CORE_ASSETS = ["./", "./index.html", "./manifest.json", "./icons/icon-192.png?v=3", "./icons/icon-512.png?v=3"];
 
 self.addEventListener("install", (event) => {

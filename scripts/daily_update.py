@@ -220,7 +220,7 @@ def build_prompt(
    - `v2g`: 4 items (prioritize V2G, bidirectional charging, battery degradation, industrial/campus microgrids, peak shaving, energy storage analytics)
    - `finance`: 4 items (mix of US-China economy / Fed / Nasdaq DCA / financial concepts AND major global geopolitical/economic shifts)
    - `ai`: 4 items (primary research, engineering efficiency, open-source models, AI for science/battery/systems)
-   - `github`: 4 items (high-value open-source repos; MUST include `repoFullName`, `repoLang`, `repoStars`)"""
+   - `github`: 4 items (balanced across energy/V2G, AI engineering tools, and finance/quant—do NOT put all 4 in the same category; MUST include `repoFullName`, `repoLang`, `repoStars`)"""
     else:
         tab_hints = {
             "v2g": "4–6 items for tab `v2g` (V2G, bidirectional charging, battery degradation, industrial/campus microgrids, energy storage)",
