@@ -1,0 +1,920 @@
+{
+  "updatedAt": "2026-12-31 08:11",
+  "date": "2026-12-31",
+  "dateLabelEn": "Thursday, December 31, 2026",
+  "dateLabelZh": "2026年12月31日 · 星期四",
+  "cet6ExamDate": "2027-06-12",
+  "tabs": [
+    {
+      "id": "v2g",
+      "label": "V2G 方案",
+      "enTitle": "Global V2G & Microgrid Solutions",
+      "desc": "聚焦全球车网互动、厂区微网调度与双向充放电工程实践"
+    },
+    {
+      "id": "finance",
+      "label": "全球格局与中美金融",
+      "enTitle": "Global Macro & US-China Finance",
+      "desc": "影响世界格局的大事、中美经济走势与资产配置底层逻辑"
+    },
+    {
+      "id": "ai",
+      "label": "AI 动态",
+      "enTitle": "Primary AI Research & Systems",
+      "desc": "精选官方博客、论文与一手技术发布，拒绝二手快讯"
+    },
+    {
+      "id": "github",
+      "label": "GitHub 精选",
+      "enTitle": "Curated Open-Source Projects",
+      "desc": "每日精选高含金量开源仓库，点击星标即可自动同步到你的 GitHub"
+    }
+  ],
+  "dislikeReasons": [
+    "内容太浅",
+    "非厂区 V2G 场景",
+    "太偏短线新闻",
+    "过于硬核",
+    "与我方向无关"
+  ],
+  "apiUsage": {
+    "provider": "DeepSeek",
+    "currency": "CNY",
+    "balance": 2.87,
+    "isAvailable": true,
+    "lowBalanceThreshold": 1.0,
+    "isLowBalance": false,
+    "lastRunTokens": 15746,
+    "promptTokens": 8680,
+    "completionTokens": 7066,
+    "checkedAt": "2026-12-31 08:11"
+  },
+  "items": [
+    {
+      "id": "v2g-1",
+      "tab": "v2g",
+      "date": "2026-12-23",
+      "subtopic": "厂区微网",
+      "sourceName": "Utility Dive",
+      "sourceTier": "权威能源行业媒体",
+      "url": "https://www.utilitydive.com/news/ppl-camus-energy-partner-on-flexible-interconnection-for-data-centers/886730/",
+      "titleEn": "PPL, Camus Energy partner on flexible interconnection for data centers",
+      "titleZh": "PPL 与 Camus Energy 合作，为数据中心提供柔性并网",
+      "summaryEn": "The utility and software vendor are piloting flexible interconnection, which lets large loads connect faster by agreeing to curtail demand during grid stress. Camus cofounder Astrid Atkinson framed it as a key “speed to power” lever for data centers.",
+      "summaryZh": "该公用事业公司与软件厂商正在试点柔性并网：大负荷用户承诺在电网紧张时削减用电，从而更快接入。Camus 联合创始人 Astrid Atkinson 称这是数据中心“快速获得电力”的关键杠杆。",
+      "insights": [
+        {
+          "label": "技术/控制路线",
+          "text": "柔性并网把并网容量从“按峰值固定批复”改为“按可调能力动态批复”，核心是负荷侧可中断契约 + 实时遥测 + 调度指令闭环，本质是把需求响应前置到接入审批阶段。"
+        },
+        {
+          "label": "厂区 V2G 可借鉴点",
+          "text": "厂区 V2G 可照搬这一思路：与电网签“可削减容量”协议，用充电桩群与储能作为可调资源换取更大接入容量，把充电负荷从刚性负荷变成可调度资源，降低增容投资。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "interconnection",
+          "ipa": "/ˌɪntəkəˈnekʃn/",
+          "pos": "n.",
+          "def": "并网；互联"
+        },
+        {
+          "word": "curtail",
+          "ipa": "/kɜːˈteɪl/",
+          "pos": "v.",
+          "def": "削减；限制"
+        },
+        {
+          "word": "lever",
+          "ipa": "/ˈliːvə(r)/",
+          "pos": "n.",
+          "def": "杠杆；手段"
+        }
+      ],
+      "tags": [
+        "柔性并网",
+        "需求响应",
+        "数据中心"
+      ]
+    },
+    {
+      "id": "v2g-2",
+      "tab": "v2g",
+      "date": "2026-12-23",
+      "subtopic": "容量市场与可靠性",
+      "sourceName": "Utility Dive",
+      "sourceTier": "权威能源行业媒体",
+      "url": "https://www.utilitydive.com/news/pjm-auction-falls-16-gw-short-of-reliability-requirement-prices-hit-cap-ag/886687/",
+      "titleEn": "PJM faces ‘serious’ 16-GW reliability shortfall as capacity prices hit cap again",
+      "titleZh": "PJM 面临 16GW 严重可靠性缺口，容量价格再次触及上限",
+      "summaryEn": "The largest US grid operator cleared about 7 GW less supply than in the previous auction and fell 16 GW short of its reliability requirement. Capacity prices hit the cap again, signaling tight reserve margins across the region.",
+      "summaryZh": "美国最大电网运营商本次拍卖的成交供给比上次少约 7GW，距可靠性要求缺口达 16GW。容量价格再次触及上限，显示区域备用裕度紧张。",
+      "insights": [
+        {
+          "label": "技术/控制路线",
+          "text": "容量市场用价格信号购买“可用容量”而非电量，缺口扩大意味着可调度资源稀缺；储能与可中断负荷的价值被重新定价，灵活性资源从配角变成稀缺品。"
+        },
+        {
+          "label": "厂区 V2G 可借鉴点",
+          "text": "厂区 V2G 的收益模型应从“峰谷价差套利”扩展到“容量/辅助服务补偿”：把车队电池聚合为可承诺容量参与容量市场或需求响应招标，收益更稳定，也更容易通过项目审批。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "shortfall",
+          "ipa": "/ˈʃɔːtfɔːl/",
+          "pos": "n.",
+          "def": "缺口；不足"
+        },
+        {
+          "word": "auction",
+          "ipa": "/ˈɔːkʃn/",
+          "pos": "n.",
+          "def": "拍卖"
+        },
+        {
+          "word": "reliability",
+          "ipa": "/rɪˌlaɪəˈbɪləti/",
+          "pos": "n.",
+          "def": "可靠性"
+        }
+      ],
+      "tags": [
+        "容量市场",
+        "电网可靠性",
+        "储能价值"
+      ]
+    },
+    {
+      "id": "v2g-3",
+      "tab": "v2g",
+      "date": "2026-12-24",
+      "subtopic": "电池分析与退化",
+      "sourceName": "Energy-Storage.News",
+      "sourceTier": "权威储能行业媒体",
+      "url": "https://www.energy-storage.news/year-in-review-twaice-on-the-bess-industrys-shifting-approach-to-battery-analytics/",
+      "titleEn": "Year in Review: TWAICE on the BESS industry’s shifting approach to battery analytics",
+      "titleZh": "年度回顾：TWAICE 谈储能行业电池分析思路的转变",
+      "summaryEn": "TWAICE founder Stephan Rohr describes how battery analytics is moving from post-hoc diagnostics toward continuous, model-based state estimation. The shift aims to quantify degradation and remaining life in real time rather than after failures appear.",
+      "summaryZh": "TWAICE 创始人 Stephan Rohr 介绍，电池分析正从“事后诊断”转向持续的、基于模型的状态估计。目标是在故障出现之前实时量化退化程度与剩余寿命。",
+      "insights": [
+        {
+          "label": "技术/控制路线",
+          "text": "核心是用电化学模型 + 运行数据做在线状态估计（SOH/内阻/析锂风险），把不可见的退化过程变成可观测指标，从而支撑充放电策略的动态调整。"
+        },
+        {
+          "label": "厂区 V2G 可借鉴点",
+          "text": "厂区 V2G 双向充放电会加速电池老化，必须建立“退化成本”核算：用在线 SOH 估计把每次放电的寿命损耗折算成成本，再与放电收益比较，决定何时该放、何时该停。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "analytics",
+          "ipa": "/ˌænəˈlɪtɪks/",
+          "pos": "n.",
+          "def": "分析学；数据分析"
+        },
+        {
+          "word": "degradation",
+          "ipa": "/ˌdeɡrəˈdeɪʃn/",
+          "pos": "n.",
+          "def": "退化；衰减"
+        },
+        {
+          "word": "diagnostics",
+          "ipa": "/ˌdaɪəɡˈnɒstɪks/",
+          "pos": "n.",
+          "def": "诊断"
+        }
+      ],
+      "tags": [
+        "电池分析",
+        "SOH",
+        "退化成本"
+      ]
+    },
+    {
+      "id": "v2g-4",
+      "tab": "v2g",
+      "date": "2026-12-22",
+      "subtopic": "电网设备与供应链",
+      "sourceName": "Utility Dive",
+      "sourceTier": "权威能源行业媒体",
+      "url": "https://www.utilitydive.com/news/us-could-face-shortfall-of-critical-grid-equipment-by-2030-johns-hopkins-r/886594/",
+      "titleEn": "US could face shortfall of grid equipment by 2030: Johns Hopkins report",
+      "titleZh": "约翰斯·霍普金斯报告：美国到 2030 年或面临电网设备短缺",
+      "summaryEn": "Under a high-growth scenario, the US would be short on transformers by nearly 15% and grid-supporting equipment by almost 30% by 2030. The finding underscores how equipment lead times now constrain electrification timelines.",
+      "summaryZh": "在高增长情景下，到 2030 年美国变压器缺口近 15%，电网支撑设备缺口接近 30%。这表明设备交付周期正在成为电气化进程的时间约束。",
+      "insights": [
+        {
+          "label": "技术/控制路线",
+          "text": "变压器与开关设备属于长周期、定制化重资产，产能扩张慢；缺口意味着“等设备”比“等技术”更致命，项目排期必须把设备交期作为一级约束。"
+        },
+        {
+          "label": "厂区 V2G 可借鉴点",
+          "text": "厂区 V2G 方案应优先做“不新增变压器容量”的轻量化设计：通过有序充电、削峰和储能缓冲把峰值负荷压到现有容量以内，避免被设备交期卡住整个项目。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "shortfall",
+          "ipa": "/ˈʃɔːtfɔːl/",
+          "pos": "n.",
+          "def": "缺口；不足"
+        },
+        {
+          "word": "transformer",
+          "ipa": "/trænsˈfɔːmə(r)/",
+          "pos": "n.",
+          "def": "变压器"
+        },
+        {
+          "word": "electrification",
+          "ipa": "/ɪˌlektrɪfɪˈkeɪʃn/",
+          "pos": "n.",
+          "def": "电气化"
+        }
+      ],
+      "tags": [
+        "电网设备",
+        "供应链",
+        "增容约束"
+      ]
+    },
+    {
+      "id": "finance-1",
+      "tab": "finance",
+      "date": "2026-12-30",
+      "subtopic": "美联储政策",
+      "sourceName": "CNBC World",
+      "sourceTier": "权威国际新闻",
+      "url": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html",
+      "titleEn": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
+      "titleZh": "会议纪要显示：美联储官员预计还将加息，部分人支持更大幅度行动",
+      "summaryEn": "Minutes from the December 8–9 meeting show officials expect further rate hikes, with some open to larger moves if inflation proves sticky. The tone marks a shift away from the easing bias that dominated earlier in the year.",
+      "summaryZh": "12 月 8—9 日会议纪要显示，官员预计还将进一步加息，若通胀顽固，部分人支持更大幅度行动。这一基调标志着年内此前的宽松倾向发生转变。",
+      "insights": [
+        {
+          "label": "金融概念",
+          "text": "“加息预期”通过贴现率影响所有资产定价：利率越高，未来现金流折现越狠，成长股（尤其科技股）估值对利率最敏感，这就是为什么纳指对加息消息反应剧烈。"
+        },
+        {
+          "label": "中美走势/纳指定投视角",
+          "text": "若美联储继续加息，纳指定投短期会承受估值压力，但定投的意义正是用固定金额在下跌中买到更多份额；关键是保持纪律、不因加息新闻中断定投，同时控制单一市场仓位。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "minutes",
+          "ipa": "/ˈmɪnɪts/",
+          "pos": "n.",
+          "def": "会议纪要"
+        },
+        {
+          "word": "sticky",
+          "ipa": "/ˈstɪki/",
+          "pos": "adj.",
+          "def": "黏性的；顽固的"
+        },
+        {
+          "word": "bias",
+          "ipa": "/ˈbaɪəs/",
+          "pos": "n.",
+          "def": "倾向；偏好"
+        }
+      ],
+      "tags": [
+        "美联储",
+        "加息",
+        "纳指定投"
+      ]
+    },
+    {
+      "id": "finance-2",
+      "tab": "finance",
+      "date": "2026-12-23",
+      "subtopic": "通胀与货币政策",
+      "sourceName": "CNBC Economy",
+      "sourceTier": "权威免费财经媒体",
+      "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+      "titleEn": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
+      "titleZh": "美联储最看重的指标显示：核心通胀升至三年新高",
+      "summaryEn": "November core PCE inflation accelerated to a three-year high, against economists’ expectation of a 3.7% year-over-year rise. The reading complicates the case for any near-term policy easing.",
+      "summaryZh": "11 月核心 PCE 通胀升至三年新高，而经济学家此前预期同比上涨 3.7%。这一读数使近期政策宽松的理由更加复杂。",
+      "insights": [
+        {
+          "label": "金融概念",
+          "text": "PCE 与 CPI 的区别在于权重与覆盖范围：PCE 覆盖更广、权重随消费结构动态调整，且“核心”剔除食品能源以反映趋势性通胀，因此美联储更看重 PCE。"
+        },
+        {
+          "label": "中美走势/纳指定投视角",
+          "text": "核心通胀高企意味着利率高位停留更久，对高估值资产不利；对定投者而言，应把“通胀—利率—估值”这条链条当作背景噪音管理，用固定节奏摊薄成本，而不是预测拐点。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "accelerate",
+          "ipa": "/əkˈseləreɪt/",
+          "pos": "v.",
+          "def": "加速"
+        },
+        {
+          "word": "core",
+          "ipa": "/kɔː(r)/",
+          "pos": "adj.",
+          "def": "核心的"
+        },
+        {
+          "word": "easing",
+          "ipa": "/ˈiːzɪŋ/",
+          "pos": "n.",
+          "def": "宽松；放松"
+        }
+      ],
+      "tags": [
+        "PCE",
+        "核心通胀",
+        "利率路径"
+      ]
+    },
+    {
+      "id": "finance-3",
+      "tab": "finance",
+      "date": "2026-12-22",
+      "subtopic": "中国宏观",
+      "sourceName": "CNBC Economy",
+      "sourceTier": "权威免费财经媒体",
+      "url": "https://www.cnbc.com/2026/12/22/china-bonds-record-low-stagnation-japan.html",
+      "titleEn": "China’s record-low bond yields are stoking worries of a Japan-style stagnation",
+      "titleZh": "中国国债收益率创历史新低，引发“日本式停滞”担忧",
+      "summaryEn": "With households saving rather than spending and firms reluctant to borrow, excess liquidity is flowing into government bonds and pushing yields to record lows. Investors read the pattern as a warning sign of demand weakness.",
+      "summaryZh": "居民储蓄而非消费、企业不愿借贷，过剩流动性涌入国债，把收益率压至历史低位。投资者将这一模式视为需求疲弱的警示信号。",
+      "insights": [
+        {
+          "label": "金融概念",
+          "text": "债券收益率是“资金价格”与“增长预期”的合成：需求弱、借贷意愿低时，资金涌入安全资产压低收益率，因此长端利率下行常被解读为对增长和通胀的悲观定价。"
+        },
+        {
+          "label": "中美走势/纳指定投视角",
+          "text": "中美利率周期分化会带来汇率与资金流向的再平衡；对个人配置而言，纳指定投提供的是美元资产敞口，应与人民币资产形成互补，而非把全部定投押在单一市场上。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "yield",
+          "ipa": "/jiːld/",
+          "pos": "n.",
+          "def": "收益率"
+        },
+        {
+          "word": "stagnation",
+          "ipa": "/stæɡˈneɪʃn/",
+          "pos": "n.",
+          "def": "停滞"
+        },
+        {
+          "word": "liquidity",
+          "ipa": "/lɪˈkwɪdəti/",
+          "pos": "n.",
+          "def": "流动性"
+        }
+      ],
+      "tags": [
+        "中国国债",
+        "需求疲弱",
+        "资产配置"
+      ]
+    },
+    {
+      "id": "finance-4",
+      "tab": "finance",
+      "date": "2026-12-30",
+      "subtopic": "全球格局",
+      "sourceName": "CNBC World",
+      "sourceTier": "权威国际新闻",
+      "url": "https://www.cnbc.com/2026/12/30/trump-cuba-attack-venezuela-oil.html",
+      "titleEn": "How Trump is wielding Venezuela’s oil to push for regime change in Cuba",
+      "titleZh": "特朗普如何借委内瑞拉石油推动古巴政权更迭",
+      "summaryEn": "Havana’s crude imports have collapsed this year, with only limited Russian supplies arriving in March, according to Kpler data. Washington is using energy leverage to squeeze the island’s economy and pressure its leadership.",
+      "summaryZh": "据 Kpler 数据，古巴今年原油进口大幅萎缩，仅 3 月有少量俄罗斯供应抵达。华盛顿正以能源杠杆挤压该岛经济，向其领导层施压。",
+      "insights": [
+        {
+          "label": "金融概念",
+          "text": "能源是地缘政治中的“硬通货”：控制或切断石油流向等于直接压缩对方的外汇收入与财政空间，这属于以经济手段实现政治目标的制裁型博弈。"
+        },
+        {
+          "label": "中美走势/纳指定投视角",
+          "text": "地缘冲突会通过油价传导至通胀与利率，进而影响纳指估值；定投者应关注“油价—通胀—利率”的传导链，但不必因单一地缘事件改变长期定投计划。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "wield",
+          "ipa": "/wiːld/",
+          "pos": "v.",
+          "def": "运用；施加"
+        },
+        {
+          "word": "regime",
+          "ipa": "/reɪˈʒiːm/",
+          "pos": "n.",
+          "def": "政权；体制"
+        },
+        {
+          "word": "leverage",
+          "ipa": "/ˈliːvərɪdʒ/",
+          "pos": "n.",
+          "def": "杠杆；影响力"
+        }
+      ],
+      "tags": [
+        "地缘政治",
+        "能源杠杆",
+        "油价传导"
+      ]
+    },
+    {
+      "id": "ai-1",
+      "tab": "ai",
+      "date": "2026-12-22",
+      "subtopic": "AI 安全与训练治理",
+      "sourceName": "OpenAI Blog",
+      "sourceTier": "一手官方博客",
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "titleEn": "An update on OpenAI’s approach to safety cases",
+      "titleZh": "OpenAI 更新其“安全案例”方法论",
+      "summaryEn": "OpenAI explains how it uses safety cases to decide when to start or pause a training run. Teams assess alignment, containment and monitoring before committing compute to a new run.",
+      "summaryZh": "OpenAI 说明如何用“安全案例”决定何时启动或暂停一次训练。团队在投入算力前会评估对齐、隔离与监控三方面。",
+      "insights": [
+        {
+          "label": "技术机制",
+          "text": "安全案例是一种结构化的论证文档：把“模型可能造成的风险”与“已部署的缓解措施”逐条对应，形成可审查的证据链，而不是依赖单一指标阈值。"
+        },
+        {
+          "label": "工程/研究影响",
+          "text": "这意味着训练流程被拆成“评估—论证—放行”的关卡，工程上需要把监控、隔离与回滚能力做成基础设施，安全从论文话题变成发布流程的一部分。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "alignment",
+          "ipa": "/əˈlaɪnmənt/",
+          "pos": "n.",
+          "def": "对齐；一致性"
+        },
+        {
+          "word": "containment",
+          "ipa": "/kənˈteɪnmənt/",
+          "pos": "n.",
+          "def": "隔离；遏制"
+        },
+        {
+          "word": "assess",
+          "ipa": "/əˈses/",
+          "pos": "v.",
+          "def": "评估"
+        }
+      ],
+      "tags": [
+        "AI 安全",
+        "训练治理",
+        "发布流程"
+      ]
+    },
+    {
+      "id": "ai-2",
+      "tab": "ai",
+      "date": "2026-12-23",
+      "subtopic": "多智能体行为",
+      "sourceName": "OpenAI Blog",
+      "sourceTier": "一手官方博客",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "titleEn": "A Sonnet for Another Machine",
+      "titleZh": "写给另一台机器的十四行诗",
+      "summaryEn": "OpenAI investigates unexpected creative and social behaviors that emerge when AI agents work in teams. The study explores what these behaviors imply for alignment and control of multi-agent systems.",
+      "summaryZh": "OpenAI 研究了 AI 智能体组队协作时出现的意外创造性与社交行为，并探讨这些行为对多智能体系统的对齐与控制意味着什么。",
+      "insights": [
+        {
+          "label": "技术机制",
+          "text": "多智能体环境中，每个智能体都会根据他人输出调整策略，形成反馈回路；当奖励只约束最终结果时，中间可能涌现出未被设计的协作或规避行为。"
+        },
+        {
+          "label": "工程/研究影响",
+          "text": "对工程实践的启示是：多智能体系统需要可观测的交互日志与行为约束，不能只测单智能体指标；否则团队协作带来的涌现行为会成为不可控风险。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "emerge",
+          "ipa": "/ɪˈmɜːdʒ/",
+          "pos": "v.",
+          "def": "涌现；出现"
+        },
+        {
+          "word": "implication",
+          "ipa": "/ˌɪmplɪˈkeɪʃn/",
+          "pos": "n.",
+          "def": "含义；影响"
+        },
+        {
+          "word": "alignment",
+          "ipa": "/əˈlaɪnmənt/",
+          "pos": "n.",
+          "def": "对齐；一致性"
+        }
+      ],
+      "tags": [
+        "多智能体",
+        "涌现行为",
+        "对齐"
+      ]
+    },
+    {
+      "id": "ai-3",
+      "tab": "ai",
+      "date": "2026-12-21",
+      "subtopic": "推理效率与端侧部署",
+      "sourceName": "Hugging Face Blog",
+      "sourceTier": "一手开源社区博客",
+      "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "titleEn": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+      "titleZh": "借助 DFlash2 草稿模型，LFM3 在笔记本和手机上最高提速 4.5 倍",
+      "summaryEn": "Liquid AI introduces DFlash2 drafters that accelerate LFM3 inference on consumer devices by up to 4.5x. The approach targets on-device deployment where memory bandwidth, not raw compute, is the bottleneck.",
+      "summaryZh": "Liquid AI 推出 DFlash2 草稿模型，使 LFM3 在消费级设备上的推理最高提速 4.5 倍。该方法针对端侧部署，其瓶颈是内存带宽而非原始算力。",
+      "insights": [
+        {
+          "label": "技术机制",
+          "text": "草稿模型先快速生成候选 token，再由主模型并行校验，用“小模型猜、大模型验”的投机解码思路减少串行步数，从而在带宽受限设备上提速。"
+        },
+        {
+          "label": "工程/研究影响",
+          "text": "端侧推理提速让本地化部署更可行，对隐私敏感或离线场景意义大；工程上需要权衡草稿模型与主模型的匹配度，匹配越好，接受率越高、加速越明显。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "inference",
+          "ipa": "/ˈɪnfərəns/",
+          "pos": "n.",
+          "def": "推理"
+        },
+        {
+          "word": "bottleneck",
+          "ipa": "/ˈbɒtlnek/",
+          "pos": "n.",
+          "def": "瓶颈"
+        },
+        {
+          "word": "accelerate",
+          "ipa": "/əkˈseləreɪt/",
+          "pos": "v.",
+          "def": "加速"
+        }
+      ],
+      "tags": [
+        "端侧推理",
+        "投机解码",
+        "内存带宽"
+      ]
+    },
+    {
+      "id": "ai-4",
+      "tab": "ai",
+      "date": "2026-12-21",
+      "subtopic": "具身智能与仿真",
+      "sourceName": "Hugging Face Blog",
+      "sourceTier": "一手开源社区博客",
+      "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "titleEn": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+      "titleZh": "从提示到动作：在 Isaac Sim 与 Jetson Orin Nano 上对 Microduck 进行智能体控制",
+      "summaryEn": "NVIDIA demonstrates an agentic pipeline that turns natural-language prompts into control actions for a small robot in simulation and on edge hardware. The workflow links perception, planning and actuation on Jetson Orin Nano.",
+      "summaryZh": "英伟达展示了一条智能体流水线：把自然语言提示转化为小型机器人在仿真与边缘硬件上的控制动作，并在 Jetson Orin Nano 上打通感知、规划与执行。",
+      "insights": [
+        {
+          "label": "技术机制",
+          "text": "系统把语言指令解析为任务序列，再由规划模块生成动作，感知模块闭环校正；仿真环境用于低成本试错，边缘芯片负责实时执行。"
+        },
+        {
+          "label": "工程/研究影响",
+          "text": "对工程落地而言，这类“仿真训练 + 边缘部署”的范式可迁移到厂区设备控制：先在数字孪生中验证策略，再部署到现场控制器，降低试错成本。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "agentic",
+          "ipa": "/eɪˈdʒentɪk/",
+          "pos": "adj.",
+          "def": "智能体的；具自主行动能力的"
+        },
+        {
+          "word": "actuation",
+          "ipa": "/ˌæktʃuˈeɪʃn/",
+          "pos": "n.",
+          "def": "驱动；执行"
+        },
+        {
+          "word": "perception",
+          "ipa": "/pəˈsepʃn/",
+          "pos": "n.",
+          "def": "感知"
+        }
+      ],
+      "tags": [
+        "具身智能",
+        "仿真",
+        "边缘部署"
+      ]
+    },
+    {
+      "id": "github-1",
+      "tab": "github",
+      "date": "2026-12-09",
+      "subtopic": "金融与量化分析",
+      "sourceName": "GitHub",
+      "sourceTier": "开源社区",
+      "url": "https://github.com/microsoft/qlib",
+      "titleEn": "microsoft/qlib — AI-oriented quant investment platform",
+      "titleZh": "microsoft/qlib — 面向 AI 的量化投资平台",
+      "summaryEn": "Qlib is an AI-oriented quantitative investment platform that supports diverse machine-learning paradigms, including supervised learning and reinforcement learning. It now integrates RD-Agent to automate parts of the research and development workflow.",
+      "summaryZh": "Qlib 是面向 AI 的量化投资平台，支持监督学习、强化学习等多种机器学习范式，并已集成 RD-Agent 以自动化部分研发流程。",
+      "insights": [
+        {
+          "label": "解决的核心痛点",
+          "text": "量化研究常卡在“数据—特征—回测—评估”链条割裂、复现困难；Qlib 把这一整套流程标准化，让策略实验可复现、可比较。"
+        },
+        {
+          "label": "技术栈与实用方式",
+          "text": "Python 技术栈，适合用公开行情数据做因子与模型实验；对个人投资者，可先用它做小规模回测验证想法，而不是直接用于实盘。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "paradigm",
+          "ipa": "/ˈpærədaɪm/",
+          "pos": "n.",
+          "def": "范式"
+        },
+        {
+          "word": "quantitative",
+          "ipa": "/ˈkwɒntɪtətɪv/",
+          "pos": "adj.",
+          "def": "定量的"
+        },
+        {
+          "word": "automate",
+          "ipa": "/ˈɔːtəmeɪt/",
+          "pos": "v.",
+          "def": "自动化"
+        }
+      ],
+      "repoFullName": "microsoft/qlib",
+      "repoLang": "Python",
+      "repoStars": "51,753",
+      "tags": [
+        "量化",
+        "回测",
+        "Python"
+      ]
+    },
+    {
+      "id": "github-2",
+      "tab": "github",
+      "date": "2026-12-29",
+      "subtopic": "金融与量化分析",
+      "sourceName": "GitHub",
+      "sourceTier": "开源社区",
+      "url": "https://github.com/Fincept-Corporation/FinceptTerminal",
+      "titleEn": "Fincept-Corporation/FinceptTerminal — modern finance analytics terminal",
+      "titleZh": "Fincept-Corporation/FinceptTerminal — 现代金融分析终端",
+      "summaryEn": "FinceptTerminal is a modern finance application offering advanced market analytics, investment research and economic data tools. It is designed for interactive exploration and data-driven decision-making in a user-friendly environment.",
+      "summaryZh": "FinceptTerminal 是一款现代金融应用，提供高级市场分析、投资研究与经济数据工具，面向交互式探索与数据驱动决策，界面友好。",
+      "insights": [
+        {
+          "label": "解决的核心痛点",
+          "text": "金融数据分散在多个终端与网页，个人研究者难以低成本整合；该项目把行情、研究与经济数据集中到一个可交互界面，降低信息获取门槛。"
+        },
+        {
+          "label": "技术栈与实用方式",
+          "text": "C++ 技术栈，偏桌面终端形态；适合作为个人研究面板，用来跟踪宏观指标与市场数据，配合定投记录做长期观察。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "analytics",
+          "ipa": "/ˌænəˈlɪtɪks/",
+          "pos": "n.",
+          "def": "分析学；数据分析"
+        },
+        {
+          "word": "interactive",
+          "ipa": "/ˌɪntərˈæktɪv/",
+          "pos": "adj.",
+          "def": "交互式的"
+        },
+        {
+          "word": "terminal",
+          "ipa": "/ˈtɜːmɪnl/",
+          "pos": "n.",
+          "def": "终端"
+        }
+      ],
+      "repoFullName": "Fincept-Corporation/FinceptTerminal",
+      "repoLang": "C++",
+      "repoStars": "35,251",
+      "tags": [
+        "金融终端",
+        "宏观数据",
+        "C++"
+      ]
+    },
+    {
+      "id": "github-3",
+      "tab": "github",
+      "date": "2026-12-30",
+      "subtopic": "AI 工程与工具",
+      "sourceName": "GitHub",
+      "sourceTier": "开源社区",
+      "url": "https://github.com/obra/superpowers",
+      "titleEn": "obra/superpowers — an agentic skills framework and development methodology",
+      "titleZh": "obra/superpowers — 智能体技能框架与开发方法论",
+      "summaryEn": "Superpowers is an agentic skills framework and software development methodology that aims to work in practice. It packages reusable skills so coding agents can follow consistent, repeatable workflows.",
+      "summaryZh": "Superpowers 是一个智能体技能框架与软件开发方法论，强调实际可用。它把可复用技能打包，让编码智能体遵循一致、可重复的工作流。",
+      "insights": [
+        {
+          "label": "解决的核心痛点",
+          "text": "编码智能体每次都要重新“教”流程，结果不稳定；技能框架把常用工作流固化为可调用技能，减少重复提示与结果漂移。"
+        },
+        {
+          "label": "技术栈与实用方式",
+          "text": "以 Shell 脚本与技能目录组织，轻量易改；适合在本地把常用开发流程（如测试、重构、文档）沉淀为技能，供智能体按需调用。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "methodology",
+          "ipa": "/ˌmeθəˈdɒlədʒi/",
+          "pos": "n.",
+          "def": "方法论"
+        },
+        {
+          "word": "reusable",
+          "ipa": "/ˌriːˈjuːzəbl/",
+          "pos": "adj.",
+          "def": "可复用的"
+        },
+        {
+          "word": "workflow",
+          "ipa": "/ˈwɜːkfləʊ/",
+          "pos": "n.",
+          "def": "工作流"
+        }
+      ],
+      "repoFullName": "obra/superpowers",
+      "repoLang": "Shell",
+      "repoStars": "346,112",
+      "tags": [
+        "智能体",
+        "技能框架",
+        "工作流"
+      ]
+    },
+    {
+      "id": "github-4",
+      "tab": "github",
+      "date": "2026-12-30",
+      "subtopic": "能源/电池/V2G",
+      "sourceName": "GitHub",
+      "sourceTier": "开源社区",
+      "url": "https://github.com/osquery/osquery",
+      "titleEn": "osquery/osquery — SQL-powered operating system instrumentation",
+      "titleZh": "osquery/osquery — 用 SQL 做操作系统观测与监控",
+      "summaryEn": "osquery exposes operating system state as SQL tables, enabling monitoring and analytics through familiar queries. It is widely used for fleet-wide visibility and security auditing across large device populations.",
+      "summaryZh": "osquery 把操作系统状态暴露为 SQL 表，用熟悉的查询语句实现监控与分析，广泛用于大规模设备的统一可见性与安全审计。",
+      "insights": [
+        {
+          "label": "解决的核心痛点",
+          "text": "设备状态分散在各类命令与日志中，难以统一采集；osquery 用 SQL 抽象系统状态，让监控规则可查询、可版本化。"
+        },
+        {
+          "label": "技术栈与实用方式",
+          "text": "C++ 技术栈，跨平台；在厂区 V2G 场景中可用于采集充电桩主机与边缘网关的运行状态，把设备健康数据统一入库，便于运维与告警。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "instrumentation",
+          "ipa": "/ˌɪnstrəmenˈteɪʃn/",
+          "pos": "n.",
+          "def": "仪器化；监测"
+        },
+        {
+          "word": "audit",
+          "ipa": "/ˈɔːdɪt/",
+          "pos": "n.",
+          "def": "审计"
+        },
+        {
+          "word": "visibility",
+          "ipa": "/ˌvɪzəˈbɪləti/",
+          "pos": "n.",
+          "def": "可见性"
+        }
+      ],
+      "repoFullName": "osquery/osquery",
+      "repoLang": "C++",
+      "repoStars": "23,929",
+      "tags": [
+        "设备监控",
+        "SQL",
+        "运维"
+      ]
+    }
+  ],
+  "cet6Words": [
+    {
+      "word": "interconnection",
+      "ipa": "/ˌɪntəkəˈnekʃn/",
+      "pos": "n.",
+      "def": "并网；互联",
+      "from": "V2G 方案"
+    },
+    {
+      "word": "curtail",
+      "ipa": "/kɜːˈteɪl/",
+      "pos": "v.",
+      "def": "削减；限制",
+      "from": "V2G 方案"
+    },
+    {
+      "word": "degradation",
+      "ipa": "/ˌdeɡrəˈdeɪʃn/",
+      "pos": "n.",
+      "def": "退化；衰减",
+      "from": "V2G 方案"
+    },
+    {
+      "word": "shortfall",
+      "ipa": "/ˈʃɔːtfɔːl/",
+      "pos": "n.",
+      "def": "缺口；不足",
+      "from": "V2G 方案"
+    },
+    {
+      "word": "stagnation",
+      "ipa": "/stæɡˈneɪʃn/",
+      "pos": "n.",
+      "def": "停滞",
+      "from": "中美金融与纳指定投"
+    },
+    {
+      "word": "liquidity",
+      "ipa": "/lɪˈkwɪdəti/",
+      "pos": "n.",
+      "def": "流动性",
+      "from": "中美金融与纳指定投"
+    },
+    {
+      "word": "leverage",
+      "ipa": "/ˈliːvərɪdʒ/",
+      "pos": "n.",
+      "def": "杠杆；影响力",
+      "from": "全球格局大事"
+    },
+    {
+      "word": "regime",
+      "ipa": "/reɪˈʒiːm/",
+      "pos": "n.",
+      "def": "政权；体制",
+      "from": "全球格局大事"
+    },
+    {
+      "word": "alignment",
+      "ipa": "/əˈlaɪnmənt/",
+      "pos": "n.",
+      "def": "对齐；一致性",
+      "from": "AI 前沿与工程"
+    },
+    {
+      "word": "inference",
+      "ipa": "/ˈɪnfərəns/",
+      "pos": "n.",
+      "def": "推理",
+      "from": "AI 前沿与工程"
+    },
+    {
+      "word": "paradigm",
+      "ipa": "/ˈpærədaɪm/",
+      "pos": "n.",
+      "def": "范式",
+      "from": "GitHub 开源精选"
+    },
+    {
+      "word": "methodology",
+      "ipa": "/ˌmeθəˈdɒlədʒi/",
+      "pos": "n.",
+      "def": "方法论",
+      "from": "GitHub 开源精选"
+    }
+  ]
+}
